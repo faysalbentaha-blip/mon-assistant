@@ -1,6 +1,6 @@
 /* Mon Assistant — app personnelle. Données 100 % locales (localStorage). */
 'use strict';
-const VERSION = '1.5.1';
+const VERSION = '1.5.2';
 const LAUNCH = '2026-11-29'; // démarrage officiel (dimanche)
 const KEY = 'fa_data_v1', PKEY = 'fa_pack';
 const $ = s => document.querySelector(s);
@@ -655,9 +655,10 @@ async function ghSync(manual) {
     if (ib.ok) {
       const done = S.flags.inboxDone ||= [];
       for (const f of (await ib.json()).filter(f => f.name.endsWith('.json')).sort((a, b) => a.name.localeCompare(b.name))) {
-        if (done.includes(f.name)) continue;
+        if (done.includes(f.name) && f.name.slice(0, 10) < addDays(today(), -2)) continue; // ré-appliqué 3 jours (idempotent)
+        const isNew = !done.includes(f.name);
         const fr = await gh('inbox/' + f.name, {raw: true}); if (!fr.ok) continue;
-        try { applyInbox(JSON.parse(await fr.text())); done.push(f.name); n++; } catch (e) {}
+        try { applyInbox(JSON.parse(await fr.text())); if (isNew) { done.push(f.name); n++; } } catch (e) {}
       }
       if (n) toast('🤖 Mises à jour de Claude importées');
     }
@@ -683,7 +684,7 @@ function applyInbox(o) {
   if (o.supps) d.supps = [...new Set((d.supps || []).concat(o.supps))];
   ['steps', 'weight', 'sleep'].forEach(k => { if (o[k] != null) d[k] = o[k]; });
   if (o.postProt != null) d.postProt = o.postProt;
-  if (o.journal) d.journal = (d.journal ? d.journal + '\n' : '') + o.journal;
+  if (o.journal && !(d.journal || '').includes(o.journal)) d.journal = (d.journal ? d.journal + '\n' : '') + o.journal;
   (o.myFoods || []).forEach(f => { if (!S.myFoods.some(x => x.n === f.n)) S.myFoods.unshift({id: 'u_' + uid(), c: 'Mes aliments', ...f}); });
 }
 async function restoreCloud() {
