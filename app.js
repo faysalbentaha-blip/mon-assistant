@@ -1,6 +1,6 @@
 /* Mon Assistant — app personnelle. Données 100 % locales (localStorage). */
 'use strict';
-const VERSION = '1.5.2';
+const VERSION = '1.5.3';
 const LAUNCH = '2026-11-29'; // démarrage officiel (dimanche)
 const KEY = 'fa_data_v1', PKEY = 'fa_pack';
 const $ = s => document.querySelector(s);
@@ -474,7 +474,7 @@ function importHealthText(txt) {
   const d = day(kv.date && /^\d{4}-\d\d-\d\d$/.test(kv.date) ? kv.date : today()), got = [];
   const set = (key, field, lbl) => { const v = num(kv[key]); if (v != null && v > 0) { d[field] = Math.round(v * 10) / 10; got.push(lbl); } };
   set('pas', 'steps', 'pas'); set('steps', 'steps', 'pas'); set('poids', 'weight', 'poids'); set('weight', 'weight', 'poids'); set('kcal', 'kcal', 'calories'); set('sommeil', 'sleep', 'sommeil'); set('sleep', 'sleep', 'sommeil');
-  const exo = num(kv.exo); if (exo && exo >= 10) { const aw = d.workouts.find(w => w.auto); if (aw) aw.min = Math.round(exo); else d.workouts.push({type: 'Apple Watch', min: Math.round(exo), note: 'Temps d\'exercice', auto: true}); got.push('exercice'); }
+  const exo = num(kv.exo); if (exo != null) { d.exo = Math.round(exo); got.push('exercice'); const aw = d.workouts.find(w => w.auto), manual = d.workouts.some(w => !w.auto); if (manual) { if (aw) d.workouts = d.workouts.filter(w => !w.auto); } else if (exo >= 20) { if (aw) aw.min = d.exo; else d.workouts.push({type: 'Apple Watch', min: d.exo, note: 'Temps d\'exercice (montre)', auto: true}); } }
   save(); return got.length ? '⌚ Importé : ' + got.join(', ') : 'Aucune donnée reconnue';
 }
 
