@@ -1,6 +1,6 @@
 /* Mon Assistant — app personnelle. Données 100 % locales (localStorage). */
 'use strict';
-const VERSION = '1.5.3';
+const VERSION = '1.6.0';
 const LAUNCH = '2026-11-29'; // démarrage officiel (dimanche)
 const KEY = 'fa_data_v1', PKEY = 'fa_pack';
 const $ = s => document.querySelector(s);
@@ -55,7 +55,7 @@ async function loadPack() {
     const isNew = P && P.version !== np.version;
     P = np; localStorage.setItem(PKEY, JSON.stringify(P));
     if (isNew) toast('✨ Nouveau contenu : ' + P.version);
-    S.packVersion = P.version; save();
+    S.packVersion = P.version; S.famDone.forEach(f => { f.x ||= P.activities.find(a => a.id === f.a)?.x; }); save();
   } catch (e) { if (!P) toast('Contenu indisponible hors ligne (1er lancement)'); }
   render();
 }
@@ -83,7 +83,7 @@ const allTips = () => P ? Object.entries(P.tips).flatMap(([k, a]) => a.map(t => 
 const words = () => (P ? P.arabic : []).concat(S.myWords).map(w => ({...w, id: w.id || w.ar}));
 
 /* ---------- UI de base ---------- */
-let tab = 'home', sub = {sante: 'jour', argent: 'depenses', famille: 'activites', apprendre: 'arabe', plus: null};
+let tab = 'home', sub = {sante: 'jour', argent: 'idees', famille: 'jour', apprendre: 'arabe', plus: null};
 let flash = null, famSeed = 0;
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), m.length > 60 ? 5000 : 3000); }
 function openSheet(html) { $('#sheet').innerHTML = html; $('#modal').classList.add('on'); }
@@ -105,9 +105,9 @@ function render() {
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   const dt = new Date().toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'});
   $('#subtitle').textContent = dt.charAt(0).toUpperCase() + dt.slice(1);
-  const titles = {home: 'Salam Faysal', sante: 'Santé & sport', argent: 'Argent & idées', famille: 'Famille', apprendre: 'Apprendre', plus: 'Plus'};
+  const titles = {home: 'Salam Faysal', sante: 'Santé & sport', argent: 'Projets & idées', famille: 'Famille', apprendre: 'Apprendre', plus: 'Plus'};
   $('#title').textContent = titles[tab];
-  $('#main').innerHTML = ({home: vHome, sante: vSante, argent: vArgent, famille: vFamille, apprendre: vApprendre, plus: vPlus})[tab]();
+  $('#main').innerHTML = ({home: vHome, sante: vSante, argent: vProjets, famille: vFamille, apprendre: vApprendre, plus: vPlus})[tab]();
 }
 
 /* ---------- Accueil ---------- */
@@ -128,7 +128,7 @@ function vHome() {
   if (tip) out.push(`<div class="card"><h3>💡 Conseil du jour <span class="tag">${h(tip.k)}</span></h3><div>${h(tip.t)}</div></div>`);
   if (P) out.push(`<div class="card"><h3>🎯 Défi de la semaine</h3>${h(pick(P.challenges, Math.floor(dayIndex() / 7)))}</div>`);
   // Famille
-  const acts = kidGroups().map(({k, label}) => { const a = actsFor(k)[0]; return a ? `<div class="item"><div class="grow"><b>${h(label)}</b> · ${h(a.t)}<div class="mut small">${h(a.d)}</div></div><button class="sm sec" data-act="famDone" data-kid="${k.id}" data-a="${a.id}">Fait</button></div>` : ''; }).join('');
+  const acts = P ? kidGroups().map(g => { const pk = todaysPick(g); return pk?.a ? `<div class="item"><div class="grow"><b>${h(g.label)}</b> · ${h(pk.a.t)} <span class="tag">${h(axName(pk.a.x))}</span><div class="mut small">${h(pk.a.d)}</div></div><button class="sm sec" data-act="famDone" data-kid="${g.ids.join(',')}" data-a="${pk.a.id}" data-x="${pk.a.x}">Fait</button></div>` : ''; }).join('') : '';
   if (acts) out.push(`<div class="card"><h3>👨‍👩‍👧‍👦 Avec les enfants aujourd'hui</h3>${acts}</div>`);
   // Apprentissage
   const due = dueCards().length, sr = surahStatus();
@@ -136,9 +136,9 @@ function vHome() {
     <div class="item"><div class="grow">Arabe : <b>${due}</b> carte(s) à réviser</div><button class="sm" data-act="startFlash">Réviser</button></div>
     ${sr ? `<div class="item"><div class="grow">Sourate ${h(sr.s.name)} <span class="ar" style="font-size:18px">${h(sr.s.ar)}</span><div class="mut small">${sr.learned}/${sr.s.v} versets · objectif : ${sr.perDay} verset(s)/jour</div>${bar(sr.learned, sr.s.v)}</div></div>` : `<div class="item"><div class="grow mut">Choisis ta sourate du mois</div><button class="sm sec" data-act="goLearn" data-v="sourate">Choisir</button></div>`}
   </div>`);
-  // Budget
-  const m = monthKey(t), spent = S.expenses.filter(e => monthKey(e.date) === m).reduce((a, e) => a + e.amount, 0), tot = Object.values(S.budget).reduce((a, b) => a + (+b || 0), 0);
-  out.push(`<div class="card"><h3>💰 Budget du mois</h3><div class="row"><div><b>${fmt(spent)}</b> ${S.settings.currency} dépensés</div><div class="mut" style="text-align:right">${tot ? 'sur ' + fmt(tot) : 'budget non défini'}</div></div>${tot ? bar(spent, tot) : ''}</div>`);
+  // Prochaines actions
+  const na = nextActions().slice(0, 3);
+  if (na.length) out.push(`<div class="card"><h3>➜ Prochaines actions</h3>${na.map(x => `<div class="item"><div class="grow">${h(x.next)}<div class="mut small">${h(x.name)}${x.nextDate ? ' · ' + frDate(x.nextDate) : ''}</div></div><button class="sm sec" data-act="nextDone" data-kind="${x.kind}" data-id="${x.id}">✓</button></div>`).join('')}</div>`);
   // Couple
   const lastC = S.coupleDone.at(-1);
   if (P && (!lastC || diffDays(lastC, t) >= 10)) out.push(`<div class="card"><h3>❤️ Idée pour ta femme</h3>${h(pick(P.couple, Math.floor(dayIndex() / 3)))}<div style="margin-top:8px"><button class="sm sec" data-act="coupleDone">C'est fait</button></div></div>`);
@@ -195,110 +195,107 @@ function vSante() {
   return out.join('');
 }
 
-/* ---------- Argent ---------- */
-function vArgent() {
-  const out = [seg('argent', [['plan', 'Plan'], ['depenses', 'Dépenses'], ['epargne', 'Épargne'], ['projets', 'Projets'], ['idees', 'Idées business']])], cur = S.settings.currency, t = today();
-  if (sub.argent === 'plan') out.push(vPlan());
-  if (sub.argent === 'depenses') {
-    const m = monthKey(t), ex = S.expenses.filter(e => monthKey(e.date) === m).sort((a, b) => b.date.localeCompare(a.date));
-    const byCat = {}; ex.forEach(e => byCat[e.cat] = (byCat[e.cat] || 0) + e.amount);
-    const total = ex.reduce((a, e) => a + e.amount, 0), tb = Object.values(S.budget).reduce((a, b) => a + (+b || 0), 0);
-    out.push(`<div class="card"><h3>➕ Dépense</h3><div class="row"><input id="eA" type="number" inputmode="decimal" placeholder="Montant ${cur}"><select id="eC">${CATS.map(c => `<option>${c}</option>`).join('')}</select></div>
-      <div class="row" style="margin-top:8px"><input id="eN" placeholder="Note (optionnel)" style="flex:2"><input id="eD" type="date" value="${t}" style="flex:1"></div>
-      <button style="width:100%;margin-top:8px" data-act="addExpense">Ajouter</button></div>
-      <div class="card"><h3>${new Date().toLocaleDateString('fr-FR', {month: 'long'})} : ${fmt(total)} ${cur}${tb ? ' / ' + fmt(tb) : ''}</h3>${tb ? bar(total, tb) : ''}
-      ${CATS.filter(c => byCat[c] || +S.budget[c]).map(c => `<div class="item"><div class="grow">${c}${+S.budget[c] ? bar(byCat[c] || 0, +S.budget[c]) : ''}</div><div style="text-align:right"><b>${fmt(byCat[c] || 0)}</b>${+S.budget[c] ? `<div class="mut small">/ ${fmt(S.budget[c])}</div>` : ''}</div></div>`).join('') || '<div class="mut">Aucune dépense ce mois-ci.</div>'}
-      <details><summary>Définir mes budgets mensuels</summary>${CATS.map(c => `<div class="row" style="margin:4px 0"><span style="flex:2">${c}</span><input style="flex:1" type="number" inputmode="decimal" data-budget="${c}" value="${S.budget[c] || ''}"></div>`).join('')}<button class="sec" style="width:100%" data-act="saveBudget">Enregistrer les budgets</button></details></div>
-      <div class="card"><h3>Détail du mois</h3>${ex.map(e => `<div class="item"><div class="grow">${h(e.cat)}${e.note ? ' · ' + h(e.note) : ''}<div class="mut small">${frDate(e.date)}</div></div><b>${fmt(e.amount)}</b><button class="del" data-act="delExpense" data-id="${e.id}">×</button></div>`).join('') || '<div class="mut">—</div>'}
-      <button class="sec sm" style="margin-top:8px" data-act="copyMonth">Copier le mois pour Claude</button></div>`);
-  }
-  if (sub.argent === 'epargne') {
-    out.push(`<div class="card"><h3>🎯 Nouvel objectif d'épargne</h3><input id="sN" placeholder="Nom (ex : fonds d'urgence, apport maison, ETF)"><div class="row" style="margin-top:8px"><input id="sT" type="number" inputmode="decimal" placeholder="Objectif ${cur}"><input id="sC" type="number" inputmode="decimal" placeholder="Déjà épargné"></div><button style="width:100%;margin-top:8px" data-act="addSaving">Créer</button></div>`);
-    out.push(S.savings.map(s => `<div class="card"><div class="row"><h3 class="grow" style="margin:0">${h(s.name)}</h3><button class="del" data-act="delSaving" data-id="${s.id}">×</button></div><div><b>${fmt(s.cur)}</b> / ${fmt(s.target)} ${cur} (${s.target ? Math.round(s.cur / s.target * 100) : 0} %)</div>${bar(s.cur, s.target)}<div class="row" style="margin-top:8px"><input type="number" inputmode="decimal" placeholder="Montant" id="sv_${s.id}"><button class="sm" data-act="addToSaving" data-id="${s.id}">+ Ajouter</button></div></div>`).join('') || '<div class="card mut">Aucun objectif pour l\'instant.</div>');
+/* ---------- Projets & idées ---------- */
+const nextBlock = (kind, x) => `<div class="row" style="margin-top:8px"><input placeholder="➜ Prochaine action" value="${h(x.next || '')}" data-next="${kind}" data-id="${x.id}" style="flex:3"><input type="date" value="${x.nextDate || ''}" data-nextdate="${kind}" data-id="${x.id}" style="flex:2"></div>`;
+function nextActions() {
+  return [...S.ideas.filter(i => i.next && !['Écartée', 'Lancée'].includes(i.status)).map(i => ({...i, name: i.title, kind: 'Idée'})), ...S.projects.filter(p => p.next && !['Fait', 'Abandonné'].includes(p.status)).map(p => ({...p, kind: 'Projet'}))]
+    .sort((a, b) => (a.nextDate || '9999').localeCompare(b.nextDate || '9999'));
+}
+function vProjets() {
+  const out = [seg('argent', [['idees', 'Idées business'], ['projets', 'Projets'], ['actions', 'Prochaines actions']])], t = today();
+  if (!['idees', 'projets', 'actions'].includes(sub.argent)) sub.argent = 'idees';
+  if (sub.argent === 'actions') {
+    const na = nextActions();
+    out.push(`<div class="card"><h3>➜ Prochaines actions</h3>${na.map(x => { const n = x.nextDate ? diffDays(t, x.nextDate) : null; return `<div class="item"><div class="grow"><b>${h(x.next)}</b><div class="mut small">${x.kind} · ${h(x.name)}</div></div>${n != null ? `<span class="tag ${n < 0 ? 'b' : n <= 3 ? 'w' : ''}">${n < 0 ? 'en retard' : n === 0 ? "aujourd'hui" : 'J-' + n}</span>` : ''}<button class="sm sec" data-act="nextDone" data-kind="${x.kind}" data-id="${x.id}">✓</button></div>`; }).join('') || '<div class="mut">Aucune prochaine action. Ajoute-en une sur chaque idée ou projet.</div>'}</div>`);
   }
   if (sub.argent === 'projets') {
     const ST = ['Idée', 'En étude', 'En cours', 'Fait', 'Abandonné'];
-    out.push(`<div class="card"><h3>📈 Nouveau projet financier</h3><input id="pN" placeholder="Ex : achat appartement, ETF mensuel, location Dubaï"><div class="row" style="margin-top:8px"><input id="pA" type="number" inputmode="decimal" placeholder="Montant ${cur}"><input id="pD" type="date"></div><textarea id="pT" placeholder="Notes, prochaines étapes" style="margin-top:8px;min-height:60px"></textarea><button style="width:100%;margin-top:8px" data-act="addProject">Ajouter</button></div>`);
-    out.push(S.projects.map(p => `<div class="card"><div class="row"><h3 class="grow" style="margin:0">${h(p.name)}</h3><button class="del" data-act="delProject" data-id="${p.id}">×</button></div><div class="mut small">${p.amount ? fmt(p.amount) + ' ' + cur : ''}${p.date ? ' · échéance ' + frDate(p.date) : ''}</div>${p.notes ? `<div style="margin:6px 0;white-space:pre-wrap">${h(p.notes)}</div>` : ''}<select data-act="projStatus" data-id="${p.id}">${ST.map(s => `<option ${s === p.status ? 'selected' : ''}>${s}</option>`).join('')}</select></div>`).join('') || '<div class="card mut">Aucun projet.</div>');
+    out.push(`<div class="card"><h3>📈 Nouveau projet</h3><input id="pN" placeholder="Ex : achat appartement, investissement Tanger"><textarea id="pT" placeholder="Notes" style="margin-top:8px;min-height:60px"></textarea><input id="pX" placeholder="➜ Prochaine action" style="margin-top:8px"><button style="width:100%;margin-top:8px" data-act="addProject">Ajouter</button></div>`);
+    out.push(S.projects.map(p => `<div class="card"><div class="row"><h3 class="grow" style="margin:0">${h(p.name)}</h3><button class="del" data-act="delProject" data-id="${p.id}">×</button></div>${p.notes ? `<div style="margin:6px 0;white-space:pre-wrap">${h(p.notes)}</div>` : ''}<select data-act="projStatus" data-id="${p.id}">${ST.map(x => `<option ${x === p.status ? 'selected' : ''}>${x}</option>`).join('')}</select>${nextBlock('p', p)}</div>`).join('') || '<div class="card mut">Aucun projet.</div>');
   }
   if (sub.argent === 'idees') {
     const ST = ['Nouvelle', 'À creuser', 'En test', 'Lancée', 'Écartée'];
     const sorted = [...S.ideas].sort((a, b) => (b.status === 'Écartée' ? -99 : score(b)) - (a.status === 'Écartée' ? -99 : score(a)));
-    out.push(`<div class="card"><h3>💡 Nouvelle idée</h3><input id="iT" placeholder="Titre de l'idée"><textarea id="iN" placeholder="Description, cible, comment gagner de l'argent" style="margin-top:8px;min-height:60px"></textarea><button style="width:100%;margin-top:8px" data-act="addIdea">Ajouter</button></div>`);
+    out.push(`<div class="card"><h3>💡 Nouvelle idée</h3><input id="iT" placeholder="Titre de l'idée"><textarea id="iN" placeholder="Description, cible, comment gagner de l'argent" style="margin-top:8px;min-height:60px"></textarea><input id="iX" placeholder="➜ Prochaine action" style="margin-top:8px"><button style="width:100%;margin-top:8px" data-act="addIdea">Ajouter</button></div>`);
     out.push(sorted.map(i => `<div class="card"><div class="row"><h3 class="grow" style="margin:0">${h(i.title)}</h3><span class="tag">score ${score(i)}</span><button class="del" data-act="delIdea" data-id="${i.id}">×</button></div><div class="mut small">${frDate(i.date)}</div>${i.notes ? `<div style="margin:6px 0;white-space:pre-wrap">${h(i.notes)}</div>` : ''}
       ${[['pot', 'Potentiel'], ['eff', 'Effort'], ['cap', 'Capital']].map(([k, l]) => `<div class="row small"><span style="flex:0 0 80px">${l}</span><input type="range" min="1" max="5" value="${i[k] || 3}" data-act="ideaScore" data-id="${i.id}" data-k="${k}"><b style="flex:0 0 14px">${i[k] || 3}</b></div>`).join('')}
-      <select data-act="ideaStatus" data-id="${i.id}">${ST.map(s => `<option ${s === i.status ? 'selected' : ''}>${s}</option>`).join('')}</select></div>`).join('') || '<div class="card mut">Note ici chaque idée dès qu\'elle te vient (bouton 🎤 : « idée … »).</div>');
+      <select data-act="ideaStatus" data-id="${i.id}">${ST.map(x => `<option ${x === i.status ? 'selected' : ''}>${x}</option>`).join('')}</select>${nextBlock('i', i)}</div>`).join('') || '<div class="card mut">Note ici chaque idée dès qu\'elle te vient (bouton 🎤 : « idée … »).</div>');
     if (S.ideas.length) out.push(`<button class="sec" style="width:100%" data-act="copyIdeas">Copier mes idées pour une analyse Claude</button>`);
   }
   return out.join('');
 }
-function vPlan() {
-  let pl = null; try { pl = JSON.parse(localStorage.getItem('fa_plan') || 'null'); } catch (e) {} if (!pl) return '<div class="card mut">Plan budget : il se charge depuis ton repo privé (clé GitHub requise dans Réglages).</div>';
-  const v = S.planVer || 'A', V = pl.versions[v], mk = monthKey(today());
-  const mName = m => new Date(m + '-15').toLocaleDateString('fr-FR', {month: 'short', year: '2-digit'});
-  const col = n => n < 0 ? 'var(--bad)' : n < 10000 ? 'var(--warn)' : 'var(--acc)';
-  const cur = V.months.find(x => x.m >= mk) || V.months[0];
-  const W = {s1: 'Entrées 1re semaine', mois: 'Dépenses du 1 au 24', apres: 'Après ton salaire (25–29)'};
-  const items = mo => ['s1', 'mois', 'apres'].map(w => { const it = mo.items.filter(x => x.w === w); return it.length ? `<h4>${W[w]}</h4>` + it.map(x => `<div class="item"><div class="grow">${h(x.n)}</div><b style="color:${x.v > 0 ? 'var(--acc)' : 'var(--tx)'}">${x.v > 0 ? '+' : '−'}${fmt(Math.abs(x.v))}</b></div>`).join('') : ''; }).join('');
-  const out = [];
-  out.push(`<div class="seg">${['A', 'B'].map(k => `<button class="${v === k ? 'on' : ''}" data-act="planVer" data-v="${k}">${h(pl.versions[k].label)}</button>`).join('')}</div>`);
-  out.push(`<div class="banner">${h(pl.alerts[v])}</div>`);
-  out.push(`<div class="card"><h3>📅 ${mName(cur.m)} — ce mois-ci</h3><div class="grid2"><div class="stat"><div class="v" style="color:${col(cur.low)}">${fmt(cur.low)}</div><div class="l">Point bas (~24)</div></div><div class="stat"><div class="v" style="color:${col(cur.end)}">${fmt(cur.end)}</div><div class="l">Fin de mois</div></div></div><div class="mut small" style="margin-top:6px">Début : ${fmt(cur.start)} SAR</div>${items(cur)}</div>`);
-  out.push(`<div class="card"><h3>📈 Mois par mois (disponible, SAR)</h3><div class="item mut small"><div class="grow">Mois</div><div style="width:80px;text-align:right">Point bas</div><div style="width:80px;text-align:right">Fin</div></div>${V.months.map(mo => `<details${mo.m === cur.m ? ' open' : ''}><summary class="item" style="list-style:none"><div class="grow" style="color:var(--tx)">${mName(mo.m)}</div><b style="width:80px;text-align:right;color:${col(mo.low)}">${fmt(mo.low)}</b><b style="width:80px;text-align:right;color:${col(mo.end)}">${fmt(mo.end)}</b></summary>${mo.m === cur.m ? '' : items(mo)}</details>`).join('')}</div>`);
-  out.push(`<div class="card"><h3>💳 Dettes</h3>${pl.debts.map(d => `<div class="item"><div class="grow">${h(d.n)} · ${h(d.v)}<div class="mut small">${h(d[v])}</div></div><b>${fmt(d.sar)}</b></div>`).join('')}<div class="item"><div class="grow"><b>Total</b></div><b>${fmt(pl.debts.reduce((a, d) => a + d.sar, 0))}</b></div></div>`);
-  out.push(`<div class="card"><h3>📌 Règles</h3>${pl.rules.map(r => `<div class="item small">${h(r)}</div>`).join('')}<div class="mut small" style="margin-top:6px">${h(pl.startNote)} Mis à jour le ${frDate(pl.updated)}</div></div>`);
-  return out.join('');
-}
 const score = i => (i.pot || 3) * 2 - (i.eff || 3) - (i.cap || 3) + 5;
 
-/* ---------- Famille ---------- */
-function actsFor(k, cat) {
+/* ---------- Développement des enfants ---------- */
+const AXES = () => P?.axes || [];
+const axName = x => { const a = AXES().find(a => a.k === x); return a ? a.e + ' ' + a.n : x; };
+const kidGroups = () => { const g = []; S.kids.forEach(k => { const tw = g.find(x => x.k.birth === k.birth); if (tw) { tw.label += ' & ' + k.name; tw.ids.push(k.id); } else g.push({k, label: k.name, ids: [k.id]}); }); return g; };
+const forAge = (list, k) => { const m = monthsOld(k.birth); return list.filter(x => m >= x.a[0] && m <= x.a[1]); };
+function axisLast(ids, x) { const f = S.famDone.filter(f => ids.includes(f.kid) && f.x === x).map(f => f.date).sort(); return f.at(-1) || null; }
+function actsFor(k, axis, ids = [k.id]) {
   if (!P) return [];
-  const m = monthsOld(k.birth);
-  let a = P.activities.filter(x => m >= x.a[0] && m <= x.a[1] && (!cat || x.c === cat));
-  const done = new Set(S.famDone.filter(f => f.kid === k.id && diffDays(f.date, today()) < 7).map(f => f.a));
-  a = a.filter(x => !done.has(x.id)).concat(a.filter(x => done.has(x.id)));
+  let a = forAge(P.activities, k).filter(x => !axis || x.x === axis);
+  const recent = new Set(S.famDone.filter(f => ids.includes(f.kid) && diffDays(f.date, today()) < 7).map(f => f.a));
   const off = (dayIndex() + famSeed + k.id.length * 3) % (a.length || 1);
-  const rot = a.slice(off).concat(a.slice(0, off)), first = [], rest = [], cs = new Set();
-  rot.forEach(x => { if (!cs.has(x.c) && !done.has(x.id)) { cs.add(x.c); first.push(x); } else rest.push(x); });
-  return first.concat(rest); // catégories variées en premier
+  a = a.slice(off).concat(a.slice(0, off));
+  return a.filter(x => !recent.has(x.id)).concat(a.filter(x => recent.has(x.id)));
 }
-const kidGroups = () => { const g = []; S.kids.forEach(k => { const tw = g.find(x => x.k.birth === k.birth); if (tw) tw.label += ' & ' + k.name; else g.push({k, label: k.name}); }); return g; };
-let famCat = null;
+function todaysPick(g) { // axe le moins travaillé récemment, parmi ceux qui ont des activités pour son âge
+  const axes = AXES().filter(ax => forAge(P.activities, g.k).some(a => a.x === ax.k));
+  axes.sort((a, b) => (axisLast(g.ids, a.k) || '0').localeCompare(axisLast(g.ids, b.k) || '0') || ((a.k.length + dayIndex() + famSeed) % 3) - ((b.k.length + dayIndex() + famSeed) % 3));
+  const ax = axes[0]; return ax ? {ax, a: actsFor(g.k, ax.k, g.ids)[0]} : null;
+}
+const goalKey = () => monthKey(today());
 function vFamille() {
-  const out = [seg('famille', [['activites', 'Activités'], ['etapes', 'Étapes'], ['couple', 'Couple'], ['suivi', 'Suivi']])], t = today();
+  const out = [seg('famille', [['jour', "Aujourd'hui"], ['axes', 'Axes & objectifs'], ['etapes', 'Étapes'], ['couple', 'Couple'], ['suivi', 'Suivi']])], t = today();
+  if (!S.kids.length) return out.join('') + `<div class="card mut">Ajoute tes enfants dans Plus › Réglages.</div>`;
+  if (!P) return out.join('');
+  if (!['jour', 'axes', 'etapes', 'couple', 'suivi'].includes(sub.famille)) sub.famille = 'jour';
   out.push(`<div class="card"><div class="row">${S.kids.map(k => `<div><b>${h(k.name)}</b><div class="mut small">${ageLabel(monthsOld(k.birth))}</div></div>`).join('')}</div></div>`);
-  if (sub.famille === 'activites' && P) {
-    const cats = [...new Set(P.activities.map(a => a.c))];
-    out.push(`<div class="chips" style="margin:6px 0"><button class="chip" style="${!famCat ? 'background:var(--acc);color:#fff' : ''}" data-act="famCat" data-v="">Toutes</button>${cats.map(c => `<button class="chip" style="${famCat === c ? 'background:var(--acc);color:#fff' : ''}" data-act="famCat" data-v="${c}">${c}</button>`).join('')}</div>`);
-    const seen = new Set();
-    kidGroups().forEach(({k, label}) => {
-      const list = actsFor(k, famCat).filter(a => !seen.has(a.id)).slice(0, 3); list.forEach(a => seen.add(a.id));
-      out.push(`<div class="card"><h3>${h(label)} <span class="mut small">· ${ageLabel(monthsOld(k.birth))}</span></h3>${list.map(a => `<div class="item"><div class="grow"><b>${h(a.t)}</b> <span class="tag">${h(a.c)}</span><div class="mut small">${h(a.d)}</div></div><button class="sm sec" data-act="famDone" data-kid="${k.id}" data-a="${a.id}">Fait</button></div>`).join('') || '<div class="mut">Pas d\'activité dans cette catégorie pour son âge.</div>'}</div>`);
+  const groups = kidGroups();
+  if (sub.famille === 'jour') {
+    groups.forEach(g => {
+      const pk = todaysPick(g); if (!pk) return;
+      const more = AXES().filter(ax => ax.k !== pk.ax.k).map(ax => actsFor(g.k, ax.k, g.ids)[0]).filter(Boolean).slice((dayIndex() + famSeed) % 3, (dayIndex() + famSeed) % 3 + 2);
+      const row = (a, main) => `<div class="item"><div class="grow">${main ? '' : '<span class="tag">' + h(axName(a.x)) + '</span> '}<b>${h(a.t)}</b><div class="mut small">${h(a.d)}</div></div><button class="sm ${main ? '' : 'sec'}" data-act="famDone" data-kid="${g.ids.join(',')}" data-a="${a.id}" data-x="${a.x}">Fait</button></div>`;
+      out.push(`<div class="card"><h3>${h(g.label)} <span class="mut small">· ${ageLabel(monthsOld(g.k.birth))}</span></h3><div class="mut small">Axe du jour (le moins travaillé) : <b>${h(axName(pk.ax.k))}</b></div>${pk.a ? row(pk.a, true) : ''}<h4>Autres idées</h4>${more.map(a => row(a)).join('')}</div>`);
     });
     out.push(`<button class="sec" style="width:100%" data-act="famShuffle">🔀 Autres idées</button>`);
   }
-  if (sub.famille === 'etapes' && P) {
+  if (sub.famille === 'axes') {
+    groups.forEach(g => {
+      const G = (S.goals ||= {}), gk = g.ids.join(','), mon = goalKey(), wk = S.famDone.filter(f => g.ids.includes(f.kid) && diffDays(f.date, t) < 7);
+      out.push(`<div class="card"><h3>${h(g.label)}</h3>${AXES().map(ax => {
+        const n = wk.filter(f => f.x === ax.k).length, last = axisLast(g.ids, ax.k), goal = G[gk]?.[mon]?.[ax.k] || {}, sugg = forAge(P.goals || [], g.k).filter(x => x.x === ax.k);
+        return `<details><summary>${ax.e} ${h(ax.n)} <span class="mut small">· ${n} cette semaine${last ? '' : ' · jamais'}</span>${goal.done ? ' ✅' : ''}</summary>
+          <div class="row" style="margin:6px 0"><input placeholder="Objectif du mois" value="${h(goal.t || '')}" data-goal="${gk}" data-x="${ax.k}" style="flex:3"><button class="sm ${goal.done ? '' : 'sec'}" data-act="goalDone" data-g="${gk}" data-x="${ax.k}">${goal.done ? '✅' : 'Atteint'}</button></div>
+          ${sugg.length && !goal.t ? `<div class="chips">${sugg.map(x => `<button class="chip" data-act="goalSugg" data-g="${gk}" data-x="${ax.k}" data-t="${h(x.t)}">${h(x.t)}</button>`).join('')}</div>` : ''}
+          ${actsFor(g.k, ax.k, g.ids).slice(0, 4).map(a => `<div class="item"><div class="grow"><b>${h(a.t)}</b><div class="mut small">${h(a.d)}</div></div><button class="sm sec" data-act="famDone" data-kid="${g.ids.join(',')}" data-a="${a.id}" data-x="${a.x}">Fait</button></div>`).join('') || '<div class="mut small">Pas encore d\'activité pour son âge sur cet axe.</div>'}</details>`;
+      }).join('')}</div>`);
+    });
+  }
+  if (sub.famille === 'etapes') {
     S.kids.forEach(k => {
       const m = monthsOld(k.birth), got = S.milestones[k.id] || {};
       const rel = P.milestones.filter(x => got[x.k] || (m >= x.a[0] - 3 && m <= x.a[1] + 6));
-      out.push(`<div class="card"><h3>${h(k.name)} <span class="mut small">· ${ageLabel(m)}</span></h3>${rel.map(x => `<div class="item"><div class="grow">${h(x.t)}<div class="mut small">${got[x.k] ? '✅ ' + frDate(got[x.k]) : 'habituellement ' + ageLabel(x.a[0]) + ' – ' + ageLabel(x.a[1])}</div></div><button class="sm ${got[x.k] ? 'ghost' : 'sec'}" data-act="milestone" data-kid="${k.id}" data-k="${x.k}">${got[x.k] ? 'Annuler' : 'Acquis'}</button></div>`).join('')}</div>`);
+      out.push(`<div class="card"><h3>${h(k.name)} <span class="mut small">· ${ageLabel(m)}</span></h3>${AXES().map(ax => { const r = rel.filter(x => x.x === ax.k); return r.length ? `<h4>${ax.e} ${h(ax.n)}</h4>` + r.map(x => `<div class="item"><div class="grow">${h(x.t)}<div class="mut small">${got[x.k] ? '✅ ' + frDate(got[x.k]) : 'habituellement ' + ageLabel(x.a[0]) + ' – ' + ageLabel(x.a[1])}</div></div><button class="sm ${got[x.k] ? 'ghost' : 'sec'}" data-act="milestone" data-kid="${k.id}" data-k="${x.k}">${got[x.k] ? 'Annuler' : 'Acquis'}</button></div>`).join('') : ''; }).join('')}</div>`);
     });
     out.push(`<div class="mut small" style="padding:4px">Repères indicatifs : chaque enfant avance à son rythme. En cas de doute, parles-en au pédiatre.</div>`);
   }
-  if (sub.famille === 'couple' && P) {
+  if (sub.famille === 'couple') {
     const last = S.coupleDone.at(-1);
     out.push(`<div class="card"><h3>❤️ Idée de la semaine</h3><div>${h(pick(P.couple, Math.floor(dayIndex() / 7)))}</div><div class="mut small" style="margin-top:6px">Dernier moment à deux noté : ${last ? frDate(last) + ' (il y a ' + diffDays(last, t) + ' j)' : 'jamais'}</div><button style="margin-top:8px" data-act="coupleDone">C'est fait</button></div>
       <div class="card"><details><summary>Toutes les idées</summary>${P.couple.map(c => `<div class="item">${h(c)}</div>`).join('')}</details></div>`);
   }
   if (sub.famille === 'suivi') {
-    const wk = S.famDone.filter(f => diffDays(f.date, t) < 7), all = P ? P.activities : [];
-    out.push(`<div class="card"><h3>7 derniers jours : ${wk.length} activité(s)</h3>${bar(wk.length, 7)}<div class="mut small">Objectif : au moins une activité par jour avec les enfants.</div></div>
-      <div class="card"><h3>Historique</h3>${S.famDone.slice(-30).reverse().map(f => `<div class="item"><div class="grow">${h(S.kids.find(k => k.id === f.kid)?.name || '')} · ${h(all.find(a => a.id === f.a)?.t || f.a)}</div><span class="mut small">${frDate(f.date)}</span></div>`).join('') || '<div class="mut">Rien encore.</div>'}</div>`);
+    groups.forEach(g => {
+      const wk = S.famDone.filter(f => g.ids.includes(f.kid) && diffDays(f.date, t) < 7);
+      out.push(`<div class="card"><h3>${h(g.label)} · 7 derniers jours : ${wk.length} activité(s)</h3>${AXES().map(ax => { const n = wk.filter(f => f.x === ax.k).length; return `<div class="item"><div class="grow">${ax.e} ${h(ax.n)}</div>${n ? `<b>${n}</b>` : '<span class="tag w">oublié</span>'}</div>`; }).join('')}</div>`);
+    });
+    out.push(`<div class="card"><h3>Historique</h3>${S.famDone.slice(-30).reverse().map(f => `<div class="item"><div class="grow">${h(f.kid.split(',').map(id => S.kids.find(k => k.id === id)?.name).filter(Boolean).join(' & '))} · ${h(P.activities.find(a => a.id === f.a)?.t || f.a)}</div><span class="mut small">${frDate(f.date)}</span></div>`).join('') || '<div class="mut">Rien encore.</div>'}</div>`);
   }
   return out.join('');
 }
-
 /* ---------- Apprendre ---------- */
 function dueCards() {
   const t = today(), ws = words(), due = ws.filter(w => S.cards[w.id] && S.cards[w.id].due <= t);
@@ -410,7 +407,6 @@ function weekReport() {
   const t = today(), ds = Array.from({length: 7}, (_, i) => addDays(t, i - 6)), D = ds.map(d => S.days[d]);
   const avg = a => { const v = a.filter(x => x != null); return v.length ? v.reduce((x, y) => x + y, 0) / v.length : null; };
   const st = S.settings, w0 = latestWeight(addDays(t, -7)), w1 = latestWeight();
-  const sp = S.expenses.filter(e => ds.includes(e.date)).reduce((a, e) => a + e.amount, 0);
   const wo = D.reduce((a, d) => a + (d?.workouts?.length || 0), 0);
   return [
     `Sport : ${wo} séance(s)`,
@@ -421,8 +417,7 @@ function weekReport() {
     `Eau : objectif atteint ${D.filter(d => (d?.water || 0) >= st.water).length}/7 jours`,
     `Sommeil : moyenne ${fmt(avg(D.map(d => d?.sleep ?? null)), 1)} h`,
     `Poids : ${w1 ? fmt(w1.w, 1) + ' kg' : '—'}${w0 && w1 && w0.d !== w1.d ? ' (' + (w1.w - w0.w > 0 ? '+' : '') + fmt(w1.w - w0.w, 1) + ' kg)' : ''}`,
-    `Dépenses : ${fmt(sp)} ${st.currency}`,
-    `Activités enfants : ${S.famDone.filter(f => ds.includes(f.date)).length}`,
+    `Activités enfants : ${S.famDone.filter(f => ds.includes(f.date)).length} · axes oubliés : ${AXES().filter(ax => !S.famDone.some(f => ds.includes(f.date) && f.x === ax.k)).map(ax => ax.n).join(', ') || 'aucun'}`,
     `Moments à deux : ${S.coupleDone.filter(d => ds.includes(d)).length}`,
     `Arabe : ${Object.values(S.cards).filter(c => ds.includes(c.last)).length} mots révisés`,
     `Sourate : ${surahStatus() ? surahStatus().s.name + ' ' + surahStatus().learned + '/' + surahStatus().s.v : '—'}`,
@@ -456,7 +451,6 @@ function parseCapture(raw) {
   if (/^(id[ée]e)\b/.test(l)) { S.ideas.push({id: uid(), date: today(), title: s.replace(/^id[ée]e\s*:?\s*/i, '').slice(0, 80), notes: s.length > 80 ? s : '', status: 'Nouvelle'}); return '💡 Idée ajoutée'; }
   if (/^(journal|note)\b/.test(l)) { d.journal = ((d.journal ? d.journal + '\n' : '') + s.replace(/^(journal|note)\s*:?\s*/i, '')); return '📝 Ajouté au journal'; }
   if (/^sanTE;/i.test(s) || /pas=|poids=/.test(l)) return importHealthText(s);
-  if (/d[ée]pens|pay[ée]|achet|riyal|sar\b/.test(l) && n != null) { S.expenses.push({id: uid(), date: today(), amount: Math.abs(n), cat: guessCat(l), note: s.replace(/d[ée]pens[ée]?s?|pay[ée]|riyals?|sar/gi, '').replace(/-?\d+(?:[.,]\d+)?/, '').trim()}); return `💰 Dépense ${fmt(n)} (${guessCat(l)})`; }
   if (/poids|p[ée]s[ée]|kg\b/.test(l) && n != null && n > 30 && n < 250) { d.weight = n; return `⚖️ Poids ${fmt(n, 1)} kg`; }
   if (/\bpas\b/.test(l) && n != null) { d.steps = n; return `👟 ${fmt(n)} pas`; }
   if (/dormi|sommeil/.test(l) && n != null) { d.sleep = n; return `😴 Sommeil ${n} h`; }
@@ -516,14 +510,16 @@ const A = {
   addSaving: () => { const n = val('sN'), t = num(val('sT')); if (!n || !t) return toast('Nom et objectif'); S.savings.push({id: uid(), name: n, target: t, cur: num(val('sC')) || 0}); },
   addToSaving: e => { const s = S.savings.find(x => x.id === e.dataset.id), v = num(val('sv_' + e.dataset.id)); if (s && v) { s.cur += v; track('action/epargne'); toast('Bravo 👏'); } },
   delSaving: e => { if (confirm('Supprimer cet objectif ?')) S.savings = S.savings.filter(x => x.id !== e.dataset.id); },
-  addProject: () => { const n = val('pN'); if (!n) return; S.projects.push({id: uid(), name: n, amount: num(val('pA')), date: val('pD'), notes: val('pT'), status: 'Idée'}); },
+  addProject: () => { const n = val('pN'); if (!n) return; S.projects.push({id: uid(), name: n, notes: val('pT'), next: val('pX'), status: 'Idée'}); },
   delProject: e => { if (confirm('Supprimer ?')) S.projects = S.projects.filter(x => x.id !== e.dataset.id); },
-  addIdea: () => { const t = val('iT'); if (!t) return; S.ideas.push({id: uid(), date: today(), title: t, notes: val('iN'), status: 'Nouvelle'}); track('action/idee'); },
+  addIdea: () => { const t = val('iT'); if (!t) return; S.ideas.push({id: uid(), date: today(), title: t, notes: val('iN'), next: val('iX'), status: 'Nouvelle'}); track('action/idee'); },
   delIdea: e => { if (confirm('Supprimer ?')) S.ideas = S.ideas.filter(x => x.id !== e.dataset.id); },
   copyIdeas: () => copy('Mes idées business :\n' + S.ideas.map(i => `- ${i.title} [${i.status}, potentiel ${i.pot || 3}/5, effort ${i.eff || 3}/5, capital ${i.cap || 3}/5] ${i.notes || ''}`).join('\n') + '\nAide-moi à les prioriser et propose un premier test pour la meilleure.'),
-  famDone: e => { S.famDone.push({kid: e.dataset.kid, a: e.dataset.a, date: today()}); track('action/famille'); toast('👏 Bravo papa !'); },
-  famCat: e => famCat = e.dataset.v || null,
+  famDone: e => { e.dataset.kid.split(',').forEach(kid => S.famDone.push({kid, a: e.dataset.a, x: e.dataset.x || P?.activities.find(a => a.id === e.dataset.a)?.x, date: today()})); track('action/famille'); toast('👏 Bravo papa !'); },
   famShuffle: () => famSeed++,
+  goalDone: e => { const g = ((S.goals ||= {})[e.dataset.g] ||= {})[goalKey()] ||= {}; const o = g[e.dataset.x] ||= {}; o.done = !o.done; if (o.done) toast('🎉 Objectif atteint !'); },
+  goalSugg: e => { const g = ((S.goals ||= {})[e.dataset.g] ||= {})[goalKey()] ||= {}; g[e.dataset.x] = {t: e.dataset.t}; },
+  nextDone: e => { const L = e.dataset.kind === 'Idée' ? S.ideas : S.projects, x = L.find(y => y.id === e.dataset.id); if (x) { x.log = (x.log || []).concat({d: today(), t: x.next}); x.next = ''; x.nextDate = ''; toast('✓ Fait — ajoute la suivante'); } },
   milestone: e => { const m = S.milestones[e.dataset.kid] ||= {}; if (m[e.dataset.k]) delete m[e.dataset.k]; else { m[e.dataset.k] = today(); toast('🎉 Bravo !'); } },
   coupleDone: () => { S.coupleDone.push(today()); track('action/couple'); toast('❤️'); },
   startFlash: () => { tab = 'apprendre'; sub.apprendre = 'arabe'; const l = dueCards(); if (!l.length) return toast('Rien à réviser aujourd\'hui 👌'); flash = {list: l.sort(() => Math.random() - .5), i: 0, show: false, ok: 0}; track('action/arabe'); },
@@ -648,8 +644,6 @@ async function ghSync(manual) {
       }
       if (n) toast('⌚ Apple Santé synchronisée'); else if (manual) toast('Connexion OK ✅ Rien de nouveau');
     }
-    // Plan budget (privé)
-    const pr = await gh('plan.json', {raw: true}); if (pr.ok) { try { const t = await pr.text(); JSON.parse(t); localStorage.setItem('fa_plan', t); } catch (e) {} }
     // Boîte de réception : mises à jour préparées par Claude
     const ib = await gh('inbox');
     if (ib.ok) {
@@ -710,6 +704,8 @@ document.addEventListener('change', e => {
   if (a.id === 'fileIn' && a.files[0]) { const rd = new FileReader(); rd.onload = () => { try { const d = JSON.parse(rd.result); if (!d.days) throw 0; if (confirm('Remplacer les données actuelles par cette sauvegarde ?')) { S = Object.assign(defaults(), d); save(); render(); toast('Sauvegarde restaurée'); } } catch (x) { toast('Fichier invalide'); } }; rd.readAsText(a.files[0]); return; }
   const map = {projStatus: S.projects, ideaStatus: S.ideas, jobStatus: S.jobs};
   if (map[a.dataset.act]) { map[a.dataset.act].find(x => x.id === id).status = a.value; save(); render(); }
+  if (a.dataset.next || a.dataset.nextdate) { const L = (a.dataset.next || a.dataset.nextdate) === 'i' ? S.ideas : S.projects, x = L.find(y => y.id === id); if (x) { if (a.dataset.next) x.next = a.value.trim(); else x.nextDate = a.value; save(); } }
+  if (a.dataset.goal) { const g = ((S.goals ||= {})[a.dataset.goal] ||= {})[goalKey()] ||= {}; (g[a.dataset.x] ||= {}).t = a.value.trim(); save(); }
   if (a.dataset.act === 'qOpt') { const k = {tr: 'qTr', fr: 'qFr', hide: 'qHide'}[a.dataset.k]; S.flags[k] = a.checked; save(); render(); }
   if (a.dataset.act === 'ideaScore') { S.ideas.find(x => x.id === id)[a.dataset.k] = +a.value; save(); render(); }
   if (a.dataset.act === 'skillProg') { S.skills.find(x => x.id === id).prog = +a.value; save(); render(); }

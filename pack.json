@@ -73,7 +73,8 @@
     60
    ],
    "c": "Lettres",
-   "d": "Choisis une lettre (ex : la 1re lettre de son prénom). Trouvez ensemble 3 objets dans la maison qui commencent par ce son."
+   "d": "Choisis une lettre (ex : la 1re lettre de son prénom). Trouvez ensemble 3 objets dans la maison qui commencent par ce son.",
+   "x": "cog"
   },
   {
    "id": "a2",
@@ -83,7 +84,8 @@
     72
    ],
    "c": "Lettres",
-   "d": "Formez les lettres de son prénom en pâte à modeler. Elle touche et répète le son de chaque lettre."
+   "d": "Formez les lettres de son prénom en pâte à modeler. Elle touche et répète le son de chaque lettre.",
+   "x": "cog"
   },
   {
    "id": "a3",
@@ -93,7 +95,8 @@
     60
    ],
    "c": "Lettres",
-   "d": "5 min par jour : tu nommes une lettre, elle la retrouve. Commence par 3-4 lettres seulement."
+   "d": "5 min par jour : tu nommes une lettre, elle la retrouve. Commence par 3-4 lettres seulement.",
+   "x": "cog"
   },
   {
    "id": "a4",
@@ -103,7 +106,8 @@
     72
    ],
    "c": "Lettres",
-   "d": "Un plateau de farine ou de sable : elle trace des lignes, des ronds, puis des lettres avec le doigt."
+   "d": "Un plateau de farine ou de sable : elle trace des lignes, des ronds, puis des lettres avec le doigt.",
+   "x": "cog"
   },
   {
    "id": "a5",
@@ -113,7 +117,8 @@
     72
    ],
    "c": "Langage",
-   "d": "Une chanson d'alphabet par langue, en alternance chaque jour. Le chant aide énormément la mémoire."
+   "d": "Une chanson d'alphabet par langue, en alternance chaque jour. Le chant aide énormément la mémoire.",
+   "x": "lang"
   },
   {
    "id": "a6",
@@ -123,7 +128,8 @@
     72
    ],
    "c": "Langage",
-   "d": "Pendant l'histoire, demande 'qu'est-ce que tu vois ?' et 'qu'est-ce qui va se passer ?'"
+   "d": "Pendant l'histoire, demande 'qu'est-ce que tu vois ?' et 'qu'est-ce qui va se passer ?'",
+   "x": "lang"
   },
   {
    "id": "a7",
@@ -133,7 +139,8 @@
     48
    ],
    "c": "Langage",
-   "d": "Montre une image et dis le mot en français, en darija et en anglais. Elle choisit la langue pour répondre."
+   "d": "Montre une image et dis le mot en français, en darija et en anglais. Elle choisit la langue pour répondre.",
+   "x": "lang"
   },
   {
    "id": "a8",
@@ -143,7 +150,8 @@
     60
    ],
    "c": "Chiffres",
-   "d": "Comptez à voix haute les marches, les voitures, les dattes… En français puis en arabe (wahed, jouj, tlata…)."
+   "d": "Comptez à voix haute les marches, les voitures, les dattes… En français puis en arabe (wahed, jouj, tlata…).",
+   "x": "cog"
   },
   {
    "id": "a9",
@@ -153,7 +161,8 @@
     48
    ],
    "c": "Logique",
-   "d": "Mélange des objets de 3 couleurs et demande-lui de les trier dans 3 bols."
+   "d": "Mélange des objets de 3 couleurs et demande-lui de les trier dans 3 bols.",
+   "x": "cog"
   },
   {
    "id": "a10",
@@ -163,7 +172,8 @@
     60
    ],
    "c": "Logique",
-   "d": "Commence petit, félicite l'effort plutôt que la réussite."
+   "d": "Commence petit, félicite l'effort plutôt que la réussite.",
+   "x": "cog"
   },
   {
    "id": "a11",
@@ -173,7 +183,8 @@
     60
    ],
    "c": "Vélo",
-   "d": "Étape 1 du vélo : la draisienne. 10-15 min, d'abord marcher assise, puis pousser et lever les pieds. Casque obligatoire."
+   "d": "Étape 1 du vélo : la draisienne. 10-15 min, d'abord marcher assise, puis pousser et lever les pieds. Casque obligatoire.",
+   "x": "gm"
   },
   {
    "id": "a12",
@@ -183,7 +194,8 @@
     72
    ],
    "c": "Vélo",
-   "d": "Marcher sur une ligne au sol, tenir sur un pied 3 secondes : prépare l'équilibre pour le vélo."
+   "d": "Marcher sur une ligne au sol, tenir sur un pied 3 secondes : prépare l'équilibre pour le vélo.",
+   "x": "gm"
   },
   {
    "id": "a13",
@@ -193,7 +205,8 @@
     72
    ],
    "c": "Vélo",
-   "d": "Quand elle pousse bien : défi de glisser pieds levés en comptant jusqu'à 3, puis 5."
+   "d": "Quand elle pousse bien : défi de glisser pieds levés en comptant jusqu'à 3, puis 5.",
+   "x": "gm"
   },
   {
    "id": "a14",
@@ -203,7 +216,8 @@
     84
    ],
    "c": "Vélo",
-   "d": "Quand elle glisse 5 s sur la draisienne : passage au vélo sans roulettes, sur une légère pente douce."
+   "d": "Quand elle glisse 5 s sur la draisienne : passage au vélo sans roulettes, sur une légère pente douce.",
+   "x": "gm"
   },
   {
    "id": "a15",
@@ -213,7 +227,8 @@
     48
    ],
    "c": "Natation",
-   "d": "Dans le bain ou la piscine : souffler des bulles dans l'eau. Base de la respiration en natation."
+   "d": "Dans le bain ou la piscine : souffler des bulles dans l'eau. Base de la respiration en natation.",
+   "x": "gm"
   },
   {
    "id": "a16",
@@ -223,7 +238,8 @@
     60
    ],
    "c": "Natation",
-   "d": "Arroser doucement le visage en jouant, puis mettre le menton, la bouche, le nez dans l'eau. Jamais forcer."
+   "d": "Arroser doucement le visage en jouant, puis mettre le menton, la bouche, le nez dans l'eau. Jamais forcer.",
+   "x": "gm"
   },
   {
    "id": "a17",
@@ -233,7 +249,8 @@
     60
    ],
    "c": "Natation",
-   "d": "Elle tient le bord ou tes mains, et fait 'la grenouille' puis les battements de jambes."
+   "d": "Elle tient le bord ou tes mains, et fait 'la grenouille' puis les battements de jambes.",
+   "x": "gm"
   },
   {
    "id": "a18",
@@ -243,7 +260,8 @@
     72
    ],
    "c": "Natation",
-   "d": "Cherche un cours parent-enfant ou enfant à Riyad (compounds, clubs). Idéal entre 3 et 4 ans."
+   "d": "Cherche un cours parent-enfant ou enfant à Riyad (compounds, clubs). Idéal entre 3 et 4 ans.",
+   "x": "gm"
   },
   {
    "id": "a19",
@@ -253,7 +271,8 @@
     84
    ],
    "c": "Natation",
-   "d": "Ta main sous sa tête, oreilles dans l'eau, ventre vers le ciel. Le premier pas vers l'autonomie."
+   "d": "Ta main sous sa tête, oreilles dans l'eau, ventre vers le ciel. Le premier pas vers l'autonomie.",
+   "x": "gm"
   },
   {
    "id": "a20",
@@ -263,7 +282,8 @@
     60
    ],
    "c": "Motricité",
-   "d": "Coussins, tunnel, chaise à contourner : un mini parcours dans le salon. Chronomètre pour rire."
+   "d": "Coussins, tunnel, chaise à contourner : un mini parcours dans le salon. Chronomètre pour rire.",
+   "x": "gm"
   },
   {
    "id": "a21",
@@ -273,7 +293,8 @@
     72
    ],
    "c": "Motricité",
-   "d": "Ballon mou à 1 m, puis 2 m. Coordination œil-main."
+   "d": "Ballon mou à 1 m, puis 2 m. Coordination œil-main.",
+   "x": "gm"
   },
   {
    "id": "a22",
@@ -283,7 +304,8 @@
     84
    ],
    "c": "Autonomie",
-   "d": "Elle verse, mélange, compte les œufs. Ex : pancakes protéinés du week-end."
+   "d": "Elle verse, mélange, compte les œufs. Ex : pancakes protéinés du week-end.",
+   "x": "auto"
   },
   {
    "id": "a23",
@@ -293,7 +315,8 @@
     60
    ],
    "c": "Autonomie",
-   "d": "Une chanson = le temps de ranger les jouets. Responsabilise sans conflit."
+   "d": "Une chanson = le temps de ranger les jouets. Responsabilise sans conflit.",
+   "x": "auto"
   },
   {
    "id": "a24",
@@ -303,7 +326,8 @@
     48
    ],
    "c": "Créativité",
-   "d": "Grande feuille au sol, peinture lavable. Nomme les couleurs dans les 3 langues."
+   "d": "Grande feuille au sol, peinture lavable. Nomme les couleurs dans les 3 langues.",
+   "x": "fm"
   },
   {
    "id": "a25",
@@ -313,7 +337,8 @@
     84
    ],
    "c": "Sortie",
-   "d": "Wadi Hanifah, parcs de Riyad ou du quartier le matin du week-end avant la chaleur : ramasser des cailloux, des feuilles, compter."
+   "d": "Wadi Hanifah, parcs de Riyad ou du quartier le matin du week-end avant la chaleur : ramasser des cailloux, des feuilles, compter.",
+   "x": "gm"
   },
   {
    "id": "a26",
@@ -323,7 +348,8 @@
     9
    ],
    "c": "Bébés",
-   "d": "Plusieurs fois par jour, 5-10 min sur le ventre avec un jouet devant eux : renforce cou, dos et bras."
+   "d": "Plusieurs fois par jour, 5-10 min sur le ventre avec un jouet devant eux : renforce cou, dos et bras.",
+   "x": "gm"
   },
   {
    "id": "a27",
@@ -333,7 +359,8 @@
     12
    ],
    "c": "Bébés",
-   "d": "Pose un jouet un peu loin pour les motiver à ramper ou à se mettre à 4 pattes."
+   "d": "Pose un jouet un peu loin pour les motiver à ramper ou à se mettre à 4 pattes.",
+   "x": "gm"
   },
   {
    "id": "a28",
@@ -343,7 +370,8 @@
     18
    ],
    "c": "Bébés",
-   "d": "Cache ton visage ou un jouet sous un tissu : développe la permanence de l'objet et les fait rire."
+   "d": "Cache ton visage ou un jouet sous un tissu : développe la permanence de l'objet et les fait rire.",
+   "x": "cog"
   },
   {
    "id": "a29",
@@ -353,7 +381,8 @@
     14
    ],
    "c": "Bébés",
-   "d": "Un panier d'objets sûrs aux textures variées (bois, tissu, cuillère en métal). Exploration sensorielle, toujours sous surveillance."
+   "d": "Un panier d'objets sûrs aux textures variées (bois, tissu, cuillère en métal). Exploration sensorielle, toujours sous surveillance.",
+   "x": "fm"
   },
   {
    "id": "a30",
@@ -363,7 +392,8 @@
     24
    ],
    "c": "Bébés",
-   "d": "Pendant le bain ou le change, nomme les parties du corps en FR, darija et anglais."
+   "d": "Pendant le bain ou le change, nomme les parties du corps en FR, darija et anglais.",
+   "x": "lang"
   },
   {
    "id": "a31",
@@ -373,7 +403,8 @@
     14
    ],
    "c": "Bébés",
-   "d": "Pose des jouets sur le canapé : ils apprennent à se hisser debout. Protège les angles."
+   "d": "Pose des jouets sur le canapé : ils apprennent à se hisser debout. Protège les angles.",
+   "x": "gm"
   },
   {
    "id": "a32",
@@ -383,7 +414,8 @@
     18
    ],
    "c": "Bébés",
-   "d": "Gobelets ou cubes : tu empiles, ils renversent. Cause-effet + motricité fine."
+   "d": "Gobelets ou cubes : tu empiles, ils renversent. Cause-effet + motricité fine.",
+   "x": "fm"
   },
   {
    "id": "a33",
@@ -393,7 +425,8 @@
     36
    ],
    "c": "Bébés",
-   "d": "Séance d'éveil aquatique bébé (eau chauffée). Renseigne-toi sur les clubs à Riyad ; sinon jeux d'eau dans le bain."
+   "d": "Séance d'éveil aquatique bébé (eau chauffée). Renseigne-toi sur les clubs à Riyad ; sinon jeux d'eau dans le bain.",
+   "x": "gm"
   },
   {
    "id": "a34",
@@ -403,7 +436,8 @@
     36
    ],
    "c": "Bébés",
-   "d": "Taper sur une casserole avec une cuillère en bois au rythme d'une chanson."
+   "d": "Taper sur une casserole avec une cuillère en bois au rythme d'une chanson.",
+   "x": "val"
   },
   {
    "id": "a35",
@@ -413,7 +447,8 @@
     15
    ],
    "c": "Bébés",
-   "d": "Tiens-les par les deux mains et marche avec eux quelques pas, pieds nus de préférence."
+   "d": "Tiens-les par les deux mains et marche avec eux quelques pas, pieds nus de préférence.",
+   "x": "gm"
   },
   {
    "id": "a36",
@@ -423,7 +458,8 @@
     36
    ],
    "c": "Fratrie",
-   "d": "L'aîné(e) montre un jouet ou chante pour les jumeaux : elle se sent grande et ils adorent."
+   "d": "L'aîné(e) montre un jouet ou chante pour les jumeaux : elle se sent grande et ils adorent.",
+   "x": "soc"
   },
   {
    "id": "a37",
@@ -433,7 +469,8 @@
     72
    ],
    "c": "Langage",
-   "d": "Une lettre arabe par semaine : son, forme, un mot (ب = باب, bab, la porte)."
+   "d": "Une lettre arabe par semaine : son, forme, un mot (ب = باب, bab, la porte).",
+   "x": "val"
   },
   {
    "id": "a38",
@@ -443,7 +480,8 @@
     72
    ],
    "c": "Émotions",
-   "d": "Mime une émotion (content, triste, fâché), elle devine et la nomme."
+   "d": "Mime une émotion (content, triste, fâché), elle devine et la nomme.",
+   "x": "soc"
   },
   {
    "id": "a39",
@@ -453,7 +491,8 @@
     60
    ],
    "c": "Langage",
-   "d": "Pendant une balade : 'j'entends une voiture, un oiseau…' Elle répète et complète."
+   "d": "Pendant une balade : 'j'entends une voiture, un oiseau…' Elle répète et complète.",
+   "x": "lang"
   },
   {
    "id": "a40",
@@ -463,7 +502,338 @@
     84
    ],
    "c": "Famille",
-   "d": "Elle montre son dessin ou sa nouvelle compétence à ses grands-parents."
+   "d": "Elle montre son dessin ou sa nouvelle compétence à ses grands-parents.",
+   "x": "soc"
+  },
+  {
+   "id": "b1",
+   "t": "Pinces à linge",
+   "a": [
+    30,
+    60
+   ],
+   "c": "Motricité fine",
+   "x": "fm",
+   "d": "Accrocher des pinces à linge sur le bord d'une boîte : muscle la pince pouce-index pour l'écriture."
+  },
+  {
+   "id": "b2",
+   "t": "Enfiler de grosses perles",
+   "a": [
+    30,
+    60
+   ],
+   "c": "Motricité fine",
+   "x": "fm",
+   "d": "Perles en bois sur un lacet épais. Comptez-les en même temps."
+  },
+  {
+   "id": "b3",
+   "t": "Gommettes sur une ligne",
+   "a": [
+    24,
+    48
+   ],
+   "c": "Motricité fine",
+   "x": "fm",
+   "d": "Trace un trait, elle colle des gommettes dessus : précision + préparation au tracé."
+  },
+  {
+   "id": "b4",
+   "t": "Découpage avec ciseaux enfant",
+   "a": [
+    36,
+    72
+   ],
+   "c": "Motricité fine",
+   "x": "fm",
+   "d": "Ciseaux à bout rond : couper des bandes de papier, puis suivre un trait."
+  },
+  {
+   "id": "b5",
+   "t": "Tracer des lignes et des ronds",
+   "a": [
+    30,
+    60
+   ],
+   "c": "Motricité fine",
+   "x": "fm",
+   "d": "Gros crayons ou craies : lignes, vagues, ronds. Base de l'écriture."
+  },
+  {
+   "id": "b6",
+   "t": "Transvaser avec une cuillère",
+   "a": [
+    20,
+    48
+   ],
+   "c": "Motricité fine",
+   "x": "fm",
+   "d": "Riz ou lentilles d'un bol à l'autre avec une cuillère : concentration et coordination."
+  },
+  {
+   "id": "b7",
+   "t": "Attraper et passer d'une main à l'autre",
+   "a": [
+    5,
+    10
+   ],
+   "c": "Motricité fine",
+   "x": "fm",
+   "d": "Tends un hochet : il l'attrape, puis le passe dans l'autre main."
+  },
+  {
+   "id": "b8",
+   "t": "Pince pouce-index",
+   "a": [
+    8,
+    14
+   ],
+   "c": "Motricité fine",
+   "x": "fm",
+   "d": "Petits morceaux de nourriture adaptés (banane, pain mou) à attraper seul, sous surveillance."
+  },
+  {
+   "id": "b9",
+   "t": "S'habiller seule (une pièce)",
+   "a": [
+    30,
+    60
+   ],
+   "c": "Autonomie",
+   "x": "auto",
+   "d": "Commence par une pièce facile : chaussettes ou pantalon. Laisse-lui le temps, félicite l'effort."
+  },
+  {
+   "id": "b10",
+   "t": "Se laver les mains seule",
+   "a": [
+    24,
+    48
+   ],
+   "c": "Autonomie",
+   "x": "auto",
+   "d": "Marchepied au lavabo, chanson de 20 secondes, savon, rinçage, essuyage."
+  },
+  {
+   "id": "b11",
+   "t": "Verser son eau",
+   "a": [
+    30,
+    60
+   ],
+   "c": "Autonomie",
+   "x": "auto",
+   "d": "Petite carafe légère et verre : elle se sert à table. Prévoir l'éponge."
+  },
+  {
+   "id": "b12",
+   "t": "Ranger ses chaussures",
+   "a": [
+    24,
+    48
+   ],
+   "c": "Autonomie",
+   "x": "auto",
+   "d": "Un emplacement fixe avec une photo des chaussures : elle les range en rentrant."
+  },
+  {
+   "id": "b13",
+   "t": "Boire au gobelet",
+   "a": [
+    8,
+    18
+   ],
+   "c": "Autonomie",
+   "x": "auto",
+   "d": "Gobelet ouvert avec un peu d'eau pendant le repas : tu le tiens avec lui au début."
+  },
+  {
+   "id": "b14",
+   "t": "Manger avec les doigts",
+   "a": [
+    7,
+    14
+   ],
+   "c": "Autonomie",
+   "x": "auto",
+   "d": "Morceaux fondants à prendre seul : autonomie et motricité fine."
+  },
+  {
+   "id": "b15",
+   "t": "Jeu du chacun son tour",
+   "a": [
+    30,
+    60
+   ],
+   "c": "Émotions & social",
+   "x": "soc",
+   "d": "Petit jeu de société simple (memory, dés) : apprendre à attendre et à perdre."
+  },
+  {
+   "id": "b16",
+   "t": "Faire semblant (dînette, docteur)",
+   "a": [
+    24,
+    60
+   ],
+   "c": "Émotions & social",
+   "x": "soc",
+   "d": "Jeu d'imitation : elle joue la maman, le docteur… Tu suis son scénario."
+  },
+  {
+   "id": "b17",
+   "t": "Nommer l'émotion du moment",
+   "a": [
+    24,
+    60
+   ],
+   "c": "Émotions & social",
+   "x": "soc",
+   "d": "Quand elle pleure ou rit : « tu es triste parce que… ». Elle apprend à mettre des mots."
+  },
+  {
+   "id": "b18",
+   "t": "Imiter les sourires et sons",
+   "a": [
+    0,
+    12
+   ],
+   "c": "Émotions & social",
+   "x": "soc",
+   "d": "Face à face, souris et imite ses sons : il « répond ». Base du lien et du langage."
+  },
+  {
+   "id": "b19",
+   "t": "Câlin-lecture avec les jumeaux",
+   "a": [
+    24,
+    60
+   ],
+   "c": "Émotions & social",
+   "x": "soc",
+   "d": "Elle « lit » un livre d'images aux jumeaux, assise contre toi."
+  },
+  {
+   "id": "b20",
+   "t": "Bismillah avant de manger",
+   "a": [
+    18,
+    72
+   ],
+   "c": "Valeurs & culture",
+   "x": "val",
+   "d": "Dis-le ensemble avant chaque repas, puis Alhamdulillah après. Le rituel s'installe tout seul."
+  },
+  {
+   "id": "b21",
+   "t": "Petite doua du coucher",
+   "a": [
+    24,
+    72
+   ],
+   "c": "Valeurs & culture",
+   "x": "val",
+   "d": "Une phrase courte chaque soir avant de dormir, toujours la même."
+  },
+  {
+   "id": "b22",
+   "t": "Histoire courte de prophète",
+   "a": [
+    30,
+    72
+   ],
+   "c": "Valeurs & culture",
+   "x": "val",
+   "d": "Version enfant (Nouh et l'arche, Younous et la baleine) avec un livre illustré."
+  },
+  {
+   "id": "b23",
+   "t": "Partager et donner",
+   "a": [
+    24,
+    72
+   ],
+   "c": "Valeurs & culture",
+   "x": "val",
+   "d": "Elle donne un fruit ou un jouet à quelqu'un : on parle de la joie de donner."
+  },
+  {
+   "id": "b24",
+   "t": "Dire merci (chukran, shukran)",
+   "a": [
+    18,
+    48
+   ],
+   "c": "Valeurs & culture",
+   "x": "val",
+   "d": "Remercier en 3 langues : merci, shukran, thank you."
+  },
+  {
+   "id": "b25",
+   "t": "Écouter une courte sourate",
+   "a": [
+    12,
+    72
+   ],
+   "c": "Valeurs & culture",
+   "x": "val",
+   "d": "Al-Fatiha ou Al-Ikhlas en fond pendant un moment calme ; elle répète quelques mots."
+  },
+  {
+   "id": "b26",
+   "t": "Berceuse ou nachid douce",
+   "a": [
+    0,
+    24
+   ],
+   "c": "Valeurs & culture",
+   "x": "val",
+   "d": "Chanter la même berceuse ou nachid au coucher : repère apaisant."
+  },
+  {
+   "id": "b27",
+   "t": "Raconter sa journée",
+   "a": [
+    30,
+    72
+   ],
+   "c": "Langage",
+   "x": "lang",
+   "d": "Le soir : « qu'est-ce que tu as fait aujourd'hui ? » Aide-la avec des questions simples."
+  },
+  {
+   "id": "b28",
+   "t": "Chanson à gestes en arabe",
+   "a": [
+    18,
+    60
+   ],
+   "c": "Langage",
+   "x": "lang",
+   "d": "Une comptine arabe avec gestes, répétée toute la semaine."
+  },
+  {
+   "id": "b29",
+   "t": "Grand / petit, plus / moins",
+   "a": [
+    24,
+    48
+   ],
+   "c": "Cognitif",
+   "x": "cog",
+   "d": "Compare des objets : le plus grand, le plus petit, plus de dattes, moins de dattes."
+  },
+  {
+   "id": "b30",
+   "t": "Formes géométriques",
+   "a": [
+    24,
+    48
+   ],
+   "c": "Cognitif",
+   "x": "cog",
+   "d": "Rond, carré, triangle : trouve-les dans la maison."
   }
  ],
  "couple": [
@@ -485,7 +855,8 @@
    "a": [
     2,
     4
-   ]
+   ],
+   "x": "gm"
   },
   {
    "k": "retourne",
@@ -493,7 +864,8 @@
    "a": [
     4,
     7
-   ]
+   ],
+   "x": "gm"
   },
   {
    "k": "assis",
@@ -501,7 +873,8 @@
    "a": [
     6,
     9
-   ]
+   ],
+   "x": "gm"
   },
   {
    "k": "4pattes",
@@ -509,7 +882,8 @@
    "a": [
     7,
     11
-   ]
+   ],
+   "x": "gm"
   },
   {
    "k": "debout",
@@ -517,7 +891,8 @@
    "a": [
     8,
     12
-   ]
+   ],
+   "x": "gm"
   },
   {
    "k": "pas",
@@ -525,7 +900,8 @@
    "a": [
     10,
     16
-   ]
+   ],
+   "x": "gm"
   },
   {
    "k": "mot1",
@@ -533,7 +909,8 @@
    "a": [
     10,
     15
-   ]
+   ],
+   "x": "lang"
   },
   {
    "k": "phrase2",
@@ -541,7 +918,8 @@
    "a": [
     18,
     26
-   ]
+   ],
+   "x": "lang"
   },
   {
    "k": "propre",
@@ -549,7 +927,8 @@
    "a": [
     24,
     40
-   ]
+   ],
+   "x": "auto"
   },
   {
    "k": "draisienne",
@@ -557,7 +936,8 @@
    "a": [
     24,
     42
-   ]
+   ],
+   "x": "gm"
   },
   {
    "k": "lettres5",
@@ -565,7 +945,8 @@
    "a": [
     30,
     48
-   ]
+   ],
+   "x": "cog"
   },
   {
    "k": "prenom",
@@ -573,7 +954,8 @@
    "a": [
     30,
     54
-   ]
+   ],
+   "x": "cog"
   },
   {
    "k": "compte10",
@@ -581,7 +963,8 @@
    "a": [
     30,
     54
-   ]
+   ],
+   "x": "cog"
   },
   {
    "k": "visage",
@@ -589,7 +972,8 @@
    "a": [
     30,
     54
-   ]
+   ],
+   "x": "gm"
   },
   {
    "k": "flotte",
@@ -597,7 +981,8 @@
    "a": [
     36,
     60
-   ]
+   ],
+   "x": "gm"
   },
   {
    "k": "velo",
@@ -605,7 +990,8 @@
    "a": [
     42,
     84
-   ]
+   ],
+   "x": "gm"
   },
   {
    "k": "nage",
@@ -613,7 +999,8 @@
    "a": [
     48,
     84
-   ]
+   ],
+   "x": "gm"
   },
   {
    "k": "alphabet",
@@ -621,7 +1008,8 @@
    "a": [
     48,
     72
-   ]
+   ],
+   "x": "cog"
   },
   {
    "k": "ecritprenom",
@@ -629,7 +1017,143 @@
    "a": [
     48,
     72
-   ]
+   ],
+   "x": "fm"
+  },
+  {
+   "k": "pince",
+   "t": "Pince pouce-index",
+   "a": [
+    8,
+    12
+   ],
+   "x": "fm"
+  },
+  {
+   "k": "crayon",
+   "t": "Tient un crayon et gribouille",
+   "a": [
+    15,
+    24
+   ],
+   "x": "fm"
+  },
+  {
+   "k": "rond",
+   "t": "Dessine un rond",
+   "a": [
+    30,
+    42
+   ],
+   "x": "fm"
+  },
+  {
+   "k": "ciseaux",
+   "t": "Utilise des ciseaux",
+   "a": [
+    36,
+    54
+   ],
+   "x": "fm"
+  },
+  {
+   "k": "cuillere",
+   "t": "Mange seul à la cuillère",
+   "a": [
+    15,
+    24
+   ],
+   "x": "auto"
+  },
+  {
+   "k": "habille",
+   "t": "S'habille seul (simple)",
+   "a": [
+    36,
+    54
+   ],
+   "x": "auto"
+  },
+  {
+   "k": "mains",
+   "t": "Se lave les mains seul",
+   "a": [
+    30,
+    42
+   ],
+   "x": "auto"
+  },
+  {
+   "k": "sourire",
+   "t": "Sourit en réponse",
+   "a": [
+    1,
+    3
+   ],
+   "x": "soc"
+  },
+  {
+   "k": "partage",
+   "t": "Partage un jouet",
+   "a": [
+    30,
+    48
+   ],
+   "x": "soc"
+  },
+  {
+   "k": "emotions",
+   "t": "Nomme 3 émotions",
+   "a": [
+    36,
+    54
+   ],
+   "x": "soc"
+  },
+  {
+   "k": "bismillah",
+   "t": "Dit Bismillah avant de manger",
+   "a": [
+    24,
+    42
+   ],
+   "x": "val"
+  },
+  {
+   "k": "ikhlas",
+   "t": "Récite Al-Ikhlas",
+   "a": [
+    36,
+    72
+   ],
+   "x": "val"
+  },
+  {
+   "k": "merci3",
+   "t": "Dit merci en 2 langues",
+   "a": [
+    24,
+    42
+   ],
+   "x": "val"
+  },
+  {
+   "k": "bilingue",
+   "t": "Comprend 2 langues",
+   "a": [
+    18,
+    36
+   ],
+   "x": "lang"
+  },
+  {
+   "k": "couleurs",
+   "t": "Connaît 4 couleurs",
+   "a": [
+    30,
+    42
+   ],
+   "x": "cog"
   }
  ],
  "arabic": [
@@ -2759,6 +3283,189 @@
    "k": 250,
    "p": 4,
    "c": "Desserts"
+  }
+ ],
+ "axes": [
+  {
+   "k": "lang",
+   "n": "Langage & langues",
+   "e": "🗣️"
+  },
+  {
+   "k": "cog",
+   "n": "Cognitif",
+   "e": "🔤"
+  },
+  {
+   "k": "gm",
+   "n": "Motricité globale",
+   "e": "🏃"
+  },
+  {
+   "k": "fm",
+   "n": "Motricité fine",
+   "e": "✋"
+  },
+  {
+   "k": "soc",
+   "n": "Émotions & social",
+   "e": "💛"
+  },
+  {
+   "k": "auto",
+   "n": "Autonomie",
+   "e": "🧦"
+  },
+  {
+   "k": "val",
+   "n": "Valeurs & culture",
+   "e": "🌙"
+  }
+ ],
+ "goals": [
+  {
+   "x": "lang",
+   "a": [
+    24,
+    48
+   ],
+   "t": "Apprendre 10 mots nouveaux (FR/AR/EN)"
+  },
+  {
+   "x": "cog",
+   "a": [
+    24,
+    48
+   ],
+   "t": "Reconnaître 5 lettres"
+  },
+  {
+   "x": "cog",
+   "a": [
+    36,
+    60
+   ],
+   "t": "Compter jusqu'à 10"
+  },
+  {
+   "x": "gm",
+   "a": [
+    24,
+    48
+   ],
+   "t": "Glisser 3 secondes en draisienne"
+  },
+  {
+   "x": "gm",
+   "a": [
+    24,
+    48
+   ],
+   "t": "Mettre le visage dans l'eau"
+  },
+  {
+   "x": "fm",
+   "a": [
+    24,
+    48
+   ],
+   "t": "Tracer un rond seule"
+  },
+  {
+   "x": "soc",
+   "a": [
+    24,
+    60
+   ],
+   "t": "Nommer content / triste / fâché"
+  },
+  {
+   "x": "auto",
+   "a": [
+    24,
+    48
+   ],
+   "t": "Se laver les mains seule"
+  },
+  {
+   "x": "auto",
+   "a": [
+    30,
+    54
+   ],
+   "t": "Mettre ses chaussettes seule"
+  },
+  {
+   "x": "val",
+   "a": [
+    24,
+    60
+   ],
+   "t": "Bismillah à chaque repas"
+  },
+  {
+   "x": "lang",
+   "a": [
+    6,
+    15
+   ],
+   "t": "Babillage : 3 syllabes répétées (ba-ba, ma-ma)"
+  },
+  {
+   "x": "gm",
+   "a": [
+    6,
+    12
+   ],
+   "t": "Tenir assis seul / ramper"
+  },
+  {
+   "x": "gm",
+   "a": [
+    9,
+    15
+   ],
+   "t": "Se mettre debout avec appui"
+  },
+  {
+   "x": "fm",
+   "a": [
+    6,
+    12
+   ],
+   "t": "Passer un objet d'une main à l'autre"
+  },
+  {
+   "x": "soc",
+   "a": [
+    6,
+    12
+   ],
+   "t": "Jouer à coucou-caché"
+  },
+  {
+   "x": "auto",
+   "a": [
+    7,
+    14
+   ],
+   "t": "Manger des morceaux avec les doigts"
+  },
+  {
+   "x": "val",
+   "a": [
+    0,
+    24
+   ],
+   "t": "Même berceuse/nachid chaque soir"
+  },
+  {
+   "x": "cog",
+   "a": [
+    6,
+    14
+   ],
+   "t": "Chercher un jouet caché sous un tissu"
   }
  ]
 }
