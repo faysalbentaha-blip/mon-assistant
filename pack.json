@@ -1,0 +1,2764 @@
+{
+ "version": "2026-Q4.2",
+ "published": "2026-11-28",
+ "nextUpdate": "2027-02-28",
+ "tips": {
+  "nutrition": [
+   "Vise 30 à 40 g de protéines par repas plutôt qu'un gros apport le soir : le muscle les utilise mieux réparties.",
+   "Petit-déj protéiné rapide : 3 œufs + labneh ou yaourt grec = ~30 g de protéines.",
+   "Poulet grillé (shawarma sans sauce, assiette) : ~35-40 g de protéines par portion, bon choix au resto.",
+   "Le laban et le skyr sont des collations protéinées faciles à trouver partout à Riyad.",
+   "Lentilles et pois chiches : protéines + fibres, mais compte-les à ~9 g / 100 g cuits, pas plus.",
+   "Une poignée d'amandes (30 g) = 6 g de protéines mais 170 kcal : bonus, pas base.",
+   "Thon en boîte au naturel : ~25 g de protéines par boîte, idéal au bureau.",
+   "Remplir la moitié de l'assiette de légumes aide à perdre du poids sans compter les calories.",
+   "Les jus de fruits et le café latte sucré ajoutent vite 200-400 kcal : à surveiller en premier.",
+   "Les dattes sont saines mais denses : 3 dattes ≈ 200 kcal.",
+   "Shake de whey après la séance si tu n'atteins pas ton objectif : ~25 g en 30 secondes.",
+   "Le soir, une portion de protéines + légumes, et les glucides plutôt autour de l'entraînement."
+  ],
+  "hydratation": [
+   "À Riyad, vise au moins 3 L par jour, plus 500 ml par heure de sport.",
+   "Une gourde de 1 L remplie 3 fois = objectif atteint sans compter.",
+   "Urine claire = bonne hydratation ; foncée = bois maintenant.",
+   "Après une grosse séance en chaleur, ajoute une pincée de sel ou un électrolyte sans sucre.",
+   "Un grand verre d'eau au réveil avant le café.",
+   "Le café et le thé comptent partiellement, mais ne remplacent pas l'eau."
+  ],
+  "sport": [
+   "3 séances de renforcement par semaine suffisent pour progresser : qualité > quantité.",
+   "Marche après le dîner (15-20 min) : aide la glycémie et ajoute ~2 000 pas.",
+   "Progression : ajoute 1 répétition ou un peu de charge chaque semaine sur les exercices de base.",
+   "Si pas le temps : 20 min de circuit (squat, pompes, rowing, gainage) valent mieux que rien.",
+   "En été à Riyad, programme le cardio tôt le matin ou en salle.",
+   "Le gainage protège ton dos, surtout avec beaucoup d'heures en voiture.",
+   "Pour perdre du poids : l'alimentation fait 80 % du résultat, le sport protège le muscle.",
+   "Dors 7 h minimum les jours de muscu : la récupération se fait la nuit.",
+   "Un jour de repos actif (marche, natation légère) par semaine.",
+   "Échauffe 5-10 min avant de charger lourd."
+  ],
+  "vitamines": [
+   "Vitamine D : carence fréquente dans le Golfe malgré le soleil (on vit à l'intérieur). Fais un dosage avant de supplémenter.",
+   "Oméga-3 : 2 portions de poisson gras par semaine (saumon, sardines) ou un complément si tu n'en manges pas.",
+   "Magnésium : souvent utile en cas de crampes ou de sommeil léger, à discuter avec ton médecin.",
+   "Fais un bilan sanguin annuel (vit D, B12, fer, bilan lipidique, glycémie) : ton assurance le couvre souvent.",
+   "La B12 est surtout à surveiller si tu manges peu de viande, d'œufs ou de laitages.",
+   "Les compléments complètent une alimentation, ils ne la remplacent pas.",
+   "Demande toujours l'avis d'un médecin ou pharmacien avant de combiner plusieurs compléments."
+  ],
+  "sommeil": [
+   "Même heure de coucher en semaine et le week-end : le sommeil se stabilise en 2 semaines.",
+   "Écrans coupés 30 min avant de dormir, ou au moins le mode nuit.",
+   "Chambre fraîche (19-21 °C) et sombre.",
+   "Avec des bébés, les siestes courtes (20 min) aident à compenser les nuits hachées.",
+   "Pas de café après 14 h si tu dors mal."
+  ]
+ },
+ "challenges": [
+  "Cette semaine : 3 séances de sport minimum.",
+  "Cette semaine : atteindre l'objectif d'eau 5 jours sur 7.",
+  "Cette semaine : 10 000 pas au moins 4 jours.",
+  "Cette semaine : pas de sucre ajouté en semaine.",
+  "Cette semaine : une activité 'apprentissage' par jour avec ta fille.",
+  "Cette semaine : réviser tes cartes d'arabe chaque jour.",
+  "Cette semaine : noter toutes tes dépenses, même les petites.",
+  "Cette semaine : un moment à deux avec ta femme, sans téléphone."
+ ],
+ "activities": [
+  {
+   "id": "a1",
+   "t": "Lettre du jour",
+   "a": [
+    24,
+    60
+   ],
+   "c": "Lettres",
+   "d": "Choisis une lettre (ex : la 1re lettre de son prénom). Trouvez ensemble 3 objets dans la maison qui commencent par ce son."
+  },
+  {
+   "id": "a2",
+   "t": "Lettres en pâte à modeler",
+   "a": [
+    30,
+    72
+   ],
+   "c": "Lettres",
+   "d": "Formez les lettres de son prénom en pâte à modeler. Elle touche et répète le son de chaque lettre."
+  },
+  {
+   "id": "a3",
+   "t": "Lettres magnétiques au frigo",
+   "a": [
+    24,
+    60
+   ],
+   "c": "Lettres",
+   "d": "5 min par jour : tu nommes une lettre, elle la retrouve. Commence par 3-4 lettres seulement."
+  },
+  {
+   "id": "a4",
+   "t": "Trace dans le sable ou la farine",
+   "a": [
+    30,
+    72
+   ],
+   "c": "Lettres",
+   "d": "Un plateau de farine ou de sable : elle trace des lignes, des ronds, puis des lettres avec le doigt."
+  },
+  {
+   "id": "a5",
+   "t": "Chanson de l'alphabet (FR / AR / EN)",
+   "a": [
+    24,
+    72
+   ],
+   "c": "Langage",
+   "d": "Une chanson d'alphabet par langue, en alternance chaque jour. Le chant aide énormément la mémoire."
+  },
+  {
+   "id": "a6",
+   "t": "Lecture du soir interactive",
+   "a": [
+    18,
+    72
+   ],
+   "c": "Langage",
+   "d": "Pendant l'histoire, demande 'qu'est-ce que tu vois ?' et 'qu'est-ce qui va se passer ?'"
+  },
+  {
+   "id": "a7",
+   "t": "Imagier trilingue",
+   "a": [
+    18,
+    48
+   ],
+   "c": "Langage",
+   "d": "Montre une image et dis le mot en français, en darija et en anglais. Elle choisit la langue pour répondre."
+  },
+  {
+   "id": "a8",
+   "t": "Compter les marches",
+   "a": [
+    24,
+    60
+   ],
+   "c": "Chiffres",
+   "d": "Comptez à voix haute les marches, les voitures, les dattes… En français puis en arabe (wahed, jouj, tlata…)."
+  },
+  {
+   "id": "a9",
+   "t": "Tri par couleurs",
+   "a": [
+    20,
+    48
+   ],
+   "c": "Logique",
+   "d": "Mélange des objets de 3 couleurs et demande-lui de les trier dans 3 bols."
+  },
+  {
+   "id": "a10",
+   "t": "Puzzle 4 à 12 pièces",
+   "a": [
+    24,
+    60
+   ],
+   "c": "Logique",
+   "d": "Commence petit, félicite l'effort plutôt que la réussite."
+  },
+  {
+   "id": "a11",
+   "t": "Draisienne au compound",
+   "a": [
+    24,
+    60
+   ],
+   "c": "Vélo",
+   "d": "Étape 1 du vélo : la draisienne. 10-15 min, d'abord marcher assise, puis pousser et lever les pieds. Casque obligatoire."
+  },
+  {
+   "id": "a12",
+   "t": "Jeu d'équilibre",
+   "a": [
+    24,
+    72
+   ],
+   "c": "Vélo",
+   "d": "Marcher sur une ligne au sol, tenir sur un pied 3 secondes : prépare l'équilibre pour le vélo."
+  },
+  {
+   "id": "a13",
+   "t": "Draisienne : lever les pieds",
+   "a": [
+    30,
+    72
+   ],
+   "c": "Vélo",
+   "d": "Quand elle pousse bien : défi de glisser pieds levés en comptant jusqu'à 3, puis 5."
+  },
+  {
+   "id": "a14",
+   "t": "Vélo à pédales sans roulettes",
+   "a": [
+    42,
+    84
+   ],
+   "c": "Vélo",
+   "d": "Quand elle glisse 5 s sur la draisienne : passage au vélo sans roulettes, sur une légère pente douce."
+  },
+  {
+   "id": "a15",
+   "t": "Bain-jeu : souffler des bulles",
+   "a": [
+    18,
+    48
+   ],
+   "c": "Natation",
+   "d": "Dans le bain ou la piscine : souffler des bulles dans l'eau. Base de la respiration en natation."
+  },
+  {
+   "id": "a16",
+   "t": "Visage dans l'eau",
+   "a": [
+    24,
+    60
+   ],
+   "c": "Natation",
+   "d": "Arroser doucement le visage en jouant, puis mettre le menton, la bouche, le nez dans l'eau. Jamais forcer."
+  },
+  {
+   "id": "a17",
+   "t": "Battements de jambes",
+   "a": [
+    24,
+    60
+   ],
+   "c": "Natation",
+   "d": "Elle tient le bord ou tes mains, et fait 'la grenouille' puis les battements de jambes."
+  },
+  {
+   "id": "a18",
+   "t": "Cours d'éveil aquatique",
+   "a": [
+    30,
+    72
+   ],
+   "c": "Natation",
+   "d": "Cherche un cours parent-enfant ou enfant à Riyad (compounds, clubs). Idéal entre 3 et 4 ans."
+  },
+  {
+   "id": "a19",
+   "t": "Flotter sur le dos",
+   "a": [
+    36,
+    84
+   ],
+   "c": "Natation",
+   "d": "Ta main sous sa tête, oreilles dans l'eau, ventre vers le ciel. Le premier pas vers l'autonomie."
+  },
+  {
+   "id": "a20",
+   "t": "Parcours de coussins",
+   "a": [
+    20,
+    60
+   ],
+   "c": "Motricité",
+   "d": "Coussins, tunnel, chaise à contourner : un mini parcours dans le salon. Chronomètre pour rire."
+  },
+  {
+   "id": "a21",
+   "t": "Lancer et attraper",
+   "a": [
+    24,
+    72
+   ],
+   "c": "Motricité",
+   "d": "Ballon mou à 1 m, puis 2 m. Coordination œil-main."
+  },
+  {
+   "id": "a22",
+   "t": "Cuisine ensemble",
+   "a": [
+    30,
+    84
+   ],
+   "c": "Autonomie",
+   "d": "Elle verse, mélange, compte les œufs. Ex : pancakes protéinés du week-end."
+  },
+  {
+   "id": "a23",
+   "t": "Ranger en chanson",
+   "a": [
+    24,
+    60
+   ],
+   "c": "Autonomie",
+   "d": "Une chanson = le temps de ranger les jouets. Responsabilise sans conflit."
+  },
+  {
+   "id": "a24",
+   "t": "Peinture avec les doigts",
+   "a": [
+    18,
+    48
+   ],
+   "c": "Créativité",
+   "d": "Grande feuille au sol, peinture lavable. Nomme les couleurs dans les 3 langues."
+  },
+  {
+   "id": "a25",
+   "t": "Sortie parc / nature",
+   "a": [
+    18,
+    84
+   ],
+   "c": "Sortie",
+   "d": "Wadi Hanifah, parcs de Riyad ou du quartier le matin du week-end avant la chaleur : ramasser des cailloux, des feuilles, compter."
+  },
+  {
+   "id": "a26",
+   "t": "Temps sur le ventre (tummy time)",
+   "a": [
+    0,
+    9
+   ],
+   "c": "Bébés",
+   "d": "Plusieurs fois par jour, 5-10 min sur le ventre avec un jouet devant eux : renforce cou, dos et bras."
+  },
+  {
+   "id": "a27",
+   "t": "Jouet hors de portée",
+   "a": [
+    6,
+    12
+   ],
+   "c": "Bébés",
+   "d": "Pose un jouet un peu loin pour les motiver à ramper ou à se mettre à 4 pattes."
+  },
+  {
+   "id": "a28",
+   "t": "Coucou-caché",
+   "a": [
+    6,
+    18
+   ],
+   "c": "Bébés",
+   "d": "Cache ton visage ou un jouet sous un tissu : développe la permanence de l'objet et les fait rire."
+  },
+  {
+   "id": "a29",
+   "t": "Panier des trésors",
+   "a": [
+    6,
+    14
+   ],
+   "c": "Bébés",
+   "d": "Un panier d'objets sûrs aux textures variées (bois, tissu, cuillère en métal). Exploration sensorielle, toujours sous surveillance."
+  },
+  {
+   "id": "a30",
+   "t": "Nommer en 3 langues",
+   "a": [
+    6,
+    24
+   ],
+   "c": "Bébés",
+   "d": "Pendant le bain ou le change, nomme les parties du corps en FR, darija et anglais."
+  },
+  {
+   "id": "a31",
+   "t": "Se mettre debout au canapé",
+   "a": [
+    8,
+    14
+   ],
+   "c": "Bébés",
+   "d": "Pose des jouets sur le canapé : ils apprennent à se hisser debout. Protège les angles."
+  },
+  {
+   "id": "a32",
+   "t": "Empiler et renverser",
+   "a": [
+    8,
+    18
+   ],
+   "c": "Bébés",
+   "d": "Gobelets ou cubes : tu empiles, ils renversent. Cause-effet + motricité fine."
+  },
+  {
+   "id": "a33",
+   "t": "Bébés nageurs",
+   "a": [
+    6,
+    36
+   ],
+   "c": "Bébés",
+   "d": "Séance d'éveil aquatique bébé (eau chauffée). Renseigne-toi sur les clubs à Riyad ; sinon jeux d'eau dans le bain."
+  },
+  {
+   "id": "a34",
+   "t": "Musique et rythme",
+   "a": [
+    6,
+    36
+   ],
+   "c": "Bébés",
+   "d": "Taper sur une casserole avec une cuillère en bois au rythme d'une chanson."
+  },
+  {
+   "id": "a35",
+   "t": "Premiers pas tenus",
+   "a": [
+    9,
+    15
+   ],
+   "c": "Bébés",
+   "d": "Tiens-les par les deux mains et marche avec eux quelques pas, pieds nus de préférence."
+  },
+  {
+   "id": "a36",
+   "t": "Grand frère/sœur aide",
+   "a": [
+    8,
+    36
+   ],
+   "c": "Fratrie",
+   "d": "L'aîné(e) montre un jouet ou chante pour les jumeaux : elle se sent grande et ils adorent."
+  },
+  {
+   "id": "a37",
+   "t": "Mini-ateliers arabe",
+   "a": [
+    24,
+    72
+   ],
+   "c": "Langage",
+   "d": "Une lettre arabe par semaine : son, forme, un mot (ب = باب, bab, la porte)."
+  },
+  {
+   "id": "a38",
+   "t": "Jeu des émotions",
+   "a": [
+    30,
+    72
+   ],
+   "c": "Émotions",
+   "d": "Mime une émotion (content, triste, fâché), elle devine et la nomme."
+  },
+  {
+   "id": "a39",
+   "t": "Promenade des sons",
+   "a": [
+    24,
+    60
+   ],
+   "c": "Langage",
+   "d": "Pendant une balade : 'j'entends une voiture, un oiseau…' Elle répète et complète."
+  },
+  {
+   "id": "a40",
+   "t": "Appel vidéo aux grands-parents",
+   "a": [
+    18,
+    84
+   ],
+   "c": "Famille",
+   "d": "Elle montre son dessin ou sa nouvelle compétence à ses grands-parents."
+  }
+ ],
+ "couple": [
+  "Dîner à deux au resto (nounou garde les enfants), téléphones dans la poche.",
+  "Petit-déjeuner à deux un samedi matin dans un café du quartier.",
+  "Balade au coucher du soleil à Bujairi / Diriyah.",
+  "Soirée film à la maison après le coucher des enfants, avec son snack préféré.",
+  "Lui proposer une matinée libre pour elle (sport, spa, amies) pendant que tu gères les enfants.",
+  "Planifier ensemble un projet (vacances, maison) autour d'un thé, sans les écrans.",
+  "Un petit mot ou une fleur sans occasion particulière.",
+  "Cours ou activité à deux : padel, cuisine, poterie.",
+  "Revoir les photos d'un voyage passé ensemble.",
+  "Lui demander : 'qu'est-ce qui t'aiderait le plus cette semaine ?'"
+ ],
+ "milestones": [
+  {
+   "k": "tete",
+   "t": "Tient sa tête",
+   "a": [
+    2,
+    4
+   ]
+  },
+  {
+   "k": "retourne",
+   "t": "Se retourne",
+   "a": [
+    4,
+    7
+   ]
+  },
+  {
+   "k": "assis",
+   "t": "Tient assis seul",
+   "a": [
+    6,
+    9
+   ]
+  },
+  {
+   "k": "4pattes",
+   "t": "Marche à 4 pattes",
+   "a": [
+    7,
+    11
+   ]
+  },
+  {
+   "k": "debout",
+   "t": "Se met debout en s'appuyant",
+   "a": [
+    8,
+    12
+   ]
+  },
+  {
+   "k": "pas",
+   "t": "Premiers pas seul",
+   "a": [
+    10,
+    16
+   ]
+  },
+  {
+   "k": "mot1",
+   "t": "Premier mot",
+   "a": [
+    10,
+    15
+   ]
+  },
+  {
+   "k": "phrase2",
+   "t": "Phrases de 2 mots",
+   "a": [
+    18,
+    26
+   ]
+  },
+  {
+   "k": "propre",
+   "t": "Propreté de jour",
+   "a": [
+    24,
+    40
+   ]
+  },
+  {
+   "k": "draisienne",
+   "t": "Roule en draisienne",
+   "a": [
+    24,
+    42
+   ]
+  },
+  {
+   "k": "lettres5",
+   "t": "Reconnaît 5 lettres",
+   "a": [
+    30,
+    48
+   ]
+  },
+  {
+   "k": "prenom",
+   "t": "Reconnaît son prénom écrit",
+   "a": [
+    30,
+    54
+   ]
+  },
+  {
+   "k": "compte10",
+   "t": "Compte jusqu'à 10",
+   "a": [
+    30,
+    54
+   ]
+  },
+  {
+   "k": "visage",
+   "t": "Met le visage dans l'eau",
+   "a": [
+    30,
+    54
+   ]
+  },
+  {
+   "k": "flotte",
+   "t": "Flotte avec aide",
+   "a": [
+    36,
+    60
+   ]
+  },
+  {
+   "k": "velo",
+   "t": "Vélo sans roulettes",
+   "a": [
+    42,
+    84
+   ]
+  },
+  {
+   "k": "nage",
+   "t": "Nage seul 5 m",
+   "a": [
+    48,
+    84
+   ]
+  },
+  {
+   "k": "alphabet",
+   "t": "Connaît tout l'alphabet",
+   "a": [
+    48,
+    72
+   ]
+  },
+  {
+   "k": "ecritprenom",
+   "t": "Écrit son prénom",
+   "a": [
+    48,
+    72
+   ]
+  }
+ ],
+ "arabic": [
+  {
+   "ar": "السلام عليكم",
+   "tr": "as-salāmu ʿalaykum",
+   "fr": "Bonjour (paix sur vous)",
+   "c": "Salutations"
+  },
+  {
+   "ar": "صباح الخير",
+   "tr": "ṣabāḥ al-khayr",
+   "fr": "Bonjour (matin)",
+   "c": "Salutations"
+  },
+  {
+   "ar": "مساء الخير",
+   "tr": "masāʾ al-khayr",
+   "fr": "Bonsoir",
+   "c": "Salutations"
+  },
+  {
+   "ar": "كيف حالك؟",
+   "tr": "kayfa ḥāluk?",
+   "fr": "Comment vas-tu ?",
+   "c": "Salutations"
+  },
+  {
+   "ar": "بخير، الحمد لله",
+   "tr": "bikhayr, al-ḥamdu lillāh",
+   "fr": "Bien, Dieu merci",
+   "c": "Salutations"
+  },
+  {
+   "ar": "شكراً",
+   "tr": "shukran",
+   "fr": "Merci",
+   "c": "Salutations"
+  },
+  {
+   "ar": "عفواً",
+   "tr": "ʿafwan",
+   "fr": "De rien / Pardon",
+   "c": "Salutations"
+  },
+  {
+   "ar": "من فضلك",
+   "tr": "min faḍlik",
+   "fr": "S'il te plaît",
+   "c": "Salutations"
+  },
+  {
+   "ar": "تشرفنا",
+   "tr": "tasharrafnā",
+   "fr": "Enchanté",
+   "c": "Salutations"
+  },
+  {
+   "ar": "مع السلامة",
+   "tr": "maʿa as-salāma",
+   "fr": "Au revoir",
+   "c": "Salutations"
+  },
+  {
+   "ar": "واحد",
+   "tr": "wāḥid",
+   "fr": "un",
+   "c": "Chiffres"
+  },
+  {
+   "ar": "اثنان",
+   "tr": "ithnān",
+   "fr": "deux",
+   "c": "Chiffres"
+  },
+  {
+   "ar": "ثلاثة",
+   "tr": "thalātha",
+   "fr": "trois",
+   "c": "Chiffres"
+  },
+  {
+   "ar": "أربعة",
+   "tr": "arbaʿa",
+   "fr": "quatre",
+   "c": "Chiffres"
+  },
+  {
+   "ar": "خمسة",
+   "tr": "khamsa",
+   "fr": "cinq",
+   "c": "Chiffres"
+  },
+  {
+   "ar": "ستة",
+   "tr": "sitta",
+   "fr": "six",
+   "c": "Chiffres"
+  },
+  {
+   "ar": "سبعة",
+   "tr": "sabʿa",
+   "fr": "sept",
+   "c": "Chiffres"
+  },
+  {
+   "ar": "ثمانية",
+   "tr": "thamāniya",
+   "fr": "huit",
+   "c": "Chiffres"
+  },
+  {
+   "ar": "تسعة",
+   "tr": "tisʿa",
+   "fr": "neuf",
+   "c": "Chiffres"
+  },
+  {
+   "ar": "عشرة",
+   "tr": "ʿashara",
+   "fr": "dix",
+   "c": "Chiffres"
+  },
+  {
+   "ar": "مئة",
+   "tr": "miʾa",
+   "fr": "cent",
+   "c": "Chiffres"
+  },
+  {
+   "ar": "ألف",
+   "tr": "alf",
+   "fr": "mille",
+   "c": "Chiffres"
+  },
+  {
+   "ar": "مليون",
+   "tr": "milyūn",
+   "fr": "million",
+   "c": "Chiffres"
+  },
+  {
+   "ar": "شركة",
+   "tr": "sharika",
+   "fr": "entreprise",
+   "c": "Travail"
+  },
+  {
+   "ar": "عميل",
+   "tr": "ʿamīl",
+   "fr": "client",
+   "c": "Travail"
+  },
+  {
+   "ar": "اجتماع",
+   "tr": "ijtimāʿ",
+   "fr": "réunion",
+   "c": "Travail"
+  },
+  {
+   "ar": "عرض سعر",
+   "tr": "ʿarḍ siʿr",
+   "fr": "devis / offre de prix",
+   "c": "Travail"
+  },
+  {
+   "ar": "سعر",
+   "tr": "siʿr",
+   "fr": "prix",
+   "c": "Travail"
+  },
+  {
+   "ar": "خصم",
+   "tr": "khaṣm",
+   "fr": "remise",
+   "c": "Travail"
+  },
+  {
+   "ar": "عقد",
+   "tr": "ʿaqd",
+   "fr": "contrat",
+   "c": "Travail"
+  },
+  {
+   "ar": "مشروع",
+   "tr": "mashrūʿ",
+   "fr": "projet",
+   "c": "Travail"
+  },
+  {
+   "ar": "موقع العمل",
+   "tr": "mawqiʿ al-ʿamal",
+   "fr": "chantier / site",
+   "c": "Travail"
+  },
+  {
+   "ar": "مهندس",
+   "tr": "muhandis",
+   "fr": "ingénieur",
+   "c": "Travail"
+  },
+  {
+   "ar": "مدير",
+   "tr": "mudīr",
+   "fr": "directeur / manager",
+   "c": "Travail"
+  },
+  {
+   "ar": "مبيعات",
+   "tr": "mabīʿāt",
+   "fr": "ventes",
+   "c": "Travail"
+  },
+  {
+   "ar": "أدوات",
+   "tr": "adawāt",
+   "fr": "outils",
+   "c": "Travail"
+  },
+  {
+   "ar": "صيانة",
+   "tr": "ṣiyāna",
+   "fr": "maintenance",
+   "c": "Travail"
+  },
+  {
+   "ar": "فاتورة",
+   "tr": "fātūra",
+   "fr": "facture",
+   "c": "Travail"
+  },
+  {
+   "ar": "دفع",
+   "tr": "dafʿ",
+   "fr": "paiement",
+   "c": "Travail"
+  },
+  {
+   "ar": "موعد",
+   "tr": "mawʿid",
+   "fr": "rendez-vous",
+   "c": "Travail"
+  },
+  {
+   "ar": "تسليم",
+   "tr": "taslīm",
+   "fr": "livraison",
+   "c": "Travail"
+  },
+  {
+   "ar": "ميزانية",
+   "tr": "mīzāniyya",
+   "fr": "budget",
+   "c": "Travail"
+  },
+  {
+   "ar": "اتفاق",
+   "tr": "ittifāq",
+   "fr": "accord",
+   "c": "Travail"
+  },
+  {
+   "ar": "فرصة",
+   "tr": "furṣa",
+   "fr": "opportunité",
+   "c": "Travail"
+  },
+  {
+   "ar": "منافس",
+   "tr": "munāfis",
+   "fr": "concurrent",
+   "c": "Travail"
+  },
+  {
+   "ar": "جودة",
+   "tr": "jawda",
+   "fr": "qualité",
+   "c": "Travail"
+  },
+  {
+   "ar": "ضمان",
+   "tr": "ḍamān",
+   "fr": "garantie",
+   "c": "Travail"
+  },
+  {
+   "ar": "أسرة",
+   "tr": "usra",
+   "fr": "famille",
+   "c": "Famille"
+  },
+  {
+   "ar": "زوجة",
+   "tr": "zawja",
+   "fr": "épouse",
+   "c": "Famille"
+  },
+  {
+   "ar": "ابن",
+   "tr": "ibn",
+   "fr": "fils",
+   "c": "Famille"
+  },
+  {
+   "ar": "بنت",
+   "tr": "bint",
+   "fr": "fille",
+   "c": "Famille"
+  },
+  {
+   "ar": "توأم",
+   "tr": "tawʾam",
+   "fr": "jumeaux",
+   "c": "Famille"
+  },
+  {
+   "ar": "أب",
+   "tr": "ab",
+   "fr": "père",
+   "c": "Famille"
+  },
+  {
+   "ar": "أم",
+   "tr": "umm",
+   "fr": "mère",
+   "c": "Famille"
+  },
+  {
+   "ar": "أخ",
+   "tr": "akh",
+   "fr": "frère",
+   "c": "Famille"
+  },
+  {
+   "ar": "أخت",
+   "tr": "ukht",
+   "fr": "sœur",
+   "c": "Famille"
+  },
+  {
+   "ar": "بيت",
+   "tr": "bayt",
+   "fr": "maison",
+   "c": "Quotidien"
+  },
+  {
+   "ar": "سيارة",
+   "tr": "sayyāra",
+   "fr": "voiture",
+   "c": "Quotidien"
+  },
+  {
+   "ar": "طريق",
+   "tr": "ṭarīq",
+   "fr": "route",
+   "c": "Quotidien"
+  },
+  {
+   "ar": "ماء",
+   "tr": "māʾ",
+   "fr": "eau",
+   "c": "Quotidien"
+  },
+  {
+   "ar": "طعام",
+   "tr": "ṭaʿām",
+   "fr": "nourriture",
+   "c": "Quotidien"
+  },
+  {
+   "ar": "قهوة",
+   "tr": "qahwa",
+   "fr": "café",
+   "c": "Quotidien"
+  },
+  {
+   "ar": "مستشفى",
+   "tr": "mustashfā",
+   "fr": "hôpital",
+   "c": "Quotidien"
+  },
+  {
+   "ar": "مدرسة",
+   "tr": "madrasa",
+   "fr": "école",
+   "c": "Quotidien"
+  },
+  {
+   "ar": "سوق",
+   "tr": "sūq",
+   "fr": "marché",
+   "c": "Quotidien"
+  },
+  {
+   "ar": "اليوم",
+   "tr": "al-yawm",
+   "fr": "aujourd'hui",
+   "c": "Temps"
+  },
+  {
+   "ar": "غداً",
+   "tr": "ghadan",
+   "fr": "demain",
+   "c": "Temps"
+  },
+  {
+   "ar": "أمس",
+   "tr": "ams",
+   "fr": "hier",
+   "c": "Temps"
+  },
+  {
+   "ar": "الأسبوع",
+   "tr": "al-usbūʿ",
+   "fr": "la semaine",
+   "c": "Temps"
+  },
+  {
+   "ar": "الشهر",
+   "tr": "ash-shahr",
+   "fr": "le mois",
+   "c": "Temps"
+  },
+  {
+   "ar": "ساعة",
+   "tr": "sāʿa",
+   "fr": "heure / montre",
+   "c": "Temps"
+  },
+  {
+   "ar": "الآن",
+   "tr": "al-ān",
+   "fr": "maintenant",
+   "c": "Temps"
+  },
+  {
+   "ar": "بعد",
+   "tr": "baʿd",
+   "fr": "après",
+   "c": "Temps"
+  },
+  {
+   "ar": "قبل",
+   "tr": "qabl",
+   "fr": "avant",
+   "c": "Temps"
+  },
+  {
+   "ar": "أريد",
+   "tr": "urīd",
+   "fr": "je veux",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أستطيع",
+   "tr": "astaṭīʿ",
+   "fr": "je peux",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أعمل",
+   "tr": "aʿmal",
+   "fr": "je travaille",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أفهم",
+   "tr": "afham",
+   "fr": "je comprends",
+   "c": "Verbes"
+  },
+  {
+   "ar": "لا أفهم",
+   "tr": "lā afham",
+   "fr": "je ne comprends pas",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أتكلم",
+   "tr": "atakallam",
+   "fr": "je parle",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أشتري",
+   "tr": "ashtarī",
+   "fr": "j'achète",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أبيع",
+   "tr": "abīʿ",
+   "fr": "je vends",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أذهب",
+   "tr": "adh-hab",
+   "fr": "je vais",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أرسل",
+   "tr": "ursil",
+   "fr": "j'envoie",
+   "c": "Verbes"
+  },
+  {
+   "ar": "نتفق",
+   "tr": "nattafiq",
+   "fr": "nous sommes d'accord",
+   "c": "Verbes"
+  },
+  {
+   "ar": "ممكن؟",
+   "tr": "mumkin?",
+   "fr": "c'est possible ?",
+   "c": "Phrases"
+  },
+  {
+   "ar": "كم السعر؟",
+   "tr": "kam as-siʿr?",
+   "fr": "combien ça coûte ?",
+   "c": "Phrases"
+  },
+  {
+   "ar": "متى؟",
+   "tr": "matā?",
+   "fr": "quand ?",
+   "c": "Phrases"
+  },
+  {
+   "ar": "أين؟",
+   "tr": "ayna?",
+   "fr": "où ?",
+   "c": "Phrases"
+  },
+  {
+   "ar": "لماذا؟",
+   "tr": "limādhā?",
+   "fr": "pourquoi ?",
+   "c": "Phrases"
+  },
+  {
+   "ar": "سأرسل لك العرض غداً",
+   "tr": "sa-ursilu laka al-ʿarḍ ghadan",
+   "fr": "Je t'envoie l'offre demain",
+   "c": "Phrases"
+  },
+  {
+   "ar": "هل يمكننا أن نلتقي؟",
+   "tr": "hal yumkinunā an naltaqī?",
+   "fr": "Pouvons-nous nous rencontrer ?",
+   "c": "Phrases"
+  }
+ ],
+ "skills": [
+  {
+   "n": "Arabe standard",
+   "d": "Priorité : 10 min de cartes par jour + 1 conversation par semaine."
+  },
+  {
+   "n": "Leadership commercial",
+   "d": "Coacher une équipe, conduire des revues de pipeline, fixer des objectifs : clé pour un poste de Sales Director."
+  },
+  {
+   "n": "Finance pour managers",
+   "d": "Lire un P&L, marge, cash-flow, business case : indispensable au niveau direction."
+  },
+  {
+   "n": "Négociation grands comptes",
+   "d": "Préparer BATNA, concessions, négociation achats/procurement en KSA."
+  },
+  {
+   "n": "IA et automatisation",
+   "d": "Copilot, Power Automate, Claude : gagner des heures chaque semaine."
+  },
+  {
+   "n": "Prise de parole",
+   "d": "Présenter devant un comité de direction en 10 minutes, clair et chiffré."
+  },
+  {
+   "n": "Power BI / analyse de données",
+   "d": "Construire un tableau de bord de ventes."
+  }
+ ],
+ "surahs": [
+  {
+   "n": 1,
+   "name": "Al-Fatiha",
+   "ar": "الفاتحة",
+   "v": 7
+  },
+  {
+   "n": 114,
+   "name": "An-Nas",
+   "ar": "الناس",
+   "v": 6
+  },
+  {
+   "n": 113,
+   "name": "Al-Falaq",
+   "ar": "الفلق",
+   "v": 5
+  },
+  {
+   "n": 112,
+   "name": "Al-Ikhlas",
+   "ar": "الإخلاص",
+   "v": 4
+  },
+  {
+   "n": 111,
+   "name": "Al-Masad",
+   "ar": "المسد",
+   "v": 5
+  },
+  {
+   "n": 110,
+   "name": "An-Nasr",
+   "ar": "النصر",
+   "v": 3
+  },
+  {
+   "n": 109,
+   "name": "Al-Kafirun",
+   "ar": "الكافرون",
+   "v": 6
+  },
+  {
+   "n": 108,
+   "name": "Al-Kawthar",
+   "ar": "الكوثر",
+   "v": 3
+  },
+  {
+   "n": 107,
+   "name": "Al-Ma'un",
+   "ar": "الماعون",
+   "v": 7
+  },
+  {
+   "n": 106,
+   "name": "Quraysh",
+   "ar": "قريش",
+   "v": 4
+  },
+  {
+   "n": 105,
+   "name": "Al-Fil",
+   "ar": "الفيل",
+   "v": 5
+  },
+  {
+   "n": 104,
+   "name": "Al-Humaza",
+   "ar": "الهمزة",
+   "v": 9
+  },
+  {
+   "n": 103,
+   "name": "Al-Asr",
+   "ar": "العصر",
+   "v": 3
+  },
+  {
+   "n": 102,
+   "name": "At-Takathur",
+   "ar": "التكاثر",
+   "v": 8
+  },
+  {
+   "n": 101,
+   "name": "Al-Qari'a",
+   "ar": "القارعة",
+   "v": 11
+  },
+  {
+   "n": 100,
+   "name": "Al-Adiyat",
+   "ar": "العاديات",
+   "v": 11
+  },
+  {
+   "n": 99,
+   "name": "Az-Zalzala",
+   "ar": "الزلزلة",
+   "v": 8
+  },
+  {
+   "n": 98,
+   "name": "Al-Bayyina",
+   "ar": "البينة",
+   "v": 8
+  },
+  {
+   "n": 97,
+   "name": "Al-Qadr",
+   "ar": "القدر",
+   "v": 5
+  },
+  {
+   "n": 96,
+   "name": "Al-Alaq",
+   "ar": "العلق",
+   "v": 19
+  },
+  {
+   "n": 95,
+   "name": "At-Tin",
+   "ar": "التين",
+   "v": 8
+  },
+  {
+   "n": 94,
+   "name": "Ash-Sharh",
+   "ar": "الشرح",
+   "v": 8
+  },
+  {
+   "n": 93,
+   "name": "Ad-Duha",
+   "ar": "الضحى",
+   "v": 11
+  },
+  {
+   "n": 92,
+   "name": "Al-Layl",
+   "ar": "الليل",
+   "v": 21
+  },
+  {
+   "n": 91,
+   "name": "Ash-Shams",
+   "ar": "الشمس",
+   "v": 15
+  },
+  {
+   "n": 90,
+   "name": "Al-Balad",
+   "ar": "البلد",
+   "v": 20
+  },
+  {
+   "n": 89,
+   "name": "Al-Fajr",
+   "ar": "الفجر",
+   "v": 30
+  },
+  {
+   "n": 88,
+   "name": "Al-Ghashiya",
+   "ar": "الغاشية",
+   "v": 26
+  },
+  {
+   "n": 87,
+   "name": "Al-A'la",
+   "ar": "الأعلى",
+   "v": 19
+  },
+  {
+   "n": 86,
+   "name": "At-Tariq",
+   "ar": "الطارق",
+   "v": 17
+  },
+  {
+   "n": 85,
+   "name": "Al-Buruj",
+   "ar": "البروج",
+   "v": 22
+  },
+  {
+   "n": 84,
+   "name": "Al-Inshiqaq",
+   "ar": "الانشقاق",
+   "v": 25
+  },
+  {
+   "n": 83,
+   "name": "Al-Mutaffifin",
+   "ar": "المطففين",
+   "v": 36
+  },
+  {
+   "n": 82,
+   "name": "Al-Infitar",
+   "ar": "الانفطار",
+   "v": 19
+  },
+  {
+   "n": 81,
+   "name": "At-Takwir",
+   "ar": "التكوير",
+   "v": 29
+  },
+  {
+   "n": 80,
+   "name": "Abasa",
+   "ar": "عبس",
+   "v": 42
+  },
+  {
+   "n": 79,
+   "name": "An-Nazi'at",
+   "ar": "النازعات",
+   "v": 46
+  },
+  {
+   "n": 78,
+   "name": "An-Naba",
+   "ar": "النبأ",
+   "v": 40
+  },
+  {
+   "n": 67,
+   "name": "Al-Mulk",
+   "ar": "الملك",
+   "v": 30
+  }
+ ],
+ "foods": [
+  {
+   "id": "f0",
+   "n": "French toast (pain perdu)",
+   "q": "2 tranches",
+   "k": 350,
+   "p": 12,
+   "c": "Petit-déj",
+   "a": "pain perdu"
+  },
+  {
+   "id": "f1",
+   "n": "Croissant nature",
+   "q": "1",
+   "k": 230,
+   "p": 5,
+   "c": "Petit-déj"
+  },
+  {
+   "id": "f2",
+   "n": "Croissant amande",
+   "q": "1",
+   "k": 420,
+   "p": 9,
+   "c": "Petit-déj"
+  },
+  {
+   "id": "f3",
+   "n": "Pain au chocolat",
+   "q": "1",
+   "k": 280,
+   "p": 5,
+   "c": "Petit-déj"
+  },
+  {
+   "id": "f4",
+   "n": "Omelette 3 œufs",
+   "q": "1",
+   "k": 280,
+   "p": 19,
+   "c": "Petit-déj",
+   "a": "oeufs"
+  },
+  {
+   "id": "f5",
+   "n": "Omelette 2 œufs",
+   "q": "1",
+   "k": 180,
+   "p": 13,
+   "c": "Petit-déj",
+   "a": "oeufs"
+  },
+  {
+   "id": "f6",
+   "n": "Œufs brouillés (2)",
+   "q": "portion",
+   "k": 200,
+   "p": 13,
+   "c": "Petit-déj",
+   "a": "oeufs brouilles"
+  },
+  {
+   "id": "f7",
+   "n": "Œuf dur",
+   "q": "1",
+   "k": 78,
+   "p": 6,
+   "c": "Petit-déj",
+   "a": "oeuf"
+  },
+  {
+   "id": "f8",
+   "n": "Shakshuka",
+   "q": "portion",
+   "k": 300,
+   "p": 15,
+   "c": "Petit-déj",
+   "a": "chakchouka"
+  },
+  {
+   "id": "f9",
+   "n": "Foul medames",
+   "q": "bol",
+   "k": 300,
+   "p": 15,
+   "c": "Petit-déj",
+   "a": "foul ful"
+  },
+  {
+   "id": "f10",
+   "n": "Pancakes nature",
+   "q": "3",
+   "k": 350,
+   "p": 9,
+   "c": "Petit-déj",
+   "a": "crepes"
+  },
+  {
+   "id": "f11",
+   "n": "Pancakes protéinés",
+   "q": "3",
+   "k": 300,
+   "p": 25,
+   "c": "Petit-déj"
+  },
+  {
+   "id": "f12",
+   "n": "Porridge avoine au lait",
+   "q": "bol",
+   "k": 300,
+   "p": 12,
+   "c": "Petit-déj",
+   "a": "flocons avoine oatmeal"
+  },
+  {
+   "id": "f13",
+   "n": "Granola + yaourt",
+   "q": "bol",
+   "k": 350,
+   "p": 12,
+   "c": "Petit-déj"
+  },
+  {
+   "id": "f14",
+   "n": "Muesli + lait",
+   "q": "bol",
+   "k": 300,
+   "p": 10,
+   "c": "Petit-déj",
+   "a": "cereales"
+  },
+  {
+   "id": "f15",
+   "n": "Tartine pain complet + fromage",
+   "q": "1",
+   "k": 250,
+   "p": 12,
+   "c": "Petit-déj"
+  },
+  {
+   "id": "f16",
+   "n": "Avocado toast",
+   "q": "1",
+   "k": 300,
+   "p": 8,
+   "c": "Petit-déj",
+   "a": "avocat"
+  },
+  {
+   "id": "f17",
+   "n": "Avocado toast + œuf",
+   "q": "1",
+   "k": 380,
+   "p": 14,
+   "c": "Petit-déj",
+   "a": "avocat"
+  },
+  {
+   "id": "f18",
+   "n": "Labneh + pain",
+   "q": "portion",
+   "k": 250,
+   "p": 9,
+   "c": "Petit-déj",
+   "a": "labne"
+  },
+  {
+   "id": "f19",
+   "n": "Manakish zaatar",
+   "q": "1",
+   "k": 400,
+   "p": 9,
+   "c": "Petit-déj",
+   "a": "manaqish"
+  },
+  {
+   "id": "f20",
+   "n": "Manakish fromage",
+   "q": "1",
+   "k": 500,
+   "p": 18,
+   "c": "Petit-déj",
+   "a": "manaqish"
+  },
+  {
+   "id": "f21",
+   "n": "Croque-monsieur",
+   "q": "1",
+   "k": 450,
+   "p": 22,
+   "c": "Petit-déj"
+  },
+  {
+   "id": "f22",
+   "n": "Bagel saumon fromage frais",
+   "q": "1",
+   "k": 450,
+   "p": 22,
+   "c": "Petit-déj"
+  },
+  {
+   "id": "f23",
+   "n": "Latte moyen (lait entier)",
+   "q": "~350 ml",
+   "k": 220,
+   "p": 12,
+   "c": "Café",
+   "a": "café latte"
+  },
+  {
+   "id": "f24",
+   "n": "Latte moyen (lait écrémé)",
+   "q": "~350 ml",
+   "k": 130,
+   "p": 13,
+   "c": "Café",
+   "a": "café latte skim"
+  },
+  {
+   "id": "f25",
+   "n": "Latte avoine moyen",
+   "q": "~350 ml",
+   "k": 170,
+   "p": 4,
+   "c": "Café",
+   "a": "oat latte"
+  },
+  {
+   "id": "f26",
+   "n": "Iced latte moyen",
+   "q": "~350 ml",
+   "k": 130,
+   "p": 8,
+   "c": "Café",
+   "a": "latte glace"
+  },
+  {
+   "id": "f27",
+   "n": "Spanish latte moyen",
+   "q": "~350 ml",
+   "k": 280,
+   "p": 9,
+   "c": "Café"
+  },
+  {
+   "id": "f28",
+   "n": "Cappuccino moyen",
+   "q": "~350 ml",
+   "k": 140,
+   "p": 8,
+   "c": "Café"
+  },
+  {
+   "id": "f29",
+   "n": "Flat white",
+   "q": "~240 ml",
+   "k": 170,
+   "p": 9,
+   "c": "Café"
+  },
+  {
+   "id": "f30",
+   "n": "Caramel macchiato moyen",
+   "q": "~350 ml",
+   "k": 250,
+   "p": 10,
+   "c": "Café"
+  },
+  {
+   "id": "f31",
+   "n": "Mocha moyen",
+   "q": "~350 ml",
+   "k": 360,
+   "p": 13,
+   "c": "Café",
+   "a": "moka"
+  },
+  {
+   "id": "f32",
+   "n": "Espresso",
+   "q": "1",
+   "k": 5,
+   "p": 0,
+   "c": "Café",
+   "a": "expresso"
+  },
+  {
+   "id": "f33",
+   "n": "Americano",
+   "q": "1",
+   "k": 15,
+   "p": 1,
+   "c": "Café"
+  },
+  {
+   "id": "f34",
+   "n": "Café arabe (qahwa)",
+   "q": "tasse",
+   "k": 5,
+   "p": 0,
+   "c": "Café",
+   "a": "gahwa"
+  },
+  {
+   "id": "f35",
+   "n": "Karak chai",
+   "q": "tasse",
+   "k": 150,
+   "p": 4,
+   "c": "Café",
+   "a": "thé karak"
+  },
+  {
+   "id": "f36",
+   "n": "Thé menthe sucré",
+   "q": "verre",
+   "k": 60,
+   "p": 0,
+   "c": "Café",
+   "a": "the"
+  },
+  {
+   "id": "f37",
+   "n": "Jus d'orange",
+   "q": "250 ml",
+   "k": 110,
+   "p": 2,
+   "c": "Boissons"
+  },
+  {
+   "id": "f38",
+   "n": "Smoothie fruits",
+   "q": "300 ml",
+   "k": 200,
+   "p": 3,
+   "c": "Boissons"
+  },
+  {
+   "id": "f39",
+   "n": "Coca-Cola",
+   "q": "canette",
+   "k": 140,
+   "p": 0,
+   "c": "Boissons",
+   "a": "soda pepsi"
+  },
+  {
+   "id": "f40",
+   "n": "Coca Zero / soda light",
+   "q": "canette",
+   "k": 1,
+   "p": 0,
+   "c": "Boissons",
+   "a": "diet"
+  },
+  {
+   "id": "f41",
+   "n": "Laban",
+   "q": "250 ml",
+   "k": 150,
+   "p": 8,
+   "c": "Boissons",
+   "a": "leben"
+  },
+  {
+   "id": "f42",
+   "n": "Lait entier",
+   "q": "250 ml",
+   "k": 160,
+   "p": 8,
+   "c": "Boissons"
+  },
+  {
+   "id": "f43",
+   "n": "Shake whey (eau)",
+   "q": "1 dose",
+   "k": 120,
+   "p": 24,
+   "c": "Boissons",
+   "a": "proteine"
+  },
+  {
+   "id": "f44",
+   "n": "Shake whey (lait)",
+   "q": "1 dose",
+   "k": 280,
+   "p": 32,
+   "c": "Boissons",
+   "a": "proteine"
+  },
+  {
+   "id": "f45",
+   "n": "Boisson protéinée prête",
+   "q": "1",
+   "k": 150,
+   "p": 25,
+   "c": "Boissons"
+  },
+  {
+   "id": "f46",
+   "n": "Kabsa poulet",
+   "q": "assiette",
+   "k": 750,
+   "p": 40,
+   "c": "Saoudien",
+   "a": "kabsah"
+  },
+  {
+   "id": "f47",
+   "n": "Kabsa viande",
+   "q": "assiette",
+   "k": 850,
+   "p": 42,
+   "c": "Saoudien",
+   "a": "kabsah"
+  },
+  {
+   "id": "f48",
+   "n": "Mandi poulet",
+   "q": "assiette",
+   "k": 800,
+   "p": 45,
+   "c": "Saoudien",
+   "a": "mandy"
+  },
+  {
+   "id": "f49",
+   "n": "Mandi agneau",
+   "q": "assiette",
+   "k": 950,
+   "p": 45,
+   "c": "Saoudien",
+   "a": "mandy"
+  },
+  {
+   "id": "f50",
+   "n": "Shawarma poulet sandwich",
+   "q": "1",
+   "k": 450,
+   "p": 28,
+   "c": "Saoudien",
+   "a": "chawarma"
+  },
+  {
+   "id": "f51",
+   "n": "Shawarma poulet assiette",
+   "q": "1",
+   "k": 750,
+   "p": 45,
+   "c": "Saoudien",
+   "a": "chawarma"
+  },
+  {
+   "id": "f52",
+   "n": "Shawarma viande sandwich",
+   "q": "1",
+   "k": 500,
+   "p": 26,
+   "c": "Saoudien",
+   "a": "chawarma"
+  },
+  {
+   "id": "f53",
+   "n": "Falafel sandwich",
+   "q": "1",
+   "k": 400,
+   "p": 12,
+   "c": "Saoudien"
+  },
+  {
+   "id": "f54",
+   "n": "Falafel",
+   "q": "5 pièces",
+   "k": 280,
+   "p": 10,
+   "c": "Saoudien"
+  },
+  {
+   "id": "f55",
+   "n": "Houmous",
+   "q": "100 g",
+   "k": 170,
+   "p": 8,
+   "c": "Saoudien",
+   "a": "hummus"
+  },
+  {
+   "id": "f56",
+   "n": "Moutabal",
+   "q": "100 g",
+   "k": 120,
+   "p": 3,
+   "c": "Saoudien",
+   "a": "baba ganoush"
+  },
+  {
+   "id": "f57",
+   "n": "Taboulé",
+   "q": "portion",
+   "k": 150,
+   "p": 3,
+   "c": "Saoudien",
+   "a": "tabbouleh"
+  },
+  {
+   "id": "f58",
+   "n": "Fattoush",
+   "q": "portion",
+   "k": 180,
+   "p": 3,
+   "c": "Saoudien"
+  },
+  {
+   "id": "f59",
+   "n": "Mutabbaq",
+   "q": "1",
+   "k": 450,
+   "p": 15,
+   "c": "Saoudien",
+   "a": "mutabbak"
+  },
+  {
+   "id": "f60",
+   "n": "Samboussa viande",
+   "q": "3",
+   "k": 300,
+   "p": 12,
+   "c": "Saoudien",
+   "a": "sambousek"
+  },
+  {
+   "id": "f61",
+   "n": "Samboussa fromage",
+   "q": "3",
+   "k": 280,
+   "p": 10,
+   "c": "Saoudien",
+   "a": "sambousek"
+  },
+  {
+   "id": "f62",
+   "n": "Demi-poulet grillé",
+   "q": "1/2",
+   "k": 550,
+   "p": 60,
+   "c": "Saoudien",
+   "a": "poulet roti"
+  },
+  {
+   "id": "f63",
+   "n": "Poulet broasted 4 pièces",
+   "q": "sans frites",
+   "k": 800,
+   "p": 55,
+   "c": "Saoudien",
+   "a": "albaik al baik"
+  },
+  {
+   "id": "f64",
+   "n": "Saleeg",
+   "q": "assiette",
+   "k": 600,
+   "p": 30,
+   "c": "Saoudien"
+  },
+  {
+   "id": "f65",
+   "n": "Jareesh",
+   "q": "assiette",
+   "k": 400,
+   "p": 15,
+   "c": "Saoudien"
+  },
+  {
+   "id": "f66",
+   "n": "Kebab brochettes",
+   "q": "2",
+   "k": 350,
+   "p": 30,
+   "c": "Saoudien"
+  },
+  {
+   "id": "f67",
+   "n": "Shish tawook assiette",
+   "q": "1",
+   "k": 550,
+   "p": 45,
+   "c": "Saoudien",
+   "a": "taouk"
+  },
+  {
+   "id": "f68",
+   "n": "Mixed grill",
+   "q": "assiette",
+   "k": 900,
+   "p": 70,
+   "c": "Saoudien",
+   "a": "grillades"
+  },
+  {
+   "id": "f69",
+   "n": "Pain arabe",
+   "q": "1",
+   "k": 165,
+   "p": 5,
+   "c": "Saoudien",
+   "a": "khubz"
+  },
+  {
+   "id": "f70",
+   "n": "Dattes",
+   "q": "3",
+   "k": 200,
+   "p": 2,
+   "c": "Saoudien",
+   "a": "tamr"
+  },
+  {
+   "id": "f71",
+   "n": "Luqaimat",
+   "q": "5",
+   "k": 250,
+   "p": 3,
+   "c": "Saoudien"
+  },
+  {
+   "id": "f72",
+   "n": "Kunafa",
+   "q": "portion",
+   "k": 450,
+   "p": 10,
+   "c": "Saoudien",
+   "a": "knafeh"
+  },
+  {
+   "id": "f73",
+   "n": "Tajine poulet olives citron",
+   "q": "portion",
+   "k": 450,
+   "p": 35,
+   "c": "Marocain",
+   "a": "tagine"
+  },
+  {
+   "id": "f74",
+   "n": "Tajine kefta œufs",
+   "q": "portion",
+   "k": 500,
+   "p": 30,
+   "c": "Marocain",
+   "a": "tagine"
+  },
+  {
+   "id": "f75",
+   "n": "Couscous royal",
+   "q": "assiette",
+   "k": 750,
+   "p": 40,
+   "c": "Marocain"
+  },
+  {
+   "id": "f76",
+   "n": "Couscous poulet légumes",
+   "q": "assiette",
+   "k": 600,
+   "p": 35,
+   "c": "Marocain"
+  },
+  {
+   "id": "f77",
+   "n": "Harira",
+   "q": "bol",
+   "k": 250,
+   "p": 12,
+   "c": "Marocain"
+  },
+  {
+   "id": "f78",
+   "n": "Msemen",
+   "q": "1",
+   "k": 300,
+   "p": 5,
+   "c": "Marocain"
+  },
+  {
+   "id": "f79",
+   "n": "Baghrir miel beurre",
+   "q": "2",
+   "k": 350,
+   "p": 6,
+   "c": "Marocain"
+  },
+  {
+   "id": "f80",
+   "n": "Pastilla poulet",
+   "q": "part",
+   "k": 500,
+   "p": 22,
+   "c": "Marocain",
+   "a": "bastilla"
+  },
+  {
+   "id": "f81",
+   "n": "Rfissa",
+   "q": "assiette",
+   "k": 650,
+   "p": 30,
+   "c": "Marocain"
+  },
+  {
+   "id": "f82",
+   "n": "Zaalouk",
+   "q": "100 g",
+   "k": 100,
+   "p": 2,
+   "c": "Marocain"
+  },
+  {
+   "id": "f83",
+   "n": "Big Mac",
+   "q": "1",
+   "k": 550,
+   "p": 25,
+   "c": "Fast-food",
+   "a": "mcdo"
+  },
+  {
+   "id": "f84",
+   "n": "Cheeseburger",
+   "q": "1",
+   "k": 300,
+   "p": 15,
+   "c": "Fast-food",
+   "a": "mcdo"
+  },
+  {
+   "id": "f85",
+   "n": "McChicken",
+   "q": "1",
+   "k": 400,
+   "p": 15,
+   "c": "Fast-food",
+   "a": "mcdo"
+  },
+  {
+   "id": "f86",
+   "n": "Burger bœuf (resto)",
+   "q": "1",
+   "k": 650,
+   "p": 35,
+   "c": "Fast-food",
+   "a": "hamburger"
+  },
+  {
+   "id": "f87",
+   "n": "Frites moyennes",
+   "q": "1",
+   "k": 330,
+   "p": 4,
+   "c": "Fast-food"
+  },
+  {
+   "id": "f88",
+   "n": "Nuggets",
+   "q": "6",
+   "k": 270,
+   "p": 15,
+   "c": "Fast-food"
+  },
+  {
+   "id": "f89",
+   "n": "Poulet frit 2 pièces",
+   "q": "1",
+   "k": 550,
+   "p": 45,
+   "c": "Fast-food",
+   "a": "kfc"
+  },
+  {
+   "id": "f90",
+   "n": "Pizza margherita",
+   "q": "2 parts",
+   "k": 500,
+   "p": 20,
+   "c": "Fast-food"
+  },
+  {
+   "id": "f91",
+   "n": "Pizza pepperoni",
+   "q": "2 parts",
+   "k": 600,
+   "p": 24,
+   "c": "Fast-food"
+  },
+  {
+   "id": "f92",
+   "n": "Sandwich poulet 15 cm",
+   "q": "1",
+   "k": 350,
+   "p": 25,
+   "c": "Fast-food",
+   "a": "subway"
+  },
+  {
+   "id": "f93",
+   "n": "Wrap poulet",
+   "q": "1",
+   "k": 450,
+   "p": 28,
+   "c": "Fast-food"
+  },
+  {
+   "id": "f94",
+   "n": "Burrito bowl poulet",
+   "q": "1",
+   "k": 650,
+   "p": 45,
+   "c": "Fast-food"
+  },
+  {
+   "id": "f95",
+   "n": "Sushi maki",
+   "q": "8 pièces",
+   "k": 350,
+   "p": 12,
+   "c": "Fast-food"
+  },
+  {
+   "id": "f96",
+   "n": "Poké bowl saumon",
+   "q": "1",
+   "k": 600,
+   "p": 30,
+   "c": "Fast-food",
+   "a": "poke"
+  },
+  {
+   "id": "f97",
+   "n": "Hot dog",
+   "q": "1",
+   "k": 300,
+   "p": 11,
+   "c": "Fast-food"
+  },
+  {
+   "id": "f98",
+   "n": "Poulet grillé",
+   "q": "150 g",
+   "k": 250,
+   "p": 45,
+   "c": "Plats",
+   "a": "blanc"
+  },
+  {
+   "id": "f99",
+   "n": "Blanc de poulet cuit",
+   "q": "200 g",
+   "k": 330,
+   "p": 62,
+   "c": "Plats"
+  },
+  {
+   "id": "f100",
+   "n": "Steak bœuf",
+   "q": "200 g",
+   "k": 450,
+   "p": 52,
+   "c": "Plats"
+  },
+  {
+   "id": "f101",
+   "n": "Saumon",
+   "q": "150 g",
+   "k": 310,
+   "p": 32,
+   "c": "Plats"
+  },
+  {
+   "id": "f102",
+   "n": "Thon au naturel",
+   "q": "1 boîte",
+   "k": 120,
+   "p": 26,
+   "c": "Plats"
+  },
+  {
+   "id": "f103",
+   "n": "Crevettes",
+   "q": "150 g",
+   "k": 150,
+   "p": 32,
+   "c": "Plats"
+  },
+  {
+   "id": "f104",
+   "n": "Agneau grillé",
+   "q": "150 g",
+   "k": 400,
+   "p": 38,
+   "c": "Plats"
+  },
+  {
+   "id": "f105",
+   "n": "Kefta",
+   "q": "4",
+   "k": 400,
+   "p": 28,
+   "c": "Plats",
+   "a": "kofta"
+  },
+  {
+   "id": "f106",
+   "n": "Pâtes bolognaise",
+   "q": "assiette",
+   "k": 650,
+   "p": 30,
+   "c": "Plats",
+   "a": "spaghetti"
+  },
+  {
+   "id": "f107",
+   "n": "Pâtes carbonara",
+   "q": "assiette",
+   "k": 750,
+   "p": 28,
+   "c": "Plats"
+  },
+  {
+   "id": "f108",
+   "n": "Lasagne",
+   "q": "part",
+   "k": 550,
+   "p": 30,
+   "c": "Plats"
+  },
+  {
+   "id": "f109",
+   "n": "Riz poulet curry",
+   "q": "assiette",
+   "k": 650,
+   "p": 35,
+   "c": "Plats"
+  },
+  {
+   "id": "f110",
+   "n": "Butter chicken + riz",
+   "q": "assiette",
+   "k": 750,
+   "p": 35,
+   "c": "Plats"
+  },
+  {
+   "id": "f111",
+   "n": "Biryani poulet",
+   "q": "assiette",
+   "k": 700,
+   "p": 35,
+   "c": "Plats"
+  },
+  {
+   "id": "f112",
+   "n": "Salade César poulet",
+   "q": "1",
+   "k": 450,
+   "p": 35,
+   "c": "Plats",
+   "a": "caesar"
+  },
+  {
+   "id": "f113",
+   "n": "Salade verte simple",
+   "q": "1",
+   "k": 150,
+   "p": 3,
+   "c": "Plats"
+  },
+  {
+   "id": "f114",
+   "n": "Soupe de lentilles",
+   "q": "bol",
+   "k": 230,
+   "p": 13,
+   "c": "Plats",
+   "a": "shorba"
+  },
+  {
+   "id": "f115",
+   "n": "Stoemp saucisse",
+   "q": "assiette",
+   "k": 650,
+   "p": 25,
+   "c": "Plats"
+  },
+  {
+   "id": "f116",
+   "n": "Moules-frites",
+   "q": "portion",
+   "k": 1000,
+   "p": 45,
+   "c": "Plats"
+  },
+  {
+   "id": "f117",
+   "n": "Carbonnade flamande + frites",
+   "q": "assiette",
+   "k": 900,
+   "p": 40,
+   "c": "Plats"
+  },
+  {
+   "id": "f118",
+   "n": "Chicons au gratin",
+   "q": "portion",
+   "k": 500,
+   "p": 25,
+   "c": "Plats",
+   "a": "endives"
+  },
+  {
+   "id": "f119",
+   "n": "Riz cuit",
+   "q": "1 tasse",
+   "k": 205,
+   "p": 4,
+   "c": "Féculents",
+   "a": "riz blanc basmati"
+  },
+  {
+   "id": "f120",
+   "n": "Pâtes cuites",
+   "q": "200 g",
+   "k": 310,
+   "p": 11,
+   "c": "Féculents"
+  },
+  {
+   "id": "f121",
+   "n": "Pomme de terre",
+   "q": "moyenne",
+   "k": 160,
+   "p": 4,
+   "c": "Féculents",
+   "a": "patate"
+  },
+  {
+   "id": "f122",
+   "n": "Patate douce",
+   "q": "moyenne",
+   "k": 115,
+   "p": 2,
+   "c": "Féculents"
+  },
+  {
+   "id": "f123",
+   "n": "Pain blanc",
+   "q": "1 tranche",
+   "k": 80,
+   "p": 3,
+   "c": "Féculents"
+  },
+  {
+   "id": "f124",
+   "n": "Pain complet",
+   "q": "1 tranche",
+   "k": 80,
+   "p": 4,
+   "c": "Féculents"
+  },
+  {
+   "id": "f125",
+   "n": "Quinoa cuit",
+   "q": "1 tasse",
+   "k": 220,
+   "p": 8,
+   "c": "Féculents"
+  },
+  {
+   "id": "f126",
+   "n": "Lentilles cuites",
+   "q": "200 g",
+   "k": 230,
+   "p": 18,
+   "c": "Féculents"
+  },
+  {
+   "id": "f127",
+   "n": "Pois chiches cuits",
+   "q": "200 g",
+   "k": 330,
+   "p": 18,
+   "c": "Féculents"
+  },
+  {
+   "id": "f128",
+   "n": "Skyr",
+   "q": "150 g",
+   "k": 95,
+   "p": 16,
+   "c": "Laitages"
+  },
+  {
+   "id": "f129",
+   "n": "Yaourt grec 0 %",
+   "q": "170 g",
+   "k": 100,
+   "p": 17,
+   "c": "Laitages"
+  },
+  {
+   "id": "f130",
+   "n": "Yaourt grec entier",
+   "q": "170 g",
+   "k": 165,
+   "p": 15,
+   "c": "Laitages"
+  },
+  {
+   "id": "f131",
+   "n": "Fromage blanc 0 %",
+   "q": "200 g",
+   "k": 100,
+   "p": 16,
+   "c": "Laitages"
+  },
+  {
+   "id": "f132",
+   "n": "Cottage cheese",
+   "q": "200 g",
+   "k": 200,
+   "p": 24,
+   "c": "Laitages"
+  },
+  {
+   "id": "f133",
+   "n": "Fromage",
+   "q": "30 g",
+   "k": 110,
+   "p": 7,
+   "c": "Laitages"
+  },
+  {
+   "id": "f134",
+   "n": "Halloumi",
+   "q": "50 g",
+   "k": 160,
+   "p": 11,
+   "c": "Laitages"
+  },
+  {
+   "id": "f135",
+   "n": "Barre protéinée",
+   "q": "1",
+   "k": 200,
+   "p": 20,
+   "c": "Snacks"
+  },
+  {
+   "id": "f136",
+   "n": "Edamame",
+   "q": "100 g",
+   "k": 120,
+   "p": 11,
+   "c": "Snacks"
+  },
+  {
+   "id": "f137",
+   "n": "Amandes",
+   "q": "30 g",
+   "k": 170,
+   "p": 6,
+   "c": "Snacks"
+  },
+  {
+   "id": "f138",
+   "n": "Noix de cajou",
+   "q": "30 g",
+   "k": 165,
+   "p": 5,
+   "c": "Snacks"
+  },
+  {
+   "id": "f139",
+   "n": "Beurre de cacahuète",
+   "q": "1 c. à soupe",
+   "k": 95,
+   "p": 4,
+   "c": "Snacks"
+  },
+  {
+   "id": "f140",
+   "n": "Bœuf séché (jerky)",
+   "q": "30 g",
+   "k": 110,
+   "p": 10,
+   "c": "Snacks"
+  },
+  {
+   "id": "f141",
+   "n": "Banane",
+   "q": "1",
+   "k": 105,
+   "p": 1,
+   "c": "Fruits"
+  },
+  {
+   "id": "f142",
+   "n": "Pomme",
+   "q": "1",
+   "k": 95,
+   "p": 0,
+   "c": "Fruits"
+  },
+  {
+   "id": "f143",
+   "n": "Orange",
+   "q": "1",
+   "k": 60,
+   "p": 1,
+   "c": "Fruits"
+  },
+  {
+   "id": "f144",
+   "n": "Raisin",
+   "q": "150 g",
+   "k": 100,
+   "p": 1,
+   "c": "Fruits"
+  },
+  {
+   "id": "f145",
+   "n": "Mangue",
+   "q": "1",
+   "k": 200,
+   "p": 3,
+   "c": "Fruits"
+  },
+  {
+   "id": "f146",
+   "n": "Pastèque",
+   "q": "300 g",
+   "k": 90,
+   "p": 2,
+   "c": "Fruits"
+  },
+  {
+   "id": "f147",
+   "n": "Fraises",
+   "q": "150 g",
+   "k": 50,
+   "p": 1,
+   "c": "Fruits"
+  },
+  {
+   "id": "f148",
+   "n": "Cookie",
+   "q": "1",
+   "k": 220,
+   "p": 3,
+   "c": "Desserts"
+  },
+  {
+   "id": "f149",
+   "n": "Donut",
+   "q": "1",
+   "k": 280,
+   "p": 4,
+   "c": "Desserts"
+  },
+  {
+   "id": "f150",
+   "n": "Brownie",
+   "q": "1",
+   "k": 350,
+   "p": 4,
+   "c": "Desserts"
+  },
+  {
+   "id": "f151",
+   "n": "Glace",
+   "q": "2 boules",
+   "k": 280,
+   "p": 5,
+   "c": "Desserts"
+  },
+  {
+   "id": "f152",
+   "n": "Chocolat noir",
+   "q": "20 g",
+   "k": 110,
+   "p": 2,
+   "c": "Desserts"
+  },
+  {
+   "id": "f153",
+   "n": "Cheesecake",
+   "q": "part",
+   "k": 400,
+   "p": 7,
+   "c": "Desserts"
+  },
+  {
+   "id": "f154",
+   "n": "Baklava",
+   "q": "2 pièces",
+   "k": 250,
+   "p": 4,
+   "c": "Desserts"
+  }
+ ]
+}
