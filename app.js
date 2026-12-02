@@ -34,7 +34,7 @@ function defaults() {
     famDone: [], milestones: {}, coupleDone: [],
     cards: {}, myWords: [], skills: [],
     surah: {cur: null, learned: [], known: []},
-    admin: [], jobs: [], myFoods: [], supps: ['Créatine', 'Collagène', 'Booster collagène', 'Pré-workout', 'Vitamine D'], favMeals: [{n: '3 œufs', p: 19}, {n: 'Poulet 150 g', p: 45}, {n: 'Whey', p: 25}, {n: 'Yaourt grec', p: 15}, {n: 'Thon boîte', p: 25}],
+    admin: [], jobs: [], myFoods: [], supps: ['Créatine', 'Collagène', 'Glycine', 'Pré-workout', 'Vitamine D'], favMeals: [{n: '3 œufs', p: 19}, {n: 'Poulet 150 g', p: 45}, {n: 'Whey', p: 25}, {n: 'Yaourt grec', p: 15}, {n: 'Thon boîte', p: 25}],
     usage: {}, flags: {}, packVersion: null
   };
 }
@@ -681,6 +681,7 @@ function applyInbox(o) {
   (o.meals || []).forEach(m => { if (!d.meals.some(x => norm(x.n) === norm(m.n))) d.meals.push({n: m.n, p: m.p || 0, k: m.k || 0}); });
   if (o.water) d.water = Math.max(d.water || 0, o.water);
   (o.workouts || []).forEach(w => { if (!d.workouts.some(x => x.note === w.note)) d.workouts.push({type: w.type || 'Autre', min: w.min || null, note: w.note || ''}); });
+  if (o.renameSupp) { const [a, b] = o.renameSupp; S.supps = S.supps.map(x => x === a ? b : x); Object.values(S.days).forEach(x => { if (x.supps) x.supps = x.supps.map(y => y === a ? b : y); }); }
   if (o.supps) d.supps = [...new Set((d.supps || []).concat(o.supps))];
   ['steps', 'weight', 'sleep'].forEach(k => { if (o[k] != null) d[k] = o[k]; });
   if (o.postProt != null) d.postProt = o.postProt;
@@ -716,7 +717,7 @@ document.addEventListener('change', e => {
 
 /* ---------- Démarrage ---------- */
 (function init() {
-  S.myFoods ||= []; S.supps ||= ['Créatine', 'Collagène', 'Booster collagène', 'Pré-workout', 'Vitamine D']; if (!('kcal' in S.settings)) S.settings.kcal = null;
+  S.myFoods ||= []; S.supps ||= ['Créatine', 'Collagène', 'Glycine', 'Pré-workout', 'Vitamine D']; if (!('kcal' in S.settings)) S.settings.kcal = null;
   if (!S.flags.launch) { S.start = LAUNCH; S.usage = {}; if (S.settings.weightGoal == null) S.settings.weightGoal = 100; S.flags.launch = true; save(); }
   if (today() >= LAUNCH && !S.flags.usageClean) { S.usage = {}; S.flags.usageClean = true; save(); }
   const hs = location.hash;
