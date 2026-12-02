@@ -1,6 +1,6 @@
 /* Mon Assistant — app personnelle. Données 100 % locales (localStorage). */
 'use strict';
-const VERSION = '1.6.0';
+const VERSION = '1.7.0';
 const LAUNCH = '2026-11-29'; // démarrage officiel (dimanche)
 const KEY = 'fa_data_v1', PKEY = 'fa_pack';
 const $ = s => document.querySelector(s);
@@ -122,8 +122,9 @@ function vHome() {
     <div class="stat"><div class="l">💧 Eau</div><div class="v">${fmt(d.water / 1000, 1)} / ${fmt(st.water / 1000, 1)} L</div>${bar(d.water, st.water)}<div class="row" style="margin-top:8px"><button class="sm sec" data-act="water" data-v="250">+250</button><button class="sm sec" data-act="water" data-v="500">+500</button></div></div>
     <div class="stat"><div class="l">🍗 Protéines · ${fmt(kcalOf(d))} kcal</div><div class="v">${fmt(p)} / ${st.protein} g</div>${bar(p, st.protein)}<div class="row" style="margin-top:8px"><button class="sm sec" data-act="mealSheet">+ Repas</button></div></div>
     <div class="stat"><div class="l">👟 Pas</div><div class="v">${fmt(d.steps)}</div>${bar(d.steps || 0, st.steps)}</div>
-    <div class="stat"><div class="l">⚖️ Poids</div><div class="v">${lw ? fmt(lw.w, 1) + ' kg' : '—'}</div><div class="l">${lw && lw7 && lw7.d !== lw.d ? (lw.w - lw7.w > 0 ? '+' : '') + fmt(lw.w - lw7.w, 1) + ' kg / 7 j' : (lw ? 'Tendance dès 2 pesées' : 'Ajoute ton poids')}</div></div>
+    <div class="stat"><div class="l">⚖️ Poids</div><div class="v">${lw ? fmt(lw.w, 1) + ' kg' : '—'}</div><div class="l">${lw && lw7 && lw7.d !== lw.d ? (lw.w - lw7.w > 0 ? '+' : '') + fmt(lw.w - lw7.w, 1) + ' kg / 7 j' : (lw ? 'Tendance dès 2 pesées' : 'Ajoute ton poids')}</div>${lw && st.weightGoal && st.weightGoalDate ? `<div class="l">🎯 ${st.weightGoal} kg le ${frDate(st.weightGoalDate)} : ${fmt((lw.w - st.weightGoal) / Math.max(1, diffDays(t, st.weightGoalDate) / 7), 2)} kg/sem</div>` : ''}</div>
   </div>`);
+  if (st.kcal) { const kc = kcalOf(d), left = st.kcal - kc; out.push(`<div class="card"><div class="row"><div><b>🔥 ${fmt(kc)} / ${fmt(st.kcal)} kcal</b><div class="mut small">${left >= 0 ? 'Reste ' + fmt(left) + ' kcal aujourd\'hui' : 'Dépassé de ' + fmt(-left) + ' kcal'}</div></div></div>${bar(kc, st.kcal)}</div>`); }
   const tips = allTips(), tip = pick(tips, dayIndex());
   if (tip) out.push(`<div class="card"><h3>💡 Conseil du jour <span class="tag">${h(tip.k)}</span></h3><div>${h(tip.t)}</div></div>`);
   if (P) out.push(`<div class="card"><h3>🎯 Défi de la semaine</h3>${h(pick(P.challenges, Math.floor(dayIndex() / 7)))}</div>`);
@@ -384,7 +385,7 @@ function vPlus() {
   }
   if (p === 'reglages') {
     const st = S.settings;
-    return back + `<div class="card"><h3>🎯 Objectifs</h3><div class="grid2"><div><label class="f">Protéines / jour (g)</label><input id="sP" type="number" value="${st.protein}"></div><div><label class="f">Calories / jour (option)</label><input id="sK" type="number" value="${st.kcal ?? ''}"></div><div><label class="f">Eau / jour (ml)</label><input id="sW" type="number" value="${st.water}"></div><div><label class="f">Pas / jour</label><input id="sS" type="number" value="${st.steps}"></div><div><label class="f">Poids cible (kg)</label><input id="sG" type="number" step="0.1" value="${st.weightGoal ?? ''}"></div><div><label class="f">Nouveaux mots / jour</label><input id="sNc" type="number" value="${st.newCards}"></div><div><label class="f">Devise</label><input id="sCu" value="${h(st.currency)}"></div></div>
+    return back + `<div class="card"><h3>🎯 Objectifs</h3><div class="grid2"><div><label class="f">Protéines / jour (g)</label><input id="sP" type="number" value="${st.protein}"></div><div><label class="f">Calories / jour (option)</label><input id="sK" type="number" value="${st.kcal ?? ''}"></div><div><label class="f">Eau / jour (ml)</label><input id="sW" type="number" value="${st.water}"></div><div><label class="f">Pas / jour</label><input id="sS" type="number" value="${st.steps}"></div><div><label class="f">Poids cible (kg)</label><input id="sG" type="number" step="0.1" value="${st.weightGoal ?? ''}"></div><div><label class="f">Date objectif</label><input id="sGD" type="date" value="${st.weightGoalDate || ''}"></div><div><label class="f">Nouveaux mots / jour</label><input id="sNc" type="number" value="${st.newCards}"></div><div><label class="f">Devise</label><input id="sCu" value="${h(st.currency)}"></div></div>
       <h4>Enfants <button class="sm ghost" data-act="addKid">+ Ajouter</button></h4>${S.kids.map((k, i) => `<div class="row" style="margin:4px 0"><input data-kidn="${i}" value="${h(k.name)}"><input type="date" data-kidb="${i}" value="${k.birth}"></div>`).join('')}
       <button style="width:100%;margin-top:10px" data-act="saveSettings">Enregistrer</button></div>
       <div class="card"><h3>⌚ Synchro Apple Watch & sauvegarde cloud</h3><div class="mut small">Repo GitHub <b>privé</b> + clé d'accès. Tes données santé arrivent seules et l'app se sauvegarde chaque jour.</div>
@@ -412,7 +413,7 @@ function weekReport() {
     `Sport : ${wo} séance(s)`,
     `Pas : moyenne ${fmt(avg(D.map(d => d?.steps ?? null)))} / jour`,
     `Protéines : moyenne ${fmt(avg(D.map(d => d?.meals?.length ? protein(d) : null)))} g (objectif ${st.protein})`,
-    `Calories : moyenne ${fmt(avg(D.map(d => d?.meals?.length ? kcalOf(d) : null)))} kcal / jour`,
+    `Calories : moyenne ${fmt(avg(D.map(d => d?.meals?.length ? kcalOf(d) : null)))} kcal / jour${st.kcal ? ' (objectif ' + st.kcal + ')' : ''} · jours dans l'objectif : ${D.filter(d => d?.meals?.length && st.kcal && kcalOf(d) <= st.kcal).length}/7`,
     `Compléments : ${D.filter(d => d?.supps?.length).length}/7 jours`,
     `Eau : objectif atteint ${D.filter(d => (d?.water || 0) >= st.water).length}/7 jours`,
     `Sommeil : moyenne ${fmt(avg(D.map(d => d?.sleep ?? null)), 1)} h`,
@@ -550,7 +551,7 @@ const A = {
   copyRev: () => copy('Ma revue de la semaine :\n' + weekReport() + '\n\nMes notes : ' + (val('revN') || '—') + '\n\nDonne-moi 3 priorités pour la semaine prochaine.'),
   copyUsage: () => copy(`Stats d'utilisation de mon assistant depuis le ${S.start} (${diffDays(S.start, today())} jours) :\n` + Object.entries(S.usage).sort((a, b) => b[1].n - a[1].n).map(([k, u]) => `${k}: ${u.n} (dernier ${u.last})`).join('\n') + '\n\nDis-moi objectivement quels modules garder, simplifier ou supprimer.'),
   flag: e => S.flags[e.dataset.k] = true,
-  saveSettings: () => { const st = S.settings; st.protein = num(val('sP')) || st.protein; st.kcal = num(val('sK')); st.water = num(val('sW')) || st.water; st.steps = num(val('sS')) || st.steps; st.weightGoal = num(val('sG')); st.newCards = num(val('sNc')) || 8; st.currency = val('sCu') || 'SAR'; document.querySelectorAll('[data-kidn]').forEach(i => S.kids[+i.dataset.kidn].name = i.value); document.querySelectorAll('[data-kidb]').forEach(i => { if (i.value) S.kids[+i.dataset.kidb].birth = i.value; }); toast('Réglages enregistrés'); },
+  saveSettings: () => { const st = S.settings; st.protein = num(val('sP')) || st.protein; st.kcal = num(val('sK')); st.water = num(val('sW')) || st.water; st.steps = num(val('sS')) || st.steps; st.weightGoal = num(val('sG')); st.weightGoalDate = val('sGD'); st.newCards = num(val('sNc')) || 8; st.currency = val('sCu') || 'SAR'; document.querySelectorAll('[data-kidn]').forEach(i => S.kids[+i.dataset.kidn].name = i.value); document.querySelectorAll('[data-kidb]').forEach(i => { if (i.value) S.kids[+i.dataset.kidb].birth = i.value; }); toast('Réglages enregistrés'); },
   export: async () => {
     const blob = new Blob([JSON.stringify(S)], {type: 'application/json'}), name = 'assistant-sauvegarde-' + today() + '.json';
     S.flags.lastExport = today(); save();
@@ -659,7 +660,7 @@ async function ghSync(manual) {
     // Sauvegarde automatique une fois par jour
     if (S.flags.cloudBackup !== today() || manual) {
       const cur = await gh('backup.json'); const sha = cur.ok ? (await cur.json()).sha : undefined;
-      const content = btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+      const content = btoa(unescape(encodeURIComponent(JSON.stringify({...S, settings: {...S.settings, ghToken: undefined}}))));
       const w = await gh('backup.json', {method: 'PUT', body: JSON.stringify({message: 'sauvegarde ' + today(), content, ...(sha ? {sha} : {})})});
       if (w.ok) { S.flags.cloudBackup = today(); S.flags.lastExport = today(); }
     }
@@ -679,6 +680,7 @@ function applyInbox(o) {
   if (o.supps) d.supps = [...new Set((d.supps || []).concat(o.supps))];
   ['steps', 'weight', 'sleep'].forEach(k => { if (o[k] != null) d[k] = o[k]; });
   if (o.postProt != null) d.postProt = o.postProt;
+  if (o.settings) ['kcal', 'protein', 'water', 'steps', 'weightGoal', 'weightGoalDate'].forEach(k => { if (o.settings[k] !== undefined) S.settings[k] = o.settings[k]; });
   if (o.journal && !(d.journal || '').includes(o.journal)) d.journal = (d.journal ? d.journal + '\n' : '') + o.journal;
   (o.myFoods || []).forEach(f => { if (!S.myFoods.some(x => x.n === f.n)) S.myFoods.unshift({id: 'u_' + uid(), c: 'Mes aliments', ...f}); });
 }
