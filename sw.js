@@ -1,4 +1,4 @@
-const C='assistant-v1.9.0';
+const C='assistant-v1.10.0';
 const SHELL=['./','index.html','app.js','manifest.webmanifest','icon-192.png','icon-180.png','pack.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))));self.clients.claim();});

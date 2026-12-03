@@ -1,6 +1,6 @@
 /* Mon Assistant — app personnelle. Données 100 % locales (localStorage). */
 'use strict';
-const VERSION = '1.9.0';
+const VERSION = '1.10.0';
 const LAUNCH = '2026-11-29'; // démarrage officiel (dimanche)
 const KEY = 'fa_data_v1', PKEY = 'fa_pack';
 const $ = s => document.querySelector(s);
@@ -284,6 +284,7 @@ function vFamille() {
       out.push(`<div class="card"><h3>${h(g.label)} <span class="mut small">· ${ageLabel(monthsOld(g.k.birth))}</span></h3><div class="mut small">Axe du jour (le moins travaillé) : <b>${h(axName(pk.ax.k))}</b></div>${pk.a ? row(pk.a, true) : ''}<h4>Autres idées</h4>${more.map(a => row(a)).join('')}</div>`);
     });
     out.push(`<button class="sec" style="width:100%" data-act="famShuffle">🔀 Autres idées</button>`);
+    out.push(`<div class="card"><h3>✍️ Noter une autre activité</h3><input id="fcT" placeholder="Ex : piscine avec Elina, lecture au lit, parc…"><div class="row" style="margin-top:8px"><select id="fcK">${groups.map(g => `<option value="${g.ids.join(',')}">${h(g.label)}</option>`).join('')}<option value="${S.kids.map(k => k.id).join(',')}">Tous les enfants</option></select><select id="fcX">${AXES().map(ax => `<option value="${ax.k}">${ax.e} ${h(ax.n)}</option>`).join('')}</select></div><button style="width:100%;margin-top:8px" data-act="famCustom">Enregistrer</button></div>`);
   }
   if (sub.famille === 'axes') {
     groups.forEach(g => {
@@ -315,7 +316,7 @@ function vFamille() {
       const wk = S.famDone.filter(f => g.ids.includes(f.kid) && diffDays(f.date, t) < 7);
       out.push(`<div class="card"><h3>${h(g.label)} · 7 derniers jours : ${wk.length} activité(s)</h3>${AXES().map(ax => { const n = wk.filter(f => f.x === ax.k).length; return `<div class="item"><div class="grow">${ax.e} ${h(ax.n)}</div>${n ? `<b>${n}</b>` : '<span class="tag w">oublié</span>'}</div>`; }).join('')}</div>`);
     });
-    out.push(`<div class="card"><h3>Historique</h3>${S.famDone.slice(-30).reverse().map(f => `<div class="item"><div class="grow">${h(f.kid.split(',').map(id => S.kids.find(k => k.id === id)?.name).filter(Boolean).join(' & '))} · ${h(P.activities.find(a => a.id === f.a)?.t || f.a)}</div><span class="mut small">${frDate(f.date)}</span></div>`).join('') || '<div class="mut">Rien encore.</div>'}</div>`);
+    out.push(`<div class="card"><h3>Historique</h3>${S.famDone.slice(-30).reverse().map(f => `<div class="item"><div class="grow">${h(f.kid.split(',').map(id => S.kids.find(k => k.id === id)?.name).filter(Boolean).join(' & '))} · ${h(f.t || P.activities.find(a => a.id === f.a)?.t || f.a)}</div><span class="mut small">${frDate(f.date)}</span></div>`).join('') || '<div class="mut">Rien encore.</div>'}</div>`);
   }
   return out.join('');
 }
@@ -323,7 +324,7 @@ function vFamille() {
 function dueCards() {
   const t = today(), ws = words(), due = ws.filter(w => S.cards[w.id] && S.cards[w.id].due <= t);
   const introducedToday = Object.values(S.cards).filter(c => c.intro === t).length;
-  const fresh = ws.filter(w => !S.cards[w.id]).slice(0, Math.max(0, S.settings.newCards - introducedToday));
+  const fresh = ws.filter(w => !S.cards[w.id]).slice(0, Math.max(0, S.settings.newCards + (S.days[t]?.bonus || 0) - introducedToday));
   return due.concat(fresh);
 }
 function surahStatus() {
@@ -338,7 +339,14 @@ function vApprendre() {
   if (sub.apprendre === 'arabe') {
     const ws = words(), known = ws.filter(w => (S.cards[w.id]?.box || 0) >= 3).length, started = ws.filter(w => S.cards[w.id]).length;
     if (flash) out.push(flashView());
-    else out.push(`<div class="card"><h3>🇸🇦 Arabe standard</h3><div class="grid2"><div class="stat"><div class="v">${dueCards().length}</div><div class="l">à réviser aujourd'hui</div></div><div class="stat"><div class="v">${known}/${ws.length}</div><div class="l">mots maîtrisés</div></div></div>${bar(known, ws.length)}<button style="width:100%;margin-top:10px" data-act="startFlash">Commencer la révision</button><div class="mut small" style="margin-top:6px">${started} mots commencés · ${S.settings.newCards} nouveaux mots / jour max.</div></div>`);
+    else {
+      const t = today(), intro = Object.values(S.cards).filter(c => c.intro === t).length, goal = S.settings.newCards + (S.days[t]?.bonus || 0);
+      let streak = 0; for (let i = 0; i < 400; i++) { const dd = addDays(t, -i); if (Object.values(S.cards).some(c => c.last === dd)) streak++; else if (i) break; }
+      out.push(`<div class="card"><h3>🎯 Objectif du jour</h3><div class="row"><div><b>${intro} / ${S.settings.newCards}</b> nouveaux mots${S.days[t]?.bonus ? ` <span class="tag">+${S.days[t].bonus} bonus</span>` : ''}</div><div style="text-align:right">🔥 ${streak} jour(s) d'affilée</div></div>${bar(intro, S.settings.newCards)}
+        ${intro >= S.settings.newCards ? `<div class="ok" style="margin-top:6px">✅ Objectif atteint !</div>` : ''}<button class="sec" style="width:100%;margin-top:8px" data-act="arBonus">💪 +5 mots en plus aujourd'hui</button>
+        <div class="mut small" style="margin-top:6px">Objectif conversation dans 6 mois : ~10 mots/jour + révisions (15 min) + 1 conversation par semaine avec Claude.</div>
+        <button class="ghost" style="width:100%" data-act="arConvo">🗣️ Copier le lancement d'une conversation avec Claude</button></div>`);
+      out.push(`<div class="card"><h3>🇸🇦 Arabe standard</h3><div class="grid2"><div class="stat"><div class="v">${dueCards().length}</div><div class="l">à réviser aujourd'hui</div></div><div class="stat"><div class="v">${known}/${ws.length}</div><div class="l">mots maîtrisés</div></div></div>${bar(known, ws.length)}<button style="width:100%;margin-top:10px" data-act="startFlash">Commencer la révision</button><div class="mut small" style="margin-top:6px">${started} mots commencés sur ${ws.length}.</div></div>`); }
     out.push(`<div class="card"><h3>➕ Ajouter mon mot</h3><input id="wAr" placeholder="Arabe (ex : مناقصة)" dir="auto"><div class="row" style="margin-top:8px"><input id="wTr" placeholder="Translittération"><input id="wFr" placeholder="Français"></div><button class="sec" style="width:100%;margin-top:8px" data-act="addWord">Ajouter</button></div>
       <div class="card"><details><summary>Tout le vocabulaire (${ws.length})</summary>${ws.map(w => `<div class="item"><div class="grow"><span class="ar" style="font-size:20px">${h(w.ar)}</span> <span class="mut small">${h(w.tr || '')}</span><div>${h(w.fr)}</div></div><button class="ghost" data-act="speak" data-t="${h(w.ar)}">🔊</button></div>`).join('')}</details></div>`);
   }
@@ -553,6 +561,7 @@ const A = {
   copyIdeas: () => copy('Mes idées business :\n' + S.ideas.map(i => `- ${i.title} [${i.status}, potentiel ${i.pot || 3}/5, effort ${i.eff || 3}/5, capital ${i.cap || 3}/5] ${i.notes || ''}`).join('\n') + '\nAide-moi à les prioriser et propose un premier test pour la meilleure.'),
   famDone: e => { e.dataset.kid.split(',').forEach(kid => S.famDone.push({kid, a: e.dataset.a, x: e.dataset.x || P?.activities.find(a => a.id === e.dataset.a)?.x, date: today()})); track('action/famille'); toast('👏 Bravo papa !'); },
   famShuffle: () => famSeed++,
+  famCustom: () => { const t = val('fcT'); if (!t) return toast('Décris l\'activité'); $('#fcK').value.split(',').forEach(kid => S.famDone.push({kid, a: 'custom', t, x: $('#fcX').value, date: today()})); track('action/famille-libre'); toast('👏 Noté !'); },
   goalDone: e => { const g = ((S.goals ||= {})[e.dataset.g] ||= {})[goalKey()] ||= {}; const o = g[e.dataset.x] ||= {}; o.done = !o.done; if (o.done) toast('🎉 Objectif atteint !'); },
   goalSugg: e => { const g = ((S.goals ||= {})[e.dataset.g] ||= {})[goalKey()] ||= {}; g[e.dataset.x] = {t: e.dataset.t}; },
   nextDone: e => { const L = e.dataset.kind === 'Idée' ? S.ideas : S.projects, x = L.find(y => y.id === e.dataset.id); if (x) { x.log = (x.log || []).concat({d: today(), t: x.next}); x.next = ''; x.nextDate = ''; toast('✓ Fait — ajoute la suivante'); } },
@@ -563,6 +572,8 @@ const A = {
   answer: e => { const w = flash.list[flash.i], t = today(), c = S.cards[w.id] ||= {box: 0, intro: t}; const ok = e.dataset.v === '1'; c.box = ok ? Math.min(LEITNER.length - 1, c.box + 1) : 0; c.due = addDays(t, ok ? LEITNER[c.box] : 0) ; if (!ok) c.due = t; c.last = t; if (ok) flash.ok++; else flash.list.push(w); flash.i++; flash.show = false; if (flash.i > 60) flash.list.length = flash.i; },
   endFlash: () => flash = null,
   speak: e => speak(e.dataset.t),
+  arBonus: () => { const d = day(); d.bonus = (d.bonus || 0) + 5; track('action/arabe-bonus'); A.startFlash(); },
+  arConvo: () => { copy("Parlons en arabe (dialecte saoudien simple, avec l'arabe standard si besoin). Je suis débutant-intermédiaire et je parle couramment la darija marocaine. Pose-moi des questions courtes sur ma journée, mon travail (ventes, chantiers) et ma famille. Corrige mes erreurs en douceur et donne la translittération + la traduction française de chaque phrase."); return 'noRender'; },
   addWord: () => { const ar = val('wAr'), fr = val('wFr'); if (!ar || !fr) return toast('Arabe et français'); S.myWords.push({id: 'u_' + uid(), ar, tr: val('wTr'), fr, c: 'Mes mots'}); toast('Ajouté'); },
   surahPick: e => { S.surah.cur = {n: +e.dataset.n, v: 0, vs: [], start: today()}; track('action/sourate'); },
   surahKnown: e => { S.surah.known.push(+e.dataset.n); },
@@ -715,6 +726,7 @@ function applyInbox(o) {
   if (o.supps) d.supps = [...new Set((d.supps || []).concat(o.supps))];
   ['steps', 'weight', 'sleep'].forEach(k => { if (o[k] != null) d[k] = o[k]; });
   if (o.postProt != null) d.postProt = o.postProt;
+  (o.family || []).forEach(f => { const ids = f.kids || S.kids.map(k => k.id); ids.forEach(kid => { if (!S.famDone.some(x => x.kid === kid && x.t === f.t && x.date === (o.date || today()))) S.famDone.push({kid, a: 'custom', t: f.t, x: f.x || 'soc', date: o.date || today()}); }); });
   if (o.prios) d.prios = o.prios.map(t => typeof t === 'string' ? {t, done: false} : t);
   if (o.mobility) d.mobility = {...(d.mobility || {}), ...o.mobility};
   if (o.settings) ['kcal', 'protein', 'water', 'steps', 'weightGoal', 'weightGoalDate', 'sugar'].forEach(k => { if (o.settings[k] !== undefined) S.settings[k] = o.settings[k]; });
@@ -753,7 +765,7 @@ document.addEventListener('change', e => {
 
 /* ---------- Démarrage ---------- */
 (function init() {
-  S.myFoods ||= []; S.supps ||= ['Créatine', 'Collagène', 'Glycine', 'Pré-workout', 'Vitamine D']; if (!('kcal' in S.settings)) S.settings.kcal = null; if (!('sugar' in S.settings)) S.settings.sugar = 25;
+  S.myFoods ||= []; S.supps ||= ['Créatine', 'Collagène', 'Glycine', 'Pré-workout', 'Vitamine D']; if (!('kcal' in S.settings)) S.settings.kcal = null; if (!('sugar' in S.settings)) S.settings.sugar = 25; if (S.settings.newCards === 8 && !S.flags.nc10) { S.settings.newCards = 10; S.flags.nc10 = true; }
   if (!S.flags.launch) { S.start = LAUNCH; S.usage = {}; if (S.settings.weightGoal == null) S.settings.weightGoal = 100; S.flags.launch = true; save(); }
   if (today() >= LAUNCH && !S.flags.usageClean) { S.usage = {}; S.flags.usageClean = true; save(); }
   const hs = location.hash;

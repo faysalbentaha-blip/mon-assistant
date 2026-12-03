@@ -1,5 +1,5 @@
 {
- "version": "2026-Q4.3",
+ "version": "2026-Q4.4",
  "published": "2026-11-28",
  "nextUpdate": "2027-02-28",
  "tips": {
@@ -1708,6 +1708,1290 @@
    "tr": "hal yumkinunā an naltaqī?",
    "fr": "Pouvons-nous nous rencontrer ?",
    "c": "Phrases"
+  },
+  {
+   "ar": "أهلاً وسهلاً",
+   "tr": "ahlan wa sahlan",
+   "fr": "Bienvenue",
+   "c": "Salutations"
+  },
+  {
+   "ar": "تفضل",
+   "tr": "tafaddal",
+   "fr": "Je t'en prie / vas-y",
+   "c": "Salutations"
+  },
+  {
+   "ar": "آسف",
+   "tr": "āsif",
+   "fr": "Désolé",
+   "c": "Salutations"
+  },
+  {
+   "ar": "لا بأس",
+   "tr": "lā baʾs",
+   "fr": "Pas de problème",
+   "c": "Salutations"
+  },
+  {
+   "ar": "إن شاء الله",
+   "tr": "in shāʾ allāh",
+   "fr": "Si Dieu le veut",
+   "c": "Salutations"
+  },
+  {
+   "ar": "ما شاء الله",
+   "tr": "mā shāʾ allāh",
+   "fr": "Ce que Dieu a voulu (admiration)",
+   "c": "Salutations"
+  },
+  {
+   "ar": "الله يعطيك العافية",
+   "tr": "allāh yaʿṭīk al-ʿāfiya",
+   "fr": "Que Dieu te donne la santé (bon travail)",
+   "c": "Salutations"
+  },
+  {
+   "ar": "نعم",
+   "tr": "naʿam",
+   "fr": "Oui",
+   "c": "Salutations"
+  },
+  {
+   "ar": "لا",
+   "tr": "lā",
+   "fr": "Non",
+   "c": "Salutations"
+  },
+  {
+   "ar": "طيب",
+   "tr": "ṭayyib",
+   "fr": "D'accord / bien",
+   "c": "Salutations"
+  },
+  {
+   "ar": "ما اسمك؟",
+   "tr": "mā ismuk?",
+   "fr": "Comment tu t'appelles ?",
+   "c": "Questions"
+  },
+  {
+   "ar": "من أين أنت؟",
+   "tr": "min ayna anta?",
+   "fr": "D'où viens-tu ?",
+   "c": "Questions"
+  },
+  {
+   "ar": "ماذا؟",
+   "tr": "mādhā?",
+   "fr": "Quoi ?",
+   "c": "Questions"
+  },
+  {
+   "ar": "من؟",
+   "tr": "man?",
+   "fr": "Qui ?",
+   "c": "Questions"
+  },
+  {
+   "ar": "كيف؟",
+   "tr": "kayfa?",
+   "fr": "Comment ?",
+   "c": "Questions"
+  },
+  {
+   "ar": "كم؟",
+   "tr": "kam?",
+   "fr": "Combien ?",
+   "c": "Questions"
+  },
+  {
+   "ar": "أي؟",
+   "tr": "ayy?",
+   "fr": "Quel ?",
+   "c": "Questions"
+  },
+  {
+   "ar": "هل عندك وقت؟",
+   "tr": "hal ʿindaka waqt?",
+   "fr": "As-tu le temps ?",
+   "c": "Questions"
+  },
+  {
+   "ar": "ماذا تريد؟",
+   "tr": "mādhā turīd?",
+   "fr": "Que veux-tu ?",
+   "c": "Questions"
+  },
+  {
+   "ar": "كم الساعة؟",
+   "tr": "kam as-sāʿa?",
+   "fr": "Quelle heure est-il ?",
+   "c": "Questions"
+  },
+  {
+   "ar": "أنا",
+   "tr": "anā",
+   "fr": "je / moi",
+   "c": "Pronoms"
+  },
+  {
+   "ar": "أنت",
+   "tr": "anta",
+   "fr": "tu (masc.)",
+   "c": "Pronoms"
+  },
+  {
+   "ar": "أنتِ",
+   "tr": "anti",
+   "fr": "tu (fém.)",
+   "c": "Pronoms"
+  },
+  {
+   "ar": "هو",
+   "tr": "huwa",
+   "fr": "il",
+   "c": "Pronoms"
+  },
+  {
+   "ar": "هي",
+   "tr": "hiya",
+   "fr": "elle",
+   "c": "Pronoms"
+  },
+  {
+   "ar": "نحن",
+   "tr": "naḥnu",
+   "fr": "nous",
+   "c": "Pronoms"
+  },
+  {
+   "ar": "أنتم",
+   "tr": "antum",
+   "fr": "vous",
+   "c": "Pronoms"
+  },
+  {
+   "ar": "هم",
+   "tr": "hum",
+   "fr": "ils",
+   "c": "Pronoms"
+  },
+  {
+   "ar": "أكل",
+   "tr": "akala",
+   "fr": "il a mangé",
+   "c": "Verbes"
+  },
+  {
+   "ar": "آكل",
+   "tr": "ākul",
+   "fr": "je mange",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أشرب",
+   "tr": "ashrab",
+   "fr": "je bois",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أنام",
+   "tr": "anām",
+   "fr": "je dors",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أكتب",
+   "tr": "aktub",
+   "fr": "j'écris",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أقرأ",
+   "tr": "aqraʾ",
+   "fr": "je lis",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أعرف",
+   "tr": "aʿrif",
+   "fr": "je sais / je connais",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أحب",
+   "tr": "uḥibb",
+   "fr": "j'aime",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أحتاج",
+   "tr": "aḥtāj",
+   "fr": "j'ai besoin",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أسكن",
+   "tr": "askun",
+   "fr": "j'habite",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أدرس",
+   "tr": "adrus",
+   "fr": "j'étudie",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أرى",
+   "tr": "arā",
+   "fr": "je vois",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أسمع",
+   "tr": "asmaʿ",
+   "fr": "j'entends",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أفتح",
+   "tr": "aftaḥ",
+   "fr": "j'ouvre",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أغلق",
+   "tr": "ughliq",
+   "fr": "je ferme",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أنتظر",
+   "tr": "antaẓir",
+   "fr": "j'attends",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أساعد",
+   "tr": "usāʿid",
+   "fr": "j'aide",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أبدأ",
+   "tr": "abdaʾ",
+   "fr": "je commence",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أنهي",
+   "tr": "unhī",
+   "fr": "je termine",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أتصل",
+   "tr": "attaṣil",
+   "fr": "j'appelle (téléphone)",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أرجع",
+   "tr": "arjiʿ",
+   "fr": "je reviens",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أدفع",
+   "tr": "adfaʿ",
+   "fr": "je paie",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أطلب",
+   "tr": "aṭlub",
+   "fr": "je commande / je demande",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أشرح",
+   "tr": "ashraḥ",
+   "fr": "j'explique",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أقترح",
+   "tr": "aqtariḥ",
+   "fr": "je propose",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أوافق",
+   "tr": "uwāfiq",
+   "fr": "je suis d'accord",
+   "c": "Verbes"
+  },
+  {
+   "ar": "أفكر",
+   "tr": "ufakkir",
+   "fr": "je réfléchis",
+   "c": "Verbes"
+  },
+  {
+   "ar": "كبير",
+   "tr": "kabīr",
+   "fr": "grand",
+   "c": "Adjectifs"
+  },
+  {
+   "ar": "صغير",
+   "tr": "ṣaghīr",
+   "fr": "petit",
+   "c": "Adjectifs"
+  },
+  {
+   "ar": "جديد",
+   "tr": "jadīd",
+   "fr": "nouveau",
+   "c": "Adjectifs"
+  },
+  {
+   "ar": "قديم",
+   "tr": "qadīm",
+   "fr": "ancien",
+   "c": "Adjectifs"
+  },
+  {
+   "ar": "جيد",
+   "tr": "jayyid",
+   "fr": "bon",
+   "c": "Adjectifs"
+  },
+  {
+   "ar": "سيئ",
+   "tr": "sayyiʾ",
+   "fr": "mauvais",
+   "c": "Adjectifs"
+  },
+  {
+   "ar": "سهل",
+   "tr": "sahl",
+   "fr": "facile",
+   "c": "Adjectifs"
+  },
+  {
+   "ar": "صعب",
+   "tr": "ṣaʿb",
+   "fr": "difficile",
+   "c": "Adjectifs"
+  },
+  {
+   "ar": "سريع",
+   "tr": "sarīʿ",
+   "fr": "rapide",
+   "c": "Adjectifs"
+  },
+  {
+   "ar": "بطيء",
+   "tr": "baṭīʾ",
+   "fr": "lent",
+   "c": "Adjectifs"
+  },
+  {
+   "ar": "غالي",
+   "tr": "ghālī",
+   "fr": "cher",
+   "c": "Adjectifs"
+  },
+  {
+   "ar": "رخيص",
+   "tr": "rakhīṣ",
+   "fr": "bon marché",
+   "c": "Adjectifs"
+  },
+  {
+   "ar": "مهم",
+   "tr": "muhimm",
+   "fr": "important",
+   "c": "Adjectifs"
+  },
+  {
+   "ar": "جاهز",
+   "tr": "jāhiz",
+   "fr": "prêt",
+   "c": "Adjectifs"
+  },
+  {
+   "ar": "مشغول",
+   "tr": "mashghūl",
+   "fr": "occupé",
+   "c": "Adjectifs"
+  },
+  {
+   "ar": "متعب",
+   "tr": "mutʿab",
+   "fr": "fatigué",
+   "c": "Adjectifs"
+  },
+  {
+   "ar": "سعيد",
+   "tr": "saʿīd",
+   "fr": "heureux",
+   "c": "Adjectifs"
+  },
+  {
+   "ar": "حار",
+   "tr": "ḥārr",
+   "fr": "chaud",
+   "c": "Adjectifs"
+  },
+  {
+   "ar": "بارد",
+   "tr": "bārid",
+   "fr": "froid",
+   "c": "Adjectifs"
+  },
+  {
+   "ar": "قريب",
+   "tr": "qarīb",
+   "fr": "proche",
+   "c": "Adjectifs"
+  },
+  {
+   "ar": "بعيد",
+   "tr": "baʿīd",
+   "fr": "loin",
+   "c": "Adjectifs"
+  },
+  {
+   "ar": "موظف",
+   "tr": "muwaẓẓaf",
+   "fr": "employé",
+   "c": "Travail"
+  },
+  {
+   "ar": "شريك",
+   "tr": "sharīk",
+   "fr": "partenaire",
+   "c": "Travail"
+  },
+  {
+   "ar": "مورد",
+   "tr": "muwarrid",
+   "fr": "fournisseur",
+   "c": "Travail"
+  },
+  {
+   "ar": "طلب شراء",
+   "tr": "ṭalab shirāʾ",
+   "fr": "bon de commande",
+   "c": "Travail"
+  },
+  {
+   "ar": "مناقصة",
+   "tr": "munāqaṣa",
+   "fr": "appel d'offres",
+   "c": "Travail"
+  },
+  {
+   "ar": "عرض تقديمي",
+   "tr": "ʿarḍ taqdīmī",
+   "fr": "présentation",
+   "c": "Travail"
+  },
+  {
+   "ar": "هدف",
+   "tr": "hadaf",
+   "fr": "objectif",
+   "c": "Travail"
+  },
+  {
+   "ar": "ربح",
+   "tr": "ribḥ",
+   "fr": "bénéfice",
+   "c": "Travail"
+  },
+  {
+   "ar": "تكلفة",
+   "tr": "taklifa",
+   "fr": "coût",
+   "c": "Travail"
+  },
+  {
+   "ar": "استثمار",
+   "tr": "istithmār",
+   "fr": "investissement",
+   "c": "Travail"
+  },
+  {
+   "ar": "إيجار",
+   "tr": "ījār",
+   "fr": "location (bail)",
+   "c": "Travail"
+  },
+  {
+   "ar": "تمويل",
+   "tr": "tamwīl",
+   "fr": "financement",
+   "c": "Travail"
+  },
+  {
+   "ar": "شهري",
+   "tr": "shahrī",
+   "fr": "mensuel",
+   "c": "Travail"
+  },
+  {
+   "ar": "سنوي",
+   "tr": "sanawī",
+   "fr": "annuel",
+   "c": "Travail"
+  },
+  {
+   "ar": "كمية",
+   "tr": "kammiyya",
+   "fr": "quantité",
+   "c": "Travail"
+  },
+  {
+   "ar": "مخزون",
+   "tr": "makhzūn",
+   "fr": "stock",
+   "c": "Travail"
+  },
+  {
+   "ar": "معدات",
+   "tr": "muʿiddāt",
+   "fr": "équipements",
+   "c": "Travail"
+  },
+  {
+   "ar": "سلامة",
+   "tr": "salāma",
+   "fr": "sécurité",
+   "c": "Travail"
+  },
+  {
+   "ar": "تدريب",
+   "tr": "tadrīb",
+   "fr": "formation",
+   "c": "Travail"
+  },
+  {
+   "ar": "خدمة العملاء",
+   "tr": "khidmat al-ʿumalāʾ",
+   "fr": "service client",
+   "c": "Travail"
+  },
+  {
+   "ar": "متابعة",
+   "tr": "mutābaʿa",
+   "fr": "suivi",
+   "c": "Travail"
+  },
+  {
+   "ar": "بريد إلكتروني",
+   "tr": "barīd iliktrūnī",
+   "fr": "e-mail",
+   "c": "Travail"
+  },
+  {
+   "ar": "مكتب",
+   "tr": "maktab",
+   "fr": "bureau",
+   "c": "Travail"
+  },
+  {
+   "ar": "قرار",
+   "tr": "qarār",
+   "fr": "décision",
+   "c": "Travail"
+  },
+  {
+   "ar": "مشكلة",
+   "tr": "mushkila",
+   "fr": "problème",
+   "c": "Travail"
+  },
+  {
+   "ar": "حل",
+   "tr": "ḥall",
+   "fr": "solution",
+   "c": "Travail"
+  },
+  {
+   "ar": "مطعم",
+   "tr": "maṭʿam",
+   "fr": "restaurant",
+   "c": "Quotidien"
+  },
+  {
+   "ar": "مسجد",
+   "tr": "masjid",
+   "fr": "mosquée",
+   "c": "Quotidien"
+  },
+  {
+   "ar": "صيدلية",
+   "tr": "ṣaydaliyya",
+   "fr": "pharmacie",
+   "c": "Quotidien"
+  },
+  {
+   "ar": "بنك",
+   "tr": "bank",
+   "fr": "banque",
+   "c": "Quotidien"
+  },
+  {
+   "ar": "مطار",
+   "tr": "maṭār",
+   "fr": "aéroport",
+   "c": "Quotidien"
+  },
+  {
+   "ar": "فندق",
+   "tr": "funduq",
+   "fr": "hôtel",
+   "c": "Quotidien"
+  },
+  {
+   "ar": "شارع",
+   "tr": "shāriʿ",
+   "fr": "rue",
+   "c": "Quotidien"
+  },
+  {
+   "ar": "يمين",
+   "tr": "yamīn",
+   "fr": "droite",
+   "c": "Quotidien"
+  },
+  {
+   "ar": "يسار",
+   "tr": "yasār",
+   "fr": "gauche",
+   "c": "Quotidien"
+  },
+  {
+   "ar": "على طول",
+   "tr": "ʿalā ṭūl",
+   "fr": "tout droit",
+   "c": "Quotidien"
+  },
+  {
+   "ar": "هنا",
+   "tr": "hunā",
+   "fr": "ici",
+   "c": "Quotidien"
+  },
+  {
+   "ar": "هناك",
+   "tr": "hunāka",
+   "fr": "là-bas",
+   "c": "Quotidien"
+  },
+  {
+   "ar": "غرفة",
+   "tr": "ghurfa",
+   "fr": "chambre",
+   "c": "Quotidien"
+  },
+  {
+   "ar": "مطبخ",
+   "tr": "maṭbakh",
+   "fr": "cuisine",
+   "c": "Quotidien"
+  },
+  {
+   "ar": "باب",
+   "tr": "bāb",
+   "fr": "porte",
+   "c": "Quotidien"
+  },
+  {
+   "ar": "مفتاح",
+   "tr": "miftāḥ",
+   "fr": "clé",
+   "c": "Quotidien"
+  },
+  {
+   "ar": "هاتف",
+   "tr": "hātif",
+   "fr": "téléphone",
+   "c": "Quotidien"
+  },
+  {
+   "ar": "فلوس",
+   "tr": "fulūs",
+   "fr": "argent (courant)",
+   "c": "Quotidien"
+  },
+  {
+   "ar": "خبز",
+   "tr": "khubz",
+   "fr": "pain",
+   "c": "Nourriture"
+  },
+  {
+   "ar": "لحم",
+   "tr": "laḥm",
+   "fr": "viande",
+   "c": "Nourriture"
+  },
+  {
+   "ar": "دجاج",
+   "tr": "dajāj",
+   "fr": "poulet",
+   "c": "Nourriture"
+  },
+  {
+   "ar": "سمك",
+   "tr": "samak",
+   "fr": "poisson",
+   "c": "Nourriture"
+  },
+  {
+   "ar": "رز",
+   "tr": "ruzz",
+   "fr": "riz",
+   "c": "Nourriture"
+  },
+  {
+   "ar": "بيض",
+   "tr": "bayḍ",
+   "fr": "œufs",
+   "c": "Nourriture"
+  },
+  {
+   "ar": "حليب",
+   "tr": "ḥalīb",
+   "fr": "lait",
+   "c": "Nourriture"
+  },
+  {
+   "ar": "سكر",
+   "tr": "sukkar",
+   "fr": "sucre",
+   "c": "Nourriture"
+  },
+  {
+   "ar": "ملح",
+   "tr": "milḥ",
+   "fr": "sel",
+   "c": "Nourriture"
+  },
+  {
+   "ar": "خضار",
+   "tr": "khuḍār",
+   "fr": "légumes",
+   "c": "Nourriture"
+  },
+  {
+   "ar": "فواكه",
+   "tr": "fawākih",
+   "fr": "fruits",
+   "c": "Nourriture"
+  },
+  {
+   "ar": "شاي",
+   "tr": "shāy",
+   "fr": "thé",
+   "c": "Nourriture"
+  },
+  {
+   "ar": "عصير",
+   "tr": "ʿaṣīr",
+   "fr": "jus",
+   "c": "Nourriture"
+  },
+  {
+   "ar": "الحساب من فضلك",
+   "tr": "al-ḥisāb min faḍlik",
+   "fr": "L'addition s'il te plaît",
+   "c": "Nourriture"
+  },
+  {
+   "ar": "بدون سكر",
+   "tr": "bidūn sukkar",
+   "fr": "sans sucre",
+   "c": "Nourriture"
+  },
+  {
+   "ar": "يوم",
+   "tr": "yawm",
+   "fr": "jour",
+   "c": "Temps"
+  },
+  {
+   "ar": "ليلة",
+   "tr": "layla",
+   "fr": "nuit",
+   "c": "Temps"
+  },
+  {
+   "ar": "صباح",
+   "tr": "ṣabāḥ",
+   "fr": "matin",
+   "c": "Temps"
+  },
+  {
+   "ar": "مساء",
+   "tr": "masāʾ",
+   "fr": "soir",
+   "c": "Temps"
+  },
+  {
+   "ar": "سنة",
+   "tr": "sana",
+   "fr": "année",
+   "c": "Temps"
+  },
+  {
+   "ar": "دقيقة",
+   "tr": "daqīqa",
+   "fr": "minute",
+   "c": "Temps"
+  },
+  {
+   "ar": "الأحد",
+   "tr": "al-aḥad",
+   "fr": "dimanche",
+   "c": "Temps"
+  },
+  {
+   "ar": "الاثنين",
+   "tr": "al-ithnayn",
+   "fr": "lundi",
+   "c": "Temps"
+  },
+  {
+   "ar": "الثلاثاء",
+   "tr": "ath-thulāthāʾ",
+   "fr": "mardi",
+   "c": "Temps"
+  },
+  {
+   "ar": "الأربعاء",
+   "tr": "al-arbiʿāʾ",
+   "fr": "mercredi",
+   "c": "Temps"
+  },
+  {
+   "ar": "الخميس",
+   "tr": "al-khamīs",
+   "fr": "jeudi",
+   "c": "Temps"
+  },
+  {
+   "ar": "الجمعة",
+   "tr": "al-jumuʿa",
+   "fr": "vendredi",
+   "c": "Temps"
+  },
+  {
+   "ar": "السبت",
+   "tr": "as-sabt",
+   "fr": "samedi",
+   "c": "Temps"
+  },
+  {
+   "ar": "دائماً",
+   "tr": "dāʾiman",
+   "fr": "toujours",
+   "c": "Temps"
+  },
+  {
+   "ar": "أحياناً",
+   "tr": "aḥyānan",
+   "fr": "parfois",
+   "c": "Temps"
+  },
+  {
+   "ar": "أبداً",
+   "tr": "abadan",
+   "fr": "jamais",
+   "c": "Temps"
+  },
+  {
+   "ar": "قريباً",
+   "tr": "qarīban",
+   "fr": "bientôt",
+   "c": "Temps"
+  },
+  {
+   "ar": "رأس",
+   "tr": "raʾs",
+   "fr": "tête",
+   "c": "Corps & santé"
+  },
+  {
+   "ar": "ظهر",
+   "tr": "ẓahr",
+   "fr": "dos",
+   "c": "Corps & santé"
+  },
+  {
+   "ar": "يد",
+   "tr": "yad",
+   "fr": "main",
+   "c": "Corps & santé"
+  },
+  {
+   "ar": "رجل",
+   "tr": "rijl",
+   "fr": "jambe / pied",
+   "c": "Corps & santé"
+  },
+  {
+   "ar": "عين",
+   "tr": "ʿayn",
+   "fr": "œil",
+   "c": "Corps & santé"
+  },
+  {
+   "ar": "قلب",
+   "tr": "qalb",
+   "fr": "cœur",
+   "c": "Corps & santé"
+  },
+  {
+   "ar": "ألم",
+   "tr": "alam",
+   "fr": "douleur",
+   "c": "Corps & santé"
+  },
+  {
+   "ar": "طبيب",
+   "tr": "ṭabīb",
+   "fr": "médecin",
+   "c": "Corps & santé"
+  },
+  {
+   "ar": "دواء",
+   "tr": "dawāʾ",
+   "fr": "médicament",
+   "c": "Corps & santé"
+  },
+  {
+   "ar": "عندي ألم في ظهري",
+   "tr": "ʿindī alam fī ẓahrī",
+   "fr": "J'ai mal au dos",
+   "c": "Corps & santé"
+  },
+  {
+   "ar": "رياضة",
+   "tr": "riyāḍa",
+   "fr": "sport",
+   "c": "Corps & santé"
+  },
+  {
+   "ar": "طفل",
+   "tr": "ṭifl",
+   "fr": "enfant",
+   "c": "Famille"
+  },
+  {
+   "ar": "أطفال",
+   "tr": "aṭfāl",
+   "fr": "enfants",
+   "c": "Famille"
+  },
+  {
+   "ar": "جد",
+   "tr": "jadd",
+   "fr": "grand-père",
+   "c": "Famille"
+  },
+  {
+   "ar": "جدة",
+   "tr": "jadda",
+   "fr": "grand-mère",
+   "c": "Famille"
+  },
+  {
+   "ar": "زوج",
+   "tr": "zawj",
+   "fr": "mari",
+   "c": "Famille"
+  },
+  {
+   "ar": "صديق",
+   "tr": "ṣadīq",
+   "fr": "ami",
+   "c": "Famille"
+  },
+  {
+   "ar": "جار",
+   "tr": "jār",
+   "fr": "voisin",
+   "c": "Famille"
+  },
+  {
+   "ar": "و",
+   "tr": "wa",
+   "fr": "et",
+   "c": "Connecteurs"
+  },
+  {
+   "ar": "أو",
+   "tr": "aw",
+   "fr": "ou",
+   "c": "Connecteurs"
+  },
+  {
+   "ar": "لكن",
+   "tr": "lākin",
+   "fr": "mais",
+   "c": "Connecteurs"
+  },
+  {
+   "ar": "لأن",
+   "tr": "liʾanna",
+   "fr": "parce que",
+   "c": "Connecteurs"
+  },
+  {
+   "ar": "إذا",
+   "tr": "idhā",
+   "fr": "si",
+   "c": "Connecteurs"
+  },
+  {
+   "ar": "مع",
+   "tr": "maʿa",
+   "fr": "avec",
+   "c": "Connecteurs"
+  },
+  {
+   "ar": "بدون",
+   "tr": "bidūn",
+   "fr": "sans",
+   "c": "Connecteurs"
+  },
+  {
+   "ar": "في",
+   "tr": "fī",
+   "fr": "dans",
+   "c": "Connecteurs"
+  },
+  {
+   "ar": "على",
+   "tr": "ʿalā",
+   "fr": "sur",
+   "c": "Connecteurs"
+  },
+  {
+   "ar": "من",
+   "tr": "min",
+   "fr": "de",
+   "c": "Connecteurs"
+  },
+  {
+   "ar": "إلى",
+   "tr": "ilā",
+   "fr": "vers / à",
+   "c": "Connecteurs"
+  },
+  {
+   "ar": "كثير",
+   "tr": "kathīr",
+   "fr": "beaucoup",
+   "c": "Connecteurs"
+  },
+  {
+   "ar": "قليل",
+   "tr": "qalīl",
+   "fr": "peu",
+   "c": "Connecteurs"
+  },
+  {
+   "ar": "أيضاً",
+   "tr": "ayḍan",
+   "fr": "aussi",
+   "c": "Connecteurs"
+  },
+  {
+   "ar": "فقط",
+   "tr": "faqaṭ",
+   "fr": "seulement",
+   "c": "Connecteurs"
+  },
+  {
+   "ar": "جداً",
+   "tr": "jiddan",
+   "fr": "très",
+   "c": "Connecteurs"
+  },
+  {
+   "ar": "أنا من بلجيكا",
+   "tr": "anā min beljīkā",
+   "fr": "Je viens de Belgique",
+   "c": "Phrases"
+  },
+  {
+   "ar": "أعمل في المبيعات",
+   "tr": "aʿmal fī al-mabīʿāt",
+   "fr": "Je travaille dans la vente",
+   "c": "Phrases"
+  },
+  {
+   "ar": "أتكلم العربية قليلاً",
+   "tr": "atakallam al-ʿarabiyya qalīlan",
+   "fr": "Je parle un peu arabe",
+   "c": "Phrases"
+  },
+  {
+   "ar": "تكلم ببطء من فضلك",
+   "tr": "takallam bi-buṭʾ min faḍlik",
+   "fr": "Parle lentement s'il te plaît",
+   "c": "Phrases"
+  },
+  {
+   "ar": "ماذا تعني هذه الكلمة؟",
+   "tr": "mādhā taʿnī hādhihi al-kalima?",
+   "fr": "Que veut dire ce mot ?",
+   "c": "Phrases"
+  },
+  {
+   "ar": "كيف أقول ... بالعربية؟",
+   "tr": "kayfa aqūl ... bil-ʿarabiyya?",
+   "fr": "Comment dit-on ... en arabe ?",
+   "c": "Phrases"
+  },
+  {
+   "ar": "عندي اجتماع الساعة العاشرة",
+   "tr": "ʿindī ijtimāʿ as-sāʿa al-ʿāshira",
+   "fr": "J'ai une réunion à 10 h",
+   "c": "Phrases"
+  },
+  {
+   "ar": "سأتصل بك بعد قليل",
+   "tr": "sa-attaṣil bika baʿda qalīl",
+   "fr": "Je t'appelle dans un instant",
+   "c": "Phrases"
+  },
+  {
+   "ar": "ما هي ميزانيتكم؟",
+   "tr": "mā hiya mīzāniyyatukum?",
+   "fr": "Quel est votre budget ?",
+   "c": "Phrases"
+  },
+  {
+   "ar": "متى تحتاجون التسليم؟",
+   "tr": "matā taḥtājūn at-taslīm?",
+   "fr": "Quand avez-vous besoin de la livraison ?",
+   "c": "Phrases"
+  },
+  {
+   "ar": "هذا أفضل عرض",
+   "tr": "hādhā afḍal ʿarḍ",
+   "fr": "C'est la meilleure offre",
+   "c": "Phrases"
+  },
+  {
+   "ar": "أين المدير؟",
+   "tr": "ayna al-mudīr?",
+   "fr": "Où est le directeur ?",
+   "c": "Phrases"
+  },
+  {
+   "ar": "شكراً على وقتك",
+   "tr": "shukran ʿalā waqtik",
+   "fr": "Merci pour ton temps",
+   "c": "Phrases"
+  },
+  {
+   "ar": "وش",
+   "tr": "wesh",
+   "fr": "quoi ? (saoudien)",
+   "c": "Saoudien"
+  },
+  {
+   "ar": "أبغى",
+   "tr": "abghā",
+   "fr": "je veux (saoudien)",
+   "c": "Saoudien"
+  },
+  {
+   "ar": "زين",
+   "tr": "zēn",
+   "fr": "bien / bon (saoudien)",
+   "c": "Saoudien"
+  },
+  {
+   "ar": "يعني",
+   "tr": "yaʿnī",
+   "fr": "c'est-à-dire / genre",
+   "c": "Saoudien"
+  },
+  {
+   "ar": "يلا",
+   "tr": "yalla",
+   "fr": "allez / on y va",
+   "c": "Saoudien"
+  },
+  {
+   "ar": "خلاص",
+   "tr": "khalāṣ",
+   "fr": "c'est bon / fini",
+   "c": "Saoudien"
+  },
+  {
+   "ar": "ما في مشكلة",
+   "tr": "mā fī mushkila",
+   "fr": "pas de problème",
+   "c": "Saoudien"
+  },
+  {
+   "ar": "وين",
+   "tr": "wēn",
+   "fr": "où ? (saoudien)",
+   "c": "Saoudien"
+  },
+  {
+   "ar": "كذا",
+   "tr": "kidha",
+   "fr": "comme ça",
+   "c": "Saoudien"
+  },
+  {
+   "ar": "شلونك",
+   "tr": "shlōnak",
+   "fr": "comment ça va ? (golfe)",
+   "c": "Saoudien"
+  },
+  {
+   "ar": "الحين",
+   "tr": "al-ḥīn",
+   "fr": "maintenant (saoudien)",
+   "c": "Saoudien"
+  },
+  {
+   "ar": "بكرة",
+   "tr": "bukra",
+   "fr": "demain (dialecte)",
+   "c": "Saoudien"
+  },
+  {
+   "ar": "مرة",
+   "tr": "marra",
+   "fr": "très (saoudien)",
+   "c": "Saoudien"
+  },
+  {
+   "ar": "تمام",
+   "tr": "tamām",
+   "fr": "parfait / ok",
+   "c": "Saoudien"
+  },
+  {
+   "ar": "هلا والله",
+   "tr": "hala wallāh",
+   "fr": "salut ! (chaleureux)",
+   "c": "Saoudien"
   }
  ],
  "skills": [
