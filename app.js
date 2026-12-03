@@ -1,6 +1,6 @@
 /* Mon Assistant — app personnelle. Données 100 % locales (localStorage). */
 'use strict';
-const VERSION = '1.7.0';
+const VERSION = '1.8.0';
 const LAUNCH = '2026-11-29'; // démarrage officiel (dimanche)
 const KEY = 'fa_data_v1', PKEY = 'fa_pack';
 const $ = s => document.querySelector(s);
@@ -102,7 +102,7 @@ const protein = d => (d?.meals || []).reduce((a, m) => a + (m.p || 0), 0);
 function latestWeight(before = today()) { const ks = Object.keys(S.days).filter(k => k <= before && S.days[k].weight).sort(); return ks.length ? {d: ks.at(-1), w: S.days[ks.at(-1)].weight} : null; }
 
 function render() {
-  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === (tab === 'argent' ? 'plus' : tab)));
   const dt = new Date().toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'});
   $('#subtitle').textContent = dt.charAt(0).toUpperCase() + dt.slice(1);
   const titles = {home: 'Salam Faysal', sante: 'Santé & sport', argent: 'Projets & idées', famille: 'Famille', apprendre: 'Apprendre', plus: 'Plus'};
@@ -117,38 +117,46 @@ function vHome() {
   if (diffDays(S.start, t) >= 6 && !S.flags.review7) out.push(`<div class="banner">📊 <b>Une semaine d'utilisation !</b> Envoie tes statistiques à Claude pour savoir quels modules garder.<br><button class="sm" data-act="copyUsage">Copier mes stats</button> <button class="sm sec" data-act="flag" data-k="review7">Déjà fait</button></div>`);
   if (new Date().getDay() === 6) out.push(`<div class="banner">🗓️ C'est samedi : <b>revue de la semaine</b> (2 min).<br><button class="sm" data-act="goPlus" data-v="revue">Faire ma revue</button></div>`);
   if ((d.workouts || []).some(w => !w.auto || w.min >= 20) && !d.postProt) out.push(`<div class="banner">💪 Séance faite aujourd'hui : <b>prends ta dose de protéines</b> (25-40 g dans les 2 h).<br><button class="sm" data-act="postProt" data-v="whey">+ Shake whey</button> <button class="sm sec" data-act="postProt" data-v="ok">Déjà pris</button></div>`);
-  const p = protein(d), lw = latestWeight(), lw7 = latestWeight(addDays(t, -7));
+  const p = protein(d), lw = latestWeight(), lw7 = latestWeight(addDays(t, -7)), kc = kcalOf(d), wd = new Date().getDay();
+  const workday = wd <= 4, mobDay = (P?.mobility?.days || [0, 2, 4, 6]).includes(wd);
+  // ---- Ma journée ----
+  const pr = d.prios || [], prDone = pr.filter(x => x.done).length;
+  const famToday = S.famDone.some(f => f.date === t), revToday = Object.values(S.cards).some(c => c.last === t), sr = surahStatus();
+  const moved = (d.workouts || []).some(w => !w.auto) || d.mobility, dueN = dueCards().length;
+  const items = [
+    workday && {ok: pr.length && prDone === pr.length, t: '🎯 3 priorités pro', s: pr.length ? `${prDone}/${pr.length} faites` : 'à écrire avant 9 h', act: 'prioSheet'},
+    {ok: p >= st.protein * .9 && (!st.kcal || kc <= st.kcal), t: '🍗 Nutrition', s: `${fmt(p)}/${st.protein} g prot.${st.kcal ? ` · ${fmt(kc)}/${fmt(st.kcal)} kcal` : ''}`, act: 'goSante'},
+    {ok: d.water >= st.water, t: '💧 Eau', s: `${fmt(d.water / 1000, 1)}/${fmt(st.water / 1000, 1)} L`, act: 'water', v: 500, btn: '+500'},
+    {ok: !!moved, t: mobDay ? '🧘 Mobilité & core (12 min)' : '🏋️ Sport ou marche', s: d.mobility ? `raideur ${d.mobility.stiff}/10` : (d.steps ? fmt(d.steps) + ' pas' : ''), act: mobDay ? 'goMob' : 'goSport'},
+    {ok: (d.supps || []).length > 0, t: '💊 Compléments', s: (d.supps || []).join(', '), act: 'goSante'},
+    S.kids.length && {ok: famToday, t: '👨‍👩‍👧‍👦 Activité enfants', s: '', act: 'goFam'},
+    {ok: revToday && dueN === 0, t: '📚 Arabe' + (sr ? ' + sourate' : ''), s: `${dueN} carte(s)${sr ? ` · ${sr.s.name} ${sr.learned}/${sr.s.v}` : ''}`, act: 'startFlash'}
+  ].filter(Boolean);
+  const nOk = items.filter(x => x.ok).length;
+  out.push(`<div class="card"><div class="row"><h3 style="margin:0" class="grow">Ma journée</h3><b>${nOk}/${items.length}</b></div>${bar(nOk, items.length)}
+    ${items.map(x => `<div class="item" data-act="${x.act}" ${x.v ? `data-v="${x.v}"` : ''} style="cursor:pointer"><span style="font-size:20px;flex:0 0 auto">${x.ok ? '✅' : '⬜'}</span><div class="grow"><b style="${x.ok ? 'opacity:.6' : ''}">${x.t}</b>${x.s ? `<div class="mut small">${h(x.s)}</div>` : ''}</div>${x.btn && !x.ok ? `<span class="chip">${x.btn}</span>` : '<span class="mut">›</span>'}</div>`).join('')}</div>`);
+  // Priorités (saisie rapide si vides)
+  if (workday && !pr.length) out.push(`<div class="card"><h3>🎯 Mes 3 priorités pro du jour</h3>${[0, 1, 2].map(i => `<input id="pr${i}" placeholder="Priorité ${i + 1}" style="margin-top:6px">`).join('')}<div class="row" style="margin-top:8px"><button data-act="prioSave" data-send="1">Enregistrer + Rappels</button><button class="sec" data-act="prioSave">Enregistrer</button></div></div>`);
+  else if (pr.length) out.push(`<div class="card"><h3>🎯 Priorités pro</h3>${pr.map((x, i) => `<div class="item" data-act="prioToggle" data-i="${i}" style="cursor:pointer"><span style="flex:0 0 auto">${x.done ? '✅' : '⬜'}</span><div class="grow" style="${x.done ? 'text-decoration:line-through;opacity:.6' : ''}">${h(x.t)}</div></div>`).join('')}</div>`);
   out.push(`<div class="grid2">
-    <div class="stat"><div class="l">💧 Eau</div><div class="v">${fmt(d.water / 1000, 1)} / ${fmt(st.water / 1000, 1)} L</div>${bar(d.water, st.water)}<div class="row" style="margin-top:8px"><button class="sm sec" data-act="water" data-v="250">+250</button><button class="sm sec" data-act="water" data-v="500">+500</button></div></div>
-    <div class="stat"><div class="l">🍗 Protéines · ${fmt(kcalOf(d))} kcal</div><div class="v">${fmt(p)} / ${st.protein} g</div>${bar(p, st.protein)}<div class="row" style="margin-top:8px"><button class="sm sec" data-act="mealSheet">+ Repas</button></div></div>
     <div class="stat"><div class="l">👟 Pas</div><div class="v">${fmt(d.steps)}</div>${bar(d.steps || 0, st.steps)}</div>
-    <div class="stat"><div class="l">⚖️ Poids</div><div class="v">${lw ? fmt(lw.w, 1) + ' kg' : '—'}</div><div class="l">${lw && lw7 && lw7.d !== lw.d ? (lw.w - lw7.w > 0 ? '+' : '') + fmt(lw.w - lw7.w, 1) + ' kg / 7 j' : (lw ? 'Tendance dès 2 pesées' : 'Ajoute ton poids')}</div>${lw && st.weightGoal && st.weightGoalDate ? `<div class="l">🎯 ${st.weightGoal} kg le ${frDate(st.weightGoalDate)} : ${fmt((lw.w - st.weightGoal) / Math.max(1, diffDays(t, st.weightGoalDate) / 7), 2)} kg/sem</div>` : ''}</div>
+    <div class="stat"><div class="l">⚖️ Poids</div><div class="v">${lw ? fmt(lw.w, 1) + ' kg' : '—'}</div><div class="l">${lw && lw7 && lw7.d !== lw.d ? (lw.w - lw7.w > 0 ? '+' : '') + fmt(lw.w - lw7.w, 1) + ' kg / 7 j' : (lw ? 'Pèse-toi chaque samedi' : 'Ajoute ton poids')}</div>${lw && st.weightGoal && st.weightGoalDate ? `<div class="l">🎯 ${st.weightGoal} kg · ${fmt((lw.w - st.weightGoal) / Math.max(1, diffDays(t, st.weightGoalDate) / 7), 2)} kg/sem</div>` : ''}</div>
   </div>`);
-  if (st.kcal) { const kc = kcalOf(d), left = st.kcal - kc; out.push(`<div class="card"><div class="row"><div><b>🔥 ${fmt(kc)} / ${fmt(st.kcal)} kcal</b><div class="mut small">${left >= 0 ? 'Reste ' + fmt(left) + ' kcal aujourd\'hui' : 'Dépassé de ' + fmt(-left) + ' kcal'}</div></div></div>${bar(kc, st.kcal)}</div>`); }
-  const tips = allTips(), tip = pick(tips, dayIndex());
-  if (tip) out.push(`<div class="card"><h3>💡 Conseil du jour <span class="tag">${h(tip.k)}</span></h3><div>${h(tip.t)}</div></div>`);
-  if (P) out.push(`<div class="card"><h3>🎯 Défi de la semaine</h3>${h(pick(P.challenges, Math.floor(dayIndex() / 7)))}</div>`);
   // Famille
   const acts = P ? kidGroups().map(g => { const pk = todaysPick(g); return pk?.a ? `<div class="item"><div class="grow"><b>${h(g.label)}</b> · ${h(pk.a.t)} <span class="tag">${h(axName(pk.a.x))}</span><div class="mut small">${h(pk.a.d)}</div></div><button class="sm sec" data-act="famDone" data-kid="${g.ids.join(',')}" data-a="${pk.a.id}" data-x="${pk.a.x}">Fait</button></div>` : ''; }).join('') : '';
-  if (acts) out.push(`<div class="card"><h3>👨‍👩‍👧‍👦 Avec les enfants aujourd'hui</h3>${acts}</div>`);
-  // Apprentissage
-  const due = dueCards().length, sr = surahStatus();
-  out.push(`<div class="card"><h3>📚 Apprentissage</h3>
-    <div class="item"><div class="grow">Arabe : <b>${due}</b> carte(s) à réviser</div><button class="sm" data-act="startFlash">Réviser</button></div>
-    ${sr ? `<div class="item"><div class="grow">Sourate ${h(sr.s.name)} <span class="ar" style="font-size:18px">${h(sr.s.ar)}</span><div class="mut small">${sr.learned}/${sr.s.v} versets · objectif : ${sr.perDay} verset(s)/jour</div>${bar(sr.learned, sr.s.v)}</div></div>` : `<div class="item"><div class="grow mut">Choisis ta sourate du mois</div><button class="sm sec" data-act="goLearn" data-v="sourate">Choisir</button></div>`}
-  </div>`);
-  // Prochaines actions
+  if (acts && !famToday) out.push(`<div class="card"><h3>👨‍👩‍👧‍👦 Avec les enfants aujourd'hui</h3>${acts}</div>`);
   const na = nextActions().slice(0, 3);
   if (na.length) out.push(`<div class="card"><h3>➜ Prochaines actions</h3>${na.map(x => `<div class="item"><div class="grow">${h(x.next)}<div class="mut small">${h(x.name)}${x.nextDate ? ' · ' + frDate(x.nextDate) : ''}</div></div><button class="sm sec" data-act="nextDone" data-kind="${x.kind}" data-id="${x.id}">✓</button></div>`).join('')}</div>`);
-  // Couple
+  const tip = pick(allTips(), dayIndex());
+  if (tip && P) out.push(`<div class="card"><details><summary>💡 Conseil du jour & défi de la semaine</summary><div class="item">${h(tip.t)}</div><div class="item">🎯 ${h(pick(P.challenges, Math.floor(dayIndex() / 7)))}</div></details></div>`);
   const lastC = S.coupleDone.at(-1);
-  if (P && (!lastC || diffDays(lastC, t) >= 10)) out.push(`<div class="card"><h3>❤️ Idée pour ta femme</h3>${h(pick(P.couple, Math.floor(dayIndex() / 3)))}<div style="margin-top:8px"><button class="sm sec" data-act="coupleDone">C'est fait</button></div></div>`);
+  if (P && wd >= 4 && (!lastC || diffDays(lastC, t) >= 7)) out.push(`<div class="card"><h3>❤️ Ce week-end, pour ta femme</h3>${h(pick(P.couple, Math.floor(dayIndex() / 7)))}<div style="margin-top:8px"><button class="sm sec" data-act="coupleDone">C'est fait</button></div></div>`);
   return out.join('');
 }
 
 /* ---------- Santé ---------- */
 function vSante() {
-  const out = [seg('sante', [['jour', "Aujourd'hui"], ['sport', 'Sport'], ['histo', 'Évolution'], ['conseils', 'Conseils']])];
+  const out = [seg('sante', [['jour', "Aujourd'hui"], ['mobilite', 'Mobilité'], ['sport', 'Sport'], ['histo', 'Évolution'], ['conseils', 'Conseils']])];
   const d = day(), st = S.settings;
   if (sub.sante === 'jour') {
     const p = protein(d);
@@ -188,6 +196,19 @@ function vSante() {
       <div class="card"><h3>🍗 Protéines (30 j)</h3>${spark(lastN(30, x => x && x.meals?.length ? protein(x) : null))}</div>
       <div class="card"><h3>💧 Eau (30 j)</h3>${spark(lastN(30, x => x && x.water ? x.water : null), 'var(--blue)')}</div>
       <div class="card"><h3>😴 Sommeil (30 j)</h3>${spark(lastN(30, x => x?.sleep ?? null))}</div>`);
+  }
+  if (sub.sante === 'mobilite' && P?.mobility) {
+    const M = P.mobility, m = d.mobility || {}, first = Object.keys(S.days).filter(k => S.days[k].mobility).sort()[0], wk = first ? Math.floor(diffDays(first, today()) / 14) : 0;
+    const stiff = m.stiff ?? S.flags.lastStiff ?? 5, pain = m.pain ?? S.flags.lastPain ?? 4, lvl = m.level || ((stiff >= 6 || pain >= 5) ? 'doux' : 'normal');
+    out.push(`<div class="card"><h3>🧘 Mobilité & core — ${(M.days || []).includes(new Date().getDay()) ? "jour prévu" : 'jour libre'}</h3>
+      <div class="row small"><span style="flex:0 0 90px">Raideur</span><input type="range" min="0" max="10" value="${stiff}" data-act="mobVal" data-k="stiff"><b style="flex:0 0 30px">${stiff}/10</b></div>
+      <div class="row small"><span style="flex:0 0 90px">Douleur dos</span><input type="range" min="0" max="10" value="${pain}" data-act="mobVal" data-k="pain"><b style="flex:0 0 30px">${pain}/10</b></div>
+      <div class="seg" style="margin-top:8px"><button class="${lvl === 'doux' ? 'on' : ''}" data-act="mobLvl" data-v="doux">Dos raide (doux)</button><button class="${lvl === 'normal' ? 'on' : ''}" data-act="mobLvl" data-v="normal">Ça va (core)</button></div>
+      ${wk && lvl === 'normal' ? `<div class="mut small">Progression : +${wk} répétition(s) ou +${wk * 5} s par exercice (cycle de 2 semaines n°${wk + 1}).</div>` : ''}
+      ${M[lvl].map((x, i) => `<div class="item" data-act="mobEx" data-i="${i}" style="cursor:pointer"><span style="flex:0 0 auto">${(m.ex || []).includes(i) ? '✅' : '⬜'}</span><div class="grow"><b>${h(x.n)}</b> · ${h(x.d)}<div class="mut small">${h(x.c)}</div></div></div>`).join('')}
+      <button style="width:100%;margin-top:10px" data-act="mobDone">${d.mobility?.done ? '✅ Séance faite' : 'Séance terminée'}</button>
+      <div class="mut small" style="margin-top:8px">⚠️ ${h(M.warn)}</div></div>
+      <div class="card"><h3>Raideur & douleur (30 j)</h3>${spark(lastN(30, x => x?.mobility?.stiff ?? null))}${spark(lastN(30, x => x?.mobility?.pain ?? null), 'var(--bad)')}<div class="mut small">Vert : raideur · Rouge : douleur</div></div>`);
   }
   if (sub.sante === 'conseils' && P) {
     const names = {nutrition: '🍗 Nutrition', hydratation: '💧 Hydratation', sport: '🏋️ Sport', vitamines: '💊 Vitamines', sommeil: '😴 Sommeil'};
@@ -355,7 +376,7 @@ function flashView() {
 /* ---------- Plus ---------- */
 function vPlus() {
   const p = sub.plus;
-  if (!p) return `<div class="card">${[['revue', '🗓️ Revue de la semaine'], ['pro', '💼 Carrière & candidatures'], ['journal', '📝 Journal'], ['watch', '⌚ Apple Watch / Santé'], ['reglages', '⚙️ Réglages & sauvegarde']].map(([k, l]) => `<div class="item" data-act="goPlus" data-v="${k}" style="cursor:pointer"><div class="grow">${l}</div><span class="mut">›</span></div>`).join('')}</div><div class="mut small" style="text-align:center">Mon Assistant v${VERSION} · contenu ${h(P?.version || '—')}</div>`;
+  if (!p) return `<div class="card">${[['projets', '💡 Projets & idées'], ['revue', '🗓️ Revue de la semaine'], ['pro', '💼 Carrière & candidatures'], ['journal', '📝 Journal'], ['watch', '⌚ Apple Watch / Santé'], ['reglages', '⚙️ Réglages & sauvegarde']].map(([k, l]) => `<div class="item" data-act="goPlus" data-v="${k}" style="cursor:pointer"><div class="grow">${l}</div><span class="mut">›</span></div>`).join('')}</div><div class="mut small" style="text-align:center">Mon Assistant v${VERSION} · contenu ${h(P?.version || '—')}</div>`;
   const back = `<button class="ghost" data-act="goPlus" data-v="">‹ Retour</button>`, t = today();
   if (p === 'pro') {
     const ST = ['À postuler', 'Postulé', 'Entretien', 'Offre', 'Refus', 'Abandonné'];
@@ -414,6 +435,8 @@ function weekReport() {
     `Pas : moyenne ${fmt(avg(D.map(d => d?.steps ?? null)))} / jour`,
     `Protéines : moyenne ${fmt(avg(D.map(d => d?.meals?.length ? protein(d) : null)))} g (objectif ${st.protein})`,
     `Calories : moyenne ${fmt(avg(D.map(d => d?.meals?.length ? kcalOf(d) : null)))} kcal / jour${st.kcal ? ' (objectif ' + st.kcal + ')' : ''} · jours dans l'objectif : ${D.filter(d => d?.meals?.length && st.kcal && kcalOf(d) <= st.kcal).length}/7`,
+    `Mobilité : ${D.filter(d => d?.mobility?.done).length} séance(s) · raideur moy. ${fmt(avg(D.map(d => d?.mobility?.stiff ?? null)), 1)}/10 · douleur moy. ${fmt(avg(D.map(d => d?.mobility?.pain ?? null)), 1)}/10`,
+    `Priorités pro : ${D.reduce((a, d) => a + (d?.prios || []).filter(x => x.done).length, 0)}/${D.reduce((a, d) => a + (d?.prios || []).length, 0)} faites`,
     `Compléments : ${D.filter(d => d?.supps?.length).length}/7 jours`,
     `Eau : objectif atteint ${D.filter(d => (d?.water || 0) >= st.water).length}/7 jours`,
     `Sommeil : moyenne ${fmt(avg(D.map(d => d?.sleep ?? null)), 1)} h`,
@@ -479,7 +502,7 @@ function copy(txt, msg = 'Copié ! Colle-le dans Claude') { (navigator.clipboard
 const A = {
   sub: e => { sub[e.dataset.k] = e.dataset.v; flash = null; track(e.dataset.k + '/' + e.dataset.v); },
   planVer: e => { S.planVer = e.dataset.v; },
-  goPlus: e => { tab = 'plus'; sub.plus = e.dataset.v || null; if (sub.plus) track('plus/' + sub.plus); },
+  goPlus: e => { if (e.dataset.v === 'projets') { tab = 'argent'; return; } tab = 'plus'; sub.plus = e.dataset.v || null; if (sub.plus) track('plus/' + sub.plus); },
   goLearn: e => { tab = 'apprendre'; sub.apprendre = e.dataset.v; },
   water: e => { const d = day(); d.water = Math.max(0, d.water + +e.dataset.v); track('action/eau'); if (d.water >= S.settings.water && d.water - +e.dataset.v < S.settings.water) toast('💧 Objectif d\'eau atteint !'); },
   mealSheet: () => { tab = 'sante'; sub.sante = 'jour'; },
@@ -487,6 +510,16 @@ const A = {
   supp: e => { const d = day(), v = e.dataset.v; d.supps ||= []; d.supps = d.supps.includes(v) ? d.supps.filter(x => x !== v) : d.supps.concat(v); track('action/complement'); },
   suppNew: () => { const n = prompt('Nom du complément'); if (n && !S.supps.includes(n.trim())) S.supps.push(n.trim()); },
   postProt: e => { const d = day(); if (e.dataset.v === 'whey') d.meals.push({n: 'Shake whey (eau)', p: 24, k: 120}); d.postProt = true; toast('💪 Protéines post-séance notées'); },
+  goSante: () => { tab = 'sante'; sub.sante = 'jour'; },
+  goMob: () => { tab = 'sante'; sub.sante = 'mobilite'; },
+  goSport: () => { tab = 'sante'; sub.sante = 'sport'; },
+  goFam: () => { tab = 'famille'; sub.famille = 'jour'; },
+  prioSheet: () => { if (!(day().prios || []).length) { setTimeout(() => $('#pr0')?.focus(), 100); return 'noRender'; } },
+  prioSave: e => { const l = [0, 1, 2].map(i => val('pr' + i)).filter(Boolean); if (!l.length) return toast('Écris au moins une priorité'); day().prios = l.map(t => ({t, done: false})); track('action/priorites'); if (e.dataset.send) { save(); location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent('Priorités') + '&input=text&text=' + encodeURIComponent(l.join('\n')); } },
+  prioToggle: e => { const x = day().prios[+e.dataset.i]; x.done = !x.done; if (day().prios.every(y => y.done)) toast('🎯 3/3 — belle journée !'); },
+  mobLvl: e => { (day().mobility ||= {}).level = e.dataset.v; },
+  mobEx: e => { const m = day().mobility ||= {}; m.ex ||= []; const i = +e.dataset.i; m.ex = m.ex.includes(i) ? m.ex.filter(x => x !== i) : m.ex.concat(i); },
+  mobDone: () => { const d = day(), m = d.mobility ||= {}; m.stiff ??= S.flags.lastStiff ?? 5; m.pain ??= S.flags.lastPain ?? 4; m.done = true; if (!d.workouts.some(w => w.type === 'Mobilité')) d.workouts.push({type: 'Mobilité', min: 12, note: 'Mobilité & core (' + (m.level || 'normal') + ')'}); track('action/mobilite'); toast('🧘 Bravo ! Ton dos te remercie'); },
   addRecent: e => { const m = recentMeals()[+e.dataset.i]; day().meals.push({n: m.n, p: m.p, k: m.k}); track('action/repas'); toast(`+${m.p} g prot.`); },
   foodPick: e => { const f = e.dataset.src === 'res' ? lastResults[+e.dataset.i] : e.dataset.src === 'off' ? offResults[+e.dataset.i] : foods()[+e.dataset.i]; foodSheet(f); return 'noRender'; },
   foodAdd: e => { const f = pending, m = num(e.dataset.m) || num(val('fGr')) / (f.per100 ? 100 : 1); if (!f || !m) return; const n = f.n + (m !== 1 && !f.per100 ? ' ×' + m : f.per100 ? ' ' + Math.round(m * 100) + ' g' : ''); day().meals.push({n, p: Math.round(f.p * m), k: Math.round(f.k * m)}); if (f.per100 && !S.myFoods.some(x => x.n === f.n)) S.myFoods.unshift({id: 'u_' + uid(), n: f.n, q: '100 g', k: f.k, p: f.p, c: 'Mes aliments'}); closeSheet(); track('action/repas'); toast(`+${Math.round(f.p * m)} g prot. · ${Math.round(f.k * m)} kcal`); },
@@ -680,6 +713,8 @@ function applyInbox(o) {
   if (o.supps) d.supps = [...new Set((d.supps || []).concat(o.supps))];
   ['steps', 'weight', 'sleep'].forEach(k => { if (o[k] != null) d[k] = o[k]; });
   if (o.postProt != null) d.postProt = o.postProt;
+  if (o.prios) d.prios = o.prios.map(t => typeof t === 'string' ? {t, done: false} : t);
+  if (o.mobility) d.mobility = {...(d.mobility || {}), ...o.mobility};
   if (o.settings) ['kcal', 'protein', 'water', 'steps', 'weightGoal', 'weightGoalDate'].forEach(k => { if (o.settings[k] !== undefined) S.settings[k] = o.settings[k]; });
   if (o.journal && !(d.journal || '').includes(o.journal)) d.journal = (d.journal ? d.journal + '\n' : '') + o.journal;
   (o.myFoods || []).forEach(f => { if (!S.myFoods.some(x => x.n === f.n)) S.myFoods.unshift({id: 'u_' + uid(), c: 'Mes aliments', ...f}); });
@@ -708,6 +743,7 @@ document.addEventListener('change', e => {
   if (map[a.dataset.act]) { map[a.dataset.act].find(x => x.id === id).status = a.value; save(); render(); }
   if (a.dataset.next || a.dataset.nextdate) { const L = (a.dataset.next || a.dataset.nextdate) === 'i' ? S.ideas : S.projects, x = L.find(y => y.id === id); if (x) { if (a.dataset.next) x.next = a.value.trim(); else x.nextDate = a.value; save(); } }
   if (a.dataset.goal) { const g = ((S.goals ||= {})[a.dataset.goal] ||= {})[goalKey()] ||= {}; (g[a.dataset.x] ||= {}).t = a.value.trim(); save(); }
+  if (a.dataset.act === 'mobVal') { const m = day().mobility ||= {}; m[a.dataset.k] = +a.value; S.flags[a.dataset.k === 'stiff' ? 'lastStiff' : 'lastPain'] = +a.value; save(); render(); }
   if (a.dataset.act === 'qOpt') { const k = {tr: 'qTr', fr: 'qFr', hide: 'qHide'}[a.dataset.k]; S.flags[k] = a.checked; save(); render(); }
   if (a.dataset.act === 'ideaScore') { S.ideas.find(x => x.id === id)[a.dataset.k] = +a.value; save(); render(); }
   if (a.dataset.act === 'skillProg') { S.skills.find(x => x.id === id).prog = +a.value; save(); render(); }

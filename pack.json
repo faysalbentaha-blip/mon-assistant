@@ -3467,5 +3467,98 @@
    ],
    "t": "Chercher un jouet caché sous un tissu"
   }
- ]
+ ],
+ "mobility": {
+  "days": [
+   0,
+   2,
+   4,
+   6
+  ],
+  "doux": [
+   {
+    "n": "Respiration ventrale",
+    "d": "6 respirations lentes",
+    "c": "Assis ou allongé, main sur le ventre, expire longuement."
+   },
+   {
+    "n": "Chat-vache",
+    "d": "8 lentes",
+    "c": "À 4 pattes ou mains sur une table. Arrondis puis creuse sans forcer."
+   },
+   {
+    "n": "Bascule du bassin",
+    "d": "10",
+    "c": "Allongé genoux pliés : plaque doucement le bas du dos au sol, relâche."
+   },
+   {
+    "n": "Pont fessier",
+    "d": "2×8 (2 s en haut)",
+    "c": "Pousse dans les talons, serre les fessiers, ne cambre pas."
+   },
+   {
+    "n": "Genou vers la poitrine",
+    "d": "20 s / côté",
+    "c": "Un genou à la fois, respiration calme."
+   },
+   {
+    "n": "Étirement piriforme",
+    "d": "30 s / côté",
+    "c": "Allongé ou assis, cheville sur le genou opposé."
+   },
+   {
+    "n": "Ischios avec sangle",
+    "d": "30 s / côté",
+    "c": "Allongé, sangle sous le pied, jambe tendue sans douleur."
+   }
+  ],
+  "normal": [
+   {
+    "n": "Chat-vache",
+    "d": "10 lentes",
+    "c": "Mouvement fluide, sans à-coups."
+   },
+   {
+    "n": "Pont fessier",
+    "d": "3×10 (2 s en haut)",
+    "c": "Fessiers serrés, bassin aligné."
+   },
+   {
+    "n": "Bird-dog",
+    "d": "2×6 / côté",
+    "c": "Bras et jambe opposés, dos plat comme une table, lentement."
+   },
+   {
+    "n": "Dead bug",
+    "d": "2×6 / côté",
+    "c": "Bas du dos collé au sol. Si dur : bouge seulement les bras."
+   },
+   {
+    "n": "Gainage latéral sur genoux",
+    "d": "2×20 s / côté",
+    "c": "Coude sous l'épaule, hanches hautes."
+   },
+   {
+    "n": "McGill curl-up",
+    "d": "3×5 (tenir 8 s)",
+    "c": "Une jambe pliée, mains sous le bas du dos, décolle juste la tête et les épaules."
+   },
+   {
+    "n": "Fléchisseurs de hanche",
+    "d": "30 s / côté",
+    "c": "Fente basse, genou sur un coussin, bassin en avant."
+   },
+   {
+    "n": "Ischios avec sangle",
+    "d": "30 s / côté",
+    "c": "Jambe tendue, sans douleur."
+   },
+   {
+    "n": "Étirement piriforme",
+    "d": "30 s / côté",
+    "c": "Cheville sur le genou opposé."
+   }
+  ],
+  "warn": "Si la douleur descend dans la jambe, fourmillements, perte de force, douleur la nuit ou trouble urinaire : arrête et consulte un médecin."
+ }
 }
