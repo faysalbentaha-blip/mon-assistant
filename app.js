@@ -1,6 +1,6 @@
 /* Mon Assistant — app personnelle. Données 100 % locales (localStorage). */
 'use strict';
-const VERSION = '1.10.0';
+const VERSION = '1.10.1';
 const LAUNCH = '2026-11-29'; // démarrage officiel (dimanche)
 const KEY = 'fa_data_v1', PKEY = 'fa_pack';
 const $ = s => document.querySelector(s);
@@ -699,7 +699,7 @@ async function ghSync(manual) {
         if (done.includes(f.name) && f.name.slice(0, 10) < addDays(today(), -2)) continue; // ré-appliqué 3 jours (idempotent)
         const isNew = !done.includes(f.name);
         const fr = await gh('inbox/' + f.name, {raw: true}); if (!fr.ok) continue;
-        try { applyInbox(JSON.parse(await fr.text())); if (isNew) { done.push(f.name); n++; } } catch (e) {}
+        try { applyInbox(JSON.parse(await fr.text()), f.name); if (isNew) { done.push(f.name); n++; } } catch (e) {}
       }
       if (n) toast('🤖 Mises à jour de Claude importées');
     }
@@ -714,13 +714,14 @@ async function ghSync(manual) {
   } catch (e) { toast('⚠️ Synchro : ' + (e.message || 'hors ligne')); }
   syncing = false;
 }
-function applyInbox(o) {
+function applyInbox(o, fname = '') {
   const d = day(o.date || today());
   if (o.removeMeals) d.meals = d.meals.filter(m => !o.removeMeals.some(r => norm(m.n) === norm(r)));
   if (o.removeWorkouts) d.workouts = d.workouts.filter(w => !o.removeWorkouts.some(r => w.note === r));
   if (o.removeMyFoods) S.myFoods = S.myFoods.filter(f => !o.removeMyFoods.includes(f.n));
   (o.meals || []).forEach(m => { const ex = d.meals.find(x => norm(x.n) === norm(m.n)); if (ex) { if (m.s != null) ex.s = m.s; } else d.meals.push({n: m.n, p: m.p || 0, k: m.k || 0, s: m.s || 0}); });
   if (o.water) d.water = Math.max(d.water || 0, o.water);
+  if (o.waterAdd && !(d.wAdd ||= []).includes(fname)) { d.water = (d.water || 0) + o.waterAdd; d.wAdd.push(fname); }
   (o.workouts || []).forEach(w => { if (!d.workouts.some(x => x.note === w.note)) d.workouts.push({type: w.type || 'Autre', min: w.min || null, note: w.note || ''}); });
   if (o.renameSupp) { const [a, b] = o.renameSupp; S.supps = S.supps.map(x => x === a ? b : x); Object.values(S.days).forEach(x => { if (x.supps) x.supps = x.supps.map(y => y === a ? b : y); }); }
   if (o.supps) d.supps = [...new Set((d.supps || []).concat(o.supps))];
