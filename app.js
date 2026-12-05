@@ -1,6 +1,6 @@
 /* Mon Assistant — app personnelle. Données 100 % locales (localStorage). */
 'use strict';
-const VERSION = '1.10.1';
+const VERSION = '1.10.2';
 const LAUNCH = '2026-11-29'; // démarrage officiel (dimanche)
 const KEY = 'fa_data_v1', PKEY = 'fa_pack';
 const $ = s => document.querySelector(s);
@@ -116,7 +116,7 @@ function vHome() {
   const d = day(), st = S.settings, t = today(), out = [];
   if (P && t >= P.nextUpdate) out.push(`<div class="banner">🔄 <b>Contenu à rafraîchir</b> (version ${h(P.version)}). Demande à Claude : « mets à jour le contenu de mon assistant ».</div>`);
   if (diffDays(S.start, t) >= 6 && !S.flags.review7) out.push(`<div class="banner">📊 <b>Une semaine d'utilisation !</b> Envoie tes statistiques à Claude pour savoir quels modules garder.<br><button class="sm" data-act="copyUsage">Copier mes stats</button> <button class="sm sec" data-act="flag" data-k="review7">Déjà fait</button></div>`);
-  if (new Date().getDay() === 6) out.push(`<div class="banner">🗓️ C'est samedi : <b>revue de la semaine</b> (2 min).<br><button class="sm" data-act="goPlus" data-v="revue">Faire ma revue</button></div>`);
+  if (new Date().getDay() === 6 && !S.flags['revDone_' + t]) out.push(`<div class="banner">🗓️ C'est samedi : <b>revue de la semaine</b> (2 min).<br><button class="sm" data-act="goPlus" data-v="revue">Faire ma revue</button></div>`);
   if ((d.workouts || []).some(w => !w.auto || w.min >= 20) && !d.postProt) out.push(`<div class="banner">💪 Séance faite aujourd'hui : <b>prends ta dose de protéines</b> (25-40 g dans les 2 h).<br><button class="sm" data-act="postProt" data-v="whey">+ Shake whey</button> <button class="sm sec" data-act="postProt" data-v="ok">Déjà pris</button></div>`);
   const p = protein(d), lw = latestWeight(), lw7 = latestWeight(addDays(t, -7)), kc = kcalOf(d), wd = new Date().getDay();
   const workday = wd <= 4, mobDay = (P?.mobility?.days || [0, 2, 4, 6]).includes(wd);
@@ -593,7 +593,7 @@ const A = {
   addAdmin: () => { const n = val('aN'), d = val('aD'); if (!n || !d) return toast('Nom et date'); S.admin.push({id: uid(), name: n, date: d}); },
   delAdmin: e => S.admin = S.admin.filter(x => x.id !== e.dataset.id),
   saveJournal: () => { day().journal = val('jrn'); track('action/journal'); toast('Enregistré'); },
-  saveRev: () => { S.flags['rev_' + today()] = val('revN'); track('action/revue'); toast('Enregistré'); },
+  saveRev: () => { S.flags['rev_' + today()] = val('revN'); S.flags['revDone_' + today()] = true; track('action/revue'); toast('Enregistré'); },
   copyRev: () => copy('Ma revue de la semaine :\n' + weekReport() + '\n\nMes notes : ' + (val('revN') || '—') + '\n\nDonne-moi 3 priorités pour la semaine prochaine.'),
   copyUsage: () => copy(`Stats d'utilisation de mon assistant depuis le ${S.start} (${diffDays(S.start, today())} jours) :\n` + Object.entries(S.usage).sort((a, b) => b[1].n - a[1].n).map(([k, u]) => `${k}: ${u.n} (dernier ${u.last})`).join('\n') + '\n\nDis-moi objectivement quels modules garder, simplifier ou supprimer.'),
   flag: e => S.flags[e.dataset.k] = true,
