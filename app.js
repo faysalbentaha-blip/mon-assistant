@@ -1,6 +1,6 @@
 /* Mon Assistant — app personnelle. Données 100 % locales (localStorage). */
 'use strict';
-const VERSION = '1.10.2';
+const VERSION = '1.10.3';
 const LAUNCH = '2026-11-29'; // démarrage officiel (dimanche)
 const KEY = 'fa_data_v1', PKEY = 'fa_pack';
 const $ = s => document.querySelector(s);
@@ -738,7 +738,18 @@ async function restoreCloud() {
   const r = await gh('backup.json', {raw: true}); if (!r.ok) return toast('Aucune sauvegarde trouvée');
   try { const d = JSON.parse(await r.text()); if (confirm('Remplacer les données de ce téléphone par la sauvegarde cloud ?')) { const tok = S.settings.ghToken, repo = S.settings.ghRepo; S = Object.assign(defaults(), d); S.settings.ghToken = tok; S.settings.ghRepo = repo; save(); render(); toast('Sauvegarde restaurée'); } } catch (e) { toast('Sauvegarde illisible'); }
 }
-function speak(t) { try { const u = new SpeechSynthesisUtterance(t); u.lang = 'ar-SA'; u.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
+function arVoice() { const v = (speechSynthesis.getVoices?.() || []).filter(v => /^ar/i.test(v.lang)); return v.find(v => /SA/i.test(v.lang)) || v[0] || null; }
+function speak(t) {
+  try {
+    if (!('speechSynthesis' in window)) return toast('Audio non disponible sur cet appareil');
+    const v = arVoice();
+    if (!v && !S.flags.voiceTip) { S.flags.voiceTip = true; save(); openSheet(`<h3 style="margin-top:0">🔊 Activer la voix arabe</h3><ol style="padding-left:18px"><li>Désactive le <b>mode silencieux</b> (bouton sur le côté de l'iPhone).</li><li>Réglages › Accessibilité › <b>Contenu énoncé</b> › Voix › <b>Arabe</b> → télécharge <b>Maged</b> ou <b>Majed</b>.</li><li>Ferme et rouvre l'app.</li></ol><button data-act="close">OK</button>`); }
+    if (speechSynthesis.speaking) speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t); u.lang = v?.lang || 'ar-SA'; if (v) u.voice = v; u.rate = .8;
+    setTimeout(() => speechSynthesis.speak(u), 50);
+  } catch (e) { toast('Audio indisponible'); }
+}
+if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => {};
 
 document.addEventListener('click', e => {
   const n = e.target.closest('[data-tab]');
