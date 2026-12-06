@@ -1,6 +1,6 @@
 /* Mon Assistant — app personnelle. Données 100 % locales (localStorage). */
 'use strict';
-const VERSION = '1.10.3';
+const VERSION = '1.11.0';
 const LAUNCH = '2026-11-29'; // démarrage officiel (dimanche)
 const KEY = 'fa_data_v1', PKEY = 'fa_pack';
 const $ = s => document.querySelector(s);
@@ -34,7 +34,7 @@ function defaults() {
     famDone: [], milestones: {}, coupleDone: [],
     cards: {}, myWords: [], skills: [],
     surah: {cur: null, learned: [], known: []},
-    admin: [], jobs: [], myFoods: [], supps: ['Créatine', 'Collagène', 'Glycine', 'Pré-workout', 'Vitamine D'], favMeals: [{n: '3 œufs', p: 19}, {n: 'Poulet 150 g', p: 45}, {n: 'Whey', p: 25}, {n: 'Yaourt grec', p: 15}, {n: 'Thon boîte', p: 25}],
+    admin: [], jobs: [], myFoods: [], lifts: {}, supps: ['Créatine', 'Collagène', 'Glycine', 'Pré-workout', 'Vitamine D'], favMeals: [{n: '3 œufs', p: 19}, {n: 'Poulet 150 g', p: 45}, {n: 'Whey', p: 25}, {n: 'Yaourt grec', p: 15}, {n: 'Thon boîte', p: 25}],
     usage: {}, flags: {}, packVersion: null
   };
 }
@@ -187,6 +187,11 @@ function vSante() {
       <div class="row"><select id="wT">${WTYPES.map(t => `<option>${t}</option>`).join('')}</select><input id="wM" type="number" inputmode="numeric" placeholder="minutes"></div>
       <input id="wN" placeholder="Détails (ex : squat 4×8 80 kg, pompes 3×15)" style="margin-top:8px">
       <button style="margin-top:8px;width:100%" data-act="addWorkout">Enregistrer la séance</button></div>
+      <div class="card"><h3>📈 Mes exercices & progression</h3>
+        <input id="lfE" list="lfL" placeholder="Exercice (ex : Tirage vertical)"><datalist id="lfL">${Object.keys(S.lifts).map(x => `<option value="${h(x)}">`).join('')}</datalist>
+        <div class="row" style="margin-top:8px"><input id="lfS" placeholder="Séries : 2x35, 2x45x10, 1x55" style="flex:3"><select id="lfF" style="flex:1"><option value="facile">Facile</option><option value="ok" selected>OK</option><option value="dur">Dur</option></select></div>
+        <button class="sec" style="width:100%;margin-top:8px" data-act="liftAdd">Enregistrer l'exercice</button>
+        ${Object.entries(S.lifts).sort((a, b) => b[1].at(-1).date.localeCompare(a[1].at(-1).date)).map(([ex, L]) => { const l = L.at(-1), prev = L.at(-2); return `<details><summary>${h(ex)} <span class="mut small">· ${frDate(l.date)} · max ${Math.max(...l.sets.map(x => x.kg))} kg${prev ? ` (avant ${Math.max(...prev.sets.map(x => x.kg))})` : ''}</span></summary><div class="small" style="margin:4px 0"><b>${h(liftSuggest(ex))}</b></div>${L.slice(-6).reverse().map(x => `<div class="item small"><div class="grow">${frDate(x.date)} · ${setsTxt(x.sets)}${x.note ? ' · ' + h(x.note) : ''}</div><span class="tag ${x.feel === 'dur' ? 'w' : ''}">${x.feel}</span></div>`).join('')}</details>`; }).join('') || '<div class="mut small" style="margin-top:6px">Aucun exercice encore.</div>'}</div>
       <div class="card"><h3>7 derniers jours : ${wk} séance(s)</h3>${bar(wk, 4)}<div class="mut small">Objectif conseillé : 3-4 séances / semaine</div></div>
       <div class="card"><h3>Historique</h3>${list.length ? list.slice(0, 25).map(w => `<div class="item"><div class="grow"><b>${h(w.type)}</b> · ${w.min || '?'} min <span class="mut small">${frDate(w.d)}</span>${w.note ? `<div class="mut small">${h(w.note)}</div>` : ''}</div><button class="del" data-act="delWorkout" data-d="${w.d}" data-i="${w.i}">×</button></div>`).join('') : '<div class="mut">Aucune séance enregistrée.</div>'}</div>`);
   }
@@ -517,6 +522,7 @@ const A = {
   water: e => { const d = day(); d.water = Math.max(0, d.water + +e.dataset.v); track('action/eau'); if (d.water >= S.settings.water && d.water - +e.dataset.v < S.settings.water) toast('💧 Objectif d\'eau atteint !'); },
   mealSheet: () => { tab = 'sante'; sub.sante = 'jour'; },
   addKid: () => { S.kids.push({id: 'k' + uid(), name: 'Enfant ' + (S.kids.length + 1), birth: today()}); },
+  liftAdd: () => { const ex = val('lfE'), sets = parseSets(val('lfS')); if (!ex || !sets.length) return toast('Exercice + séries (ex : 3x40)'); addLift(ex, sets, $('#lfF').value); track('action/exercice'); toast('📈 ' + liftSuggest(ex).replace('➜ ', '')); },
   supp: e => { const d = day(), v = e.dataset.v; d.supps ||= []; d.supps = d.supps.includes(v) ? d.supps.filter(x => x !== v) : d.supps.concat(v); track('action/complement'); },
   suppNew: () => { const n = prompt('Nom du complément'); if (n && !S.supps.includes(n.trim())) S.supps.push(n.trim()); },
   postProt: e => { const d = day(); if (e.dataset.v === 'whey') d.meals.push({n: 'Shake whey (eau)', p: 24, k: 120}); d.postProt = true; toast('💪 Protéines post-séance notées'); },
@@ -665,6 +671,23 @@ function qPlay(list, rep = 1) {
   next();
 }
 function qStop() { if (qAudio) { qAudio.onended = null; qAudio.pause(); qAudio = null; } }
+/* ---------- Progression musculation ---------- */
+function parseSets(str) { // "2x35, 2x45x10, 1x55" -> [{n,kg,r}]
+  return String(str).split(/[,;+]/).map(x => x.trim().toLowerCase().replace(/kg/g, '').replace(/×/g, 'x')).filter(Boolean).map(x => { const m = x.split('x').map(v => num(v)); return m.length >= 2 ? {n: m[0], kg: m[1], r: m[2] ?? null} : null; }).filter(Boolean);
+}
+const setsTxt = sets => sets.map(x => `${x.n}×${x.kg} kg${x.r ? '×' + x.r : ''}`).join(', ');
+function liftSuggest(ex) {
+  const L = S.lifts[ex]; if (!L?.length) return '';
+  const last = L.at(-1), top = Math.max(...last.sets.map(x => x.kg || 0)), inc = top >= 40 ? 5 : 2.5;
+  if (last.feel === 'facile') return `➜ Prochaine fois : ${top} kg en séries de travail, puis essaie ${top + inc} kg`;
+  if (last.feel === 'dur') return `➜ Garde ${top} kg et vise +1 à 2 répétitions par série avant de monter`;
+  return `➜ Reste à ${top} kg : 3 séries complètes, puis passe à ${top + inc} kg`;
+}
+function addLift(ex, sets, feel, note, date = today()) {
+  ex = ex.trim(); if (!ex || !sets.length) return; const L = S.lifts[ex] ||= [];
+  const i = L.findIndex(x => x.date === date); const e = {date, sets, feel: feel || 'ok', note: note || ''};
+  if (i >= 0) L[i] = e; else L.push(e); L.sort((a, b) => a.date.localeCompare(b.date));
+}
 /* ---------- Synchro GitHub privée (Apple Santé + sauvegarde) ---------- */
 const GH = () => ({tok: S.settings.ghToken, repo: S.settings.ghRepo || 'faysalbentaha-blip/mes-donnees'});
 async function gh(path, opt = {}) {
@@ -728,6 +751,7 @@ function applyInbox(o, fname = '') {
   ['steps', 'weight', 'sleep'].forEach(k => { if (o[k] != null) d[k] = o[k]; });
   if (o.postProt != null) d.postProt = o.postProt;
   (o.family || []).forEach(f => { const ids = f.kids || S.kids.map(k => k.id); ids.forEach(kid => { if (!S.famDone.some(x => x.kid === kid && x.t === f.t && x.date === (o.date || today()))) S.famDone.push({kid, a: 'custom', t: f.t, x: f.x || 'soc', date: o.date || today()}); }); });
+  (o.lifts || []).forEach(l => addLift(l.ex, l.sets.map(x => Array.isArray(x) ? {n: x[0], kg: x[1], r: x[2] ?? null} : x), l.feel, l.note, o.date || today()));
   if (o.prios) d.prios = o.prios.map(t => typeof t === 'string' ? {t, done: false} : t);
   if (o.mobility) d.mobility = {...(d.mobility || {}), ...o.mobility};
   if (o.settings) ['kcal', 'protein', 'water', 'steps', 'weightGoal', 'weightGoalDate', 'sugar'].forEach(k => { if (o.settings[k] !== undefined) S.settings[k] = o.settings[k]; });
@@ -777,7 +801,7 @@ document.addEventListener('change', e => {
 
 /* ---------- Démarrage ---------- */
 (function init() {
-  S.myFoods ||= []; S.supps ||= ['Créatine', 'Collagène', 'Glycine', 'Pré-workout', 'Vitamine D']; if (!('kcal' in S.settings)) S.settings.kcal = null; if (!('sugar' in S.settings)) S.settings.sugar = 25; if (S.settings.newCards === 8 && !S.flags.nc10) { S.settings.newCards = 10; S.flags.nc10 = true; }
+  S.myFoods ||= []; S.lifts ||= {}; S.supps ||= ['Créatine', 'Collagène', 'Glycine', 'Pré-workout', 'Vitamine D']; if (!('kcal' in S.settings)) S.settings.kcal = null; if (!('sugar' in S.settings)) S.settings.sugar = 25; if (S.settings.newCards === 8 && !S.flags.nc10) { S.settings.newCards = 10; S.flags.nc10 = true; }
   if (!S.flags.launch) { S.start = LAUNCH; S.usage = {}; if (S.settings.weightGoal == null) S.settings.weightGoal = 100; S.flags.launch = true; save(); }
   if (today() >= LAUNCH && !S.flags.usageClean) { S.usage = {}; S.flags.usageClean = true; save(); }
   const hs = location.hash;
