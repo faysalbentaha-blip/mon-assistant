@@ -1,6 +1,6 @@
 /* Mon Assistant — app personnelle. Données 100 % locales (localStorage). */
 'use strict';
-const VERSION = '1.11.0';
+const VERSION = '1.12.0';
 const LAUNCH = '2026-11-29'; // démarrage officiel (dimanche)
 const KEY = 'fa_data_v1', PKEY = 'fa_pack';
 const $ = s => document.querySelector(s);
@@ -98,6 +98,25 @@ function spark(vals, color = 'var(--acc)') {
   const d = pts.map((p, i) => (i ? 'L' : 'M') + (p[0] / xs * 300).toFixed(1) + ' ' + (55 - (p[1] - mn) / rg * 50).toFixed(1)).join(' ');
   return `<svg class="spark" viewBox="0 0 300 60" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="${color}" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><div class="row mut small"><span>min ${fmt(mn, 1)}</span><span style="text-align:right">max ${fmt(mx, 1)}</span></div>`;
 }
+/* Trajectoire : où j'en suis par rapport à la ligne droite vers l'objectif */
+function trajCard(st) {
+  const ws = Object.keys(S.days).filter(k => S.days[k].weight).sort(), lw = latestWeight();
+  if (!ws.length || !lw || !st.weightGoal || !st.weightGoalDate) return '';
+  const d0 = ws[0], w0 = S.days[d0].weight, tot = Math.max(1, diffDays(d0, st.weightGoalDate));
+  const exp = d => w0 + (st.weightGoal - w0) * Math.min(1, Math.max(0, diffDays(d0, d) / tot));
+  const gap = lw.w - exp(lw.d), dow = new Date(today() + 'T12:00:00').getDay(), sat = addDays(today(), (6 - dow + 7) % 7 || 7);
+  const status = Math.abs(gap) <= 0.5 ? '✅ Dans les temps' : gap > 0 ? `⚠️ En retard de ${fmt(gap, 1)} kg` : `🚀 En avance de ${fmt(-gap, 1)} kg`;
+  const md = lastN(7, x => x).filter(x => x?.meals?.length), avg = f => md.length ? md.reduce((a, x) => a + f(x), 0) / md.length : null;
+  const inK = st.kcal ? md.filter(x => kcalOf(x) <= st.kcal).length : null;
+  const wa = Object.keys(S.days).filter(k => S.days[k].waist).sort(), wFirst = wa.length ? S.days[wa[0]].waist : null, wLast = wa.length ? S.days[wa.at(-1)].waist : null;
+  return `<div class="card"><h3>🎯 Trajectoire</h3>
+    <div><b>${status}</b></div>
+    <div class="mut small">Départ ${fmt(w0, 1)} kg (${frDate(d0)}) · aujourd'hui ${fmt(lw.w, 1)} kg · prévu ${fmt(exp(lw.d), 1)} kg</div>
+    <div class="mut small">Cible pesée du ${frDate(sat)} : <b>${fmt(exp(sat), 1)} kg</b></div>
+    ${md.length ? `<div class="mut small" style="margin-top:6px">7 derniers jours : moy. ${fmt(avg(kcalOf))} kcal${st.kcal ? ' / ' + fmt(st.kcal) : ''}${inK != null ? ` · ${inK}/${md.length} jours dans l'objectif` : ''} · moy. ${fmt(avg(protein))} g prot.</div>` : ''}
+    ${wLast ? `<div class="mut small">Tour de taille : ${fmt(wLast, 1)} cm${wa.length > 1 ? ` (${wLast - wFirst <= 0 ? '' : '+'}${fmt(wLast - wFirst, 1)} cm depuis le ${frDate(wa[0])})` : ''}</div>${spark(lastN(90, x => x?.waist ?? null), 'var(--blue)')}` : '<div class="mut small">Ajoute ton tour de taille chaque samedi (Aujourd\'hui › Mesures).</div>'}
+  </div>`;
+}
 const lastN = (n, f) => Array.from({length: n}, (_, i) => { const d = addDays(today(), i - n + 1); return f(S.days[d], d); });
 const protein = d => (d?.meals || []).reduce((a, m) => a + (m.p || 0), 0);
 function latestWeight(before = today()) { const ks = Object.keys(S.days).filter(k => k <= before && S.days[k].weight).sort(); return ks.length ? {d: ks.at(-1), w: S.days[ks.at(-1)].weight} : null; }
@@ -176,7 +195,8 @@ function vSante() {
       <div class="grid2"><div><label class="f">Pas</label><input id="iSteps" type="number" inputmode="numeric" value="${d.steps ?? ''}"></div>
       <div><label class="f">Poids (kg)</label><input id="iWeight" type="number" inputmode="decimal" step="0.1" value="${d.weight ?? ''}"></div>
       <div><label class="f">Sommeil (h)</label><input id="iSleep" type="number" inputmode="decimal" step="0.1" value="${d.sleep ?? ''}"></div>
-      <div><label class="f">Calories actives</label><input id="iKcal" type="number" inputmode="numeric" value="${d.kcal ?? ''}"></div></div>
+      <div><label class="f">Calories actives</label><input id="iKcal" type="number" inputmode="numeric" value="${d.kcal ?? ''}"></div>
+      <div><label class="f">Tour de taille (cm)</label><input id="iWaist" type="number" inputmode="decimal" step="0.5" value="${d.waist ?? ''}"></div></div>
       <div class="row" style="margin-top:10px"><button data-act="saveMeasures">Enregistrer</button><button class="sec" data-act="importHealth">⌚ Importer Apple Santé</button></div>
       <div class="mut small" style="margin-top:6px">Import : lance ton raccourci « Santé → Assistant », puis touche « Importer ». Configuration dans Plus › Apple Watch.</div></div>`);
   }
@@ -197,6 +217,7 @@ function vSante() {
   }
   if (sub.sante === 'histo') {
     const wts = lastN(60, x => x?.weight ?? null), lw = latestWeight();
+    out.push(trajCard(st));
     out.push(`<div class="card"><h3>⚖️ Poids (60 j)</h3>${spark(wts)}${st.weightGoal && lw ? `<div class="mut small">Objectif ${st.weightGoal} kg · reste ${fmt(lw.w - st.weightGoal, 1)} kg</div>` : '<div class="mut small">Définis ton objectif de poids dans Réglages.</div>'}</div>
       <div class="card"><h3>👟 Pas (30 j)</h3>${spark(lastN(30, x => x?.steps ?? null), 'var(--blue)')}</div>
       <div class="card"><h3>🍗 Protéines (30 j)</h3>${spark(lastN(30, x => x && x.meals?.length ? protein(x) : null))}</div>
@@ -548,7 +569,7 @@ const A = {
   addFav: e => { const f = S.favMeals[+e.dataset.i]; day().meals.push({n: f.n, p: f.p, k: f.k}); track('action/repas'); toast(`+${f.p} g`); },
   addMeal: e => { const n = val('mN'), p = num(val('mP')); if (!n || p == null) return toast('Nom et grammes de protéines'); day().meals.push({n, p}); if (e.dataset.fav) S.favMeals.push({n, p}); track('action/repas'); },
   delMeal: e => day().meals.splice(+e.dataset.i, 1),
-  saveMeasures: () => { const d = day(); [['iSteps', 'steps'], ['iWeight', 'weight'], ['iSleep', 'sleep'], ['iKcal', 'kcal']].forEach(([i, f]) => { const v = num(val(i)); if (v != null) d[f] = v; else delete d[f]; }); track('action/mesures'); toast('Enregistré'); },
+  saveMeasures: () => { const d = day(); [['iSteps', 'steps'], ['iWeight', 'weight'], ['iSleep', 'sleep'], ['iKcal', 'kcal'], ['iWaist', 'waist']].forEach(([i, f]) => { const v = num(val(i)); if (v != null) d[f] = v; else delete d[f]; }); track('action/mesures'); toast('Enregistré'); },
   importHealth: async () => { try { const t = await navigator.clipboard.readText(); toast(importHealthText(t)); track('action/import-sante'); } catch (e) { tab = 'plus'; sub.plus = 'watch'; toast('Colle le texte manuellement ici'); } },
   importTxt: () => toast(importHealthText(val('hTxt'))),
   addWorkout: () => { const m = num(val('wM')); day().workouts.push({type: $('#wT').value, min: m, note: val('wN')}); track('action/seance'); toast('💪 Séance enregistrée — pense à ta dose de protéines'); },
@@ -748,7 +769,7 @@ function applyInbox(o, fname = '') {
   (o.workouts || []).forEach(w => { if (!d.workouts.some(x => x.note === w.note)) d.workouts.push({type: w.type || 'Autre', min: w.min || null, note: w.note || ''}); });
   if (o.renameSupp) { const [a, b] = o.renameSupp; S.supps = S.supps.map(x => x === a ? b : x); Object.values(S.days).forEach(x => { if (x.supps) x.supps = x.supps.map(y => y === a ? b : y); }); }
   if (o.supps) d.supps = [...new Set((d.supps || []).concat(o.supps))];
-  ['steps', 'weight', 'sleep'].forEach(k => { if (o[k] != null) d[k] = o[k]; });
+  ['steps', 'weight', 'sleep', 'waist'].forEach(k => { if (o[k] != null) d[k] = o[k]; });
   if (o.postProt != null) d.postProt = o.postProt;
   (o.family || []).forEach(f => { const ids = f.kids || S.kids.map(k => k.id); ids.forEach(kid => { if (!S.famDone.some(x => x.kid === kid && x.t === f.t && x.date === (o.date || today()))) S.famDone.push({kid, a: 'custom', t: f.t, x: f.x || 'soc', date: o.date || today()}); }); });
   (o.lifts || []).forEach(l => addLift(l.ex, l.sets.map(x => Array.isArray(x) ? {n: x[0], kg: x[1], r: x[2] ?? null} : x), l.feel, l.note, o.date || today()));
