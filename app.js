@@ -1,6 +1,6 @@
 /* Mon Assistant — app personnelle. Données 100 % locales (localStorage). */
 'use strict';
-const VERSION = '1.14.0';
+const VERSION = '1.14.1';
 const LAUNCH = '2026-11-29'; // démarrage officiel (dimanche)
 const KEY = 'fa_data_v1', PKEY = 'fa_pack';
 const $ = s => document.querySelector(s);
@@ -139,7 +139,7 @@ function weekCard(st) {
   const pill = (k, txt) => `<span style="padding:6px 10px;border-radius:10px;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;${PILL[k]}">${txt}</span>`;
   let nT = 0, nN = 0;
   const rows = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'].map((l, i) => {
-    const dt = addDays(sun, i), x = S.days[dt], fut = dt > t, now = dt === t, w = (x?.workouts || []).filter(w => !w.auto || w.min >= 20);
+    const dt = addDays(sun, i), x = S.days[dt], fut = dt > t, now = dt === t, w = (x?.workouts || []).filter(w => !w.auto);
     if (w.length) nT++;
     const tr = w.length ? pill('ok', '✓ ' + h(w.map(z => z.type).filter((v, j, a) => a.indexOf(v) === j).join(' + '))) : fut ? pill('grey', '—') : now ? pill('grey', 'À faire') : plan.includes(i) ? pill('ko', '✕ Pas de sport') : pill('grey', 'Repos');
     const k = kcalOf(x), s = sugarOf(x), p = protein(x), good = k <= kMax && s <= sMax && p >= pMin;
