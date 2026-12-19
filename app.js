@@ -1,6 +1,6 @@
 /* Mon Assistant — app personnelle. Données 100 % locales (localStorage). */
 'use strict';
-const VERSION = '1.12.0';
+const VERSION = '1.13.0';
 const LAUNCH = '2026-11-29'; // démarrage officiel (dimanche)
 const KEY = 'fa_data_v1', PKEY = 'fa_pack';
 const $ = s => document.querySelector(s);
@@ -131,6 +131,34 @@ function render() {
 }
 
 /* ---------- Accueil ---------- */
+/* Ma semaine : pour chaque jour (dimanche → samedi), séance faite ? alimentation respectée ? */
+function weekCard(st) {
+  const t = today(), sun = addDays(t, -new Date(t + 'T12:00:00').getDay()), plan = st.trainDays || [0, 1, 2, 3, 4];
+  const kMax = st.kcal || 2300, sMax = 36, pMin = (st.protein || 160) * .9;
+  const C = {ok: 'background:var(--acc);color:#fff', mid: 'background:var(--warn);color:#fff', ko: 'background:var(--bad);color:#fff', rest: 'color:var(--mut)', none: 'border:2px dashed var(--line);color:var(--mut)', todo: 'border:2px solid var(--line)'};
+  const dot = ([k, s]) => `<div style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto;font-weight:700;font-size:15px;${C[k]}">${s}</div>`;
+  let nT = 0, nN = 0, nD = 0;
+  const days = ['D', 'L', 'M', 'M', 'J', 'V', 'S'].map((l, i) => {
+    const dt = addDays(sun, i), x = S.days[dt], fut = dt > t, now = dt === t;
+    const trained = (x?.workouts || []).some(w => !w.auto || w.min >= 20);
+    if (trained) nT++;
+    const tr = trained ? ['ok', '✓'] : fut || now ? ['todo', ''] : plan.includes(i) ? ['ko', '✕'] : ['rest', '–'];
+    const k = kcalOf(x), s = sugarOf(x), p = protein(x), good = k <= kMax && s <= sMax && p >= pMin, close = k <= kMax * 1.1 && s <= sMax + 10;
+    let nu;
+    if (!x?.meals?.length) nu = fut || now ? ['todo', ''] : ['none', '?'];
+    else if (now) nu = k > kMax * 1.1 || s > sMax + 10 ? ['ko', '✕'] : ['todo', '…'];
+    else { nD++; if (good) nN++; nu = good ? ['ok', '✓'] : close ? ['mid', '~'] : ['ko', '✕']; }
+    return {l, n: +dt.slice(8), now, tr, nu};
+  });
+  const col = f => days.map(d => `<div style="text-align:center">${f(d)}</div>`).join('');
+  return `<div class="card"><div class="row"><h3 style="margin:0" class="grow">Ma semaine</h3><span class="mut small">💪 ${nT}/${plan.length} · 🍽 ${nN}/${nD}</span></div>
+    <div style="display:grid;grid-template-columns:28px repeat(7,1fr);gap:8px 2px;align-items:center;margin-top:10px">
+      <div></div>${col(d => `<div class="small" style="${d.now ? 'color:var(--acc);font-weight:700' : 'color:var(--mut)'}">${d.l}<br>${d.n}</div>`)}
+      <div style="font-size:18px">💪</div>${col(d => dot(d.tr))}
+      <div style="font-size:18px">🍽</div>${col(d => dot(d.nu))}
+    </div>
+    <div class="mut small" style="margin-top:10px">✓ objectif tenu · ~ presque · ✕ raté · ? non noté · – repos</div></div>`;
+}
 function vHome() {
   const d = day(), st = S.settings, t = today(), out = [];
   if (P && t >= P.nextUpdate) out.push(`<div class="banner">🔄 <b>Contenu à rafraîchir</b> (version ${h(P.version)}). Demande à Claude : « mets à jour le contenu de mon assistant ».</div>`);
@@ -139,6 +167,7 @@ function vHome() {
   if ((d.workouts || []).some(w => !w.auto || w.min >= 20) && !d.postProt) out.push(`<div class="banner">💪 Séance faite aujourd'hui : <b>prends ta dose de protéines</b> (25-40 g dans les 2 h).<br><button class="sm" data-act="postProt" data-v="whey">+ Shake whey</button> <button class="sm sec" data-act="postProt" data-v="ok">Déjà pris</button></div>`);
   const p = protein(d), lw = latestWeight(), lw7 = latestWeight(addDays(t, -7)), kc = kcalOf(d), wd = new Date().getDay();
   const workday = wd <= 4, mobDay = (P?.mobility?.days || [0, 2, 4, 6]).includes(wd);
+  out.push(weekCard(st));
   // ---- Ma journée ----
   const pr = d.prios || [], prDone = pr.filter(x => x.done).length;
   const famToday = S.famDone.some(f => f.date === t), revToday = Object.values(S.cards).some(c => c.last === t), sr = surahStatus();
