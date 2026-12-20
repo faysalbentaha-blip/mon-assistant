@@ -1,6 +1,6 @@
 /* Mon Assistant — app personnelle. Données 100 % locales (localStorage). */
 'use strict';
-const VERSION = '1.16.0';
+const VERSION = '1.16.1';
 const LAUNCH = '2026-11-29'; // démarrage officiel (dimanche)
 const KEY = 'fa_data_v1', PKEY = 'fa_pack';
 const $ = s => document.querySelector(s);
@@ -131,8 +131,8 @@ function render() {
 }
 
 /* ---------- Accueil ---------- */
-/* Plafond de sucre ajouté du jour : 36 g, 50 g les jours de séance (le surplus pris après la séance) */
-function sugarCap(d) { return (d?.workouts || []).some(w => !w.auto) ? 50 : 36; }
+/* Plafond de sucre ajouté : 36 g tous les jours (cible 25 g) — prédiabète */
+function sugarCap() { return 36; }
 /* Ma semaine : une ligne par jour (sport + alimentation) et le minimum hebdo (4 séances, 4 jours alimentation tenus) */
 function weekCard(st) {
   const t = today(), sun = addDays(t, -new Date(t + 'T12:00:00').getDay()), plan = st.trainDays || [0, 1, 2, 3, 4];
