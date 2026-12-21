@@ -1,6 +1,6 @@
 /* Mon Assistant — app personnelle. Données 100 % locales (localStorage). */
 'use strict';
-const VERSION = '1.16.1';
+const VERSION = '1.16.2';
 const LAUNCH = '2026-11-29'; // démarrage officiel (dimanche)
 const KEY = 'fa_data_v1', PKEY = 'fa_pack';
 const $ = s => document.querySelector(s);
@@ -805,7 +805,7 @@ function applyInbox(o, fname = '') {
   if (o.postProt != null) d.postProt = o.postProt;
   (o.family || []).forEach(f => { const ids = f.kids || S.kids.map(k => k.id); ids.forEach(kid => { if (!S.famDone.some(x => x.kid === kid && x.t === f.t && x.date === (o.date || today()))) S.famDone.push({kid, a: 'custom', t: f.t, x: f.x || 'soc', date: o.date || today()}); }); });
   (o.lifts || []).forEach(l => addLift(l.ex, l.sets.map(x => Array.isArray(x) ? {n: x[0], kg: x[1], r: x[2] ?? null} : x), l.feel, l.note, o.date || today()));
-  if (o.prios) d.prios = o.prios.map(t => typeof t === 'string' ? {t, done: false} : t);
+  if (o.prios) d.prios = o.prios.map(t => { const tt = typeof t === 'string' ? t : t.t, ex = (d.prios || []).find(x => x.t === tt); return ex || (typeof t === 'string' ? {t, done: false} : t); }); // garde les cases cochées
   if (o.mobility) d.mobility = {...(d.mobility || {}), ...o.mobility};
   if (o.settings) ['kcal', 'protein', 'water', 'steps', 'weightGoal', 'weightGoalDate', 'sugar'].forEach(k => { if (o.settings[k] !== undefined) S.settings[k] = o.settings[k]; });
   if (o.journal && !(d.journal || '').includes(o.journal)) d.journal = (d.journal ? d.journal + '\n' : '') + o.journal;
